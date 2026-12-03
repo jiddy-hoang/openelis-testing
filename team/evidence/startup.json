@@ -1,0 +1,10 @@
+{
+  "verified_at": "2026-12-03T10:39:17.142608+00:00",
+  "release": "3.3.0",
+  "base_url": "https://localhost:18443",
+  "tls_verified": true,
+  "frontend_status": 200,
+  "backend_session_status": 200,
+  "admin_login_verified": true,
+  "scope": "Published images only. Startup/login verified; no source build or full workflow test implied."
+}

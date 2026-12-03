@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/DIGI-UW/OpenELIS-Global-2",
+  "release": "3.3.0",
+  "commit": "bcead488e7c6a633113a5981bb2131690c1dbab3",
+  "team_branch": "team-main",
+  "deployment_upstream": "https://github.com/DIGI-UW/openelis-docker",
+  "deployment_release": "3.3.0",
+  "deployment_commit": "6fb4a9e9223f9e04cafbb916d6d5260801ba819e",
+  "image_lock": "runtime/images.lock.json",
+  "runtime_mode": "published-images-light-localhost",
+  "source_build_verified": false,
+  "note": "System baseline runs release images; source modifications require a matching source build via the upstream development workflow."
+}

@@ -1,0 +1,243 @@
+{
+  "name": "openelis-team-330",
+  "services": {
+    "certs": {
+      "image": "itechuw/certgen@sha256:57a885accba8ed9c550c31545f8483eb5f895fbf0bc79e6af4208a1dc5885761",
+      "platform": "linux/amd64",
+      "restart": "no",
+      "environment": [
+        "KEYSTORE_PW=${SSL_KEYSTORE_PASSWORD}",
+        "TRUSTSTORE_PW=${SSL_TRUSTSTORE_PASSWORD}"
+      ],
+      "command": [
+        "/bin/bash",
+        "/opt/openelis/ensure-stores.sh"
+      ],
+      "networks": [
+        "default"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "key_trust-store-volume",
+          "target": "/etc/openelis-global",
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "keys-vol",
+          "target": "/etc/ssl/private/",
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "certs-vol",
+          "target": "/etc/ssl/certs/",
+          "volume": {
+            "nocopy": true
+          }
+        },
+        "./.local/configs/certs/ensure-stores.sh:/opt/openelis/ensure-stores.sh:ro"
+      ]
+    },
+    "db.openelis.org": {
+      "image": "itechuw/openelis-global-2-database@sha256:4a85cb299cfaa769657b91b7a629f49e9987f65f7ffd702582e28bdcfbdc906e",
+      "platform": "linux/amd64",
+      "restart": "no",
+      "environment": [
+        "DB_PASSWORD=${OE_DB_PASSWORD}",
+        "DB_SUPERUSER_PASSWORD=${ADMIN_PASSWORD}",
+        "POSTGRES_USER=postgres",
+        "POSTGRES_PASSWORD=${ADMIN_PASSWORD}",
+        "POSTGRES_DB=clinlims"
+      ],
+      "volumes": [
+        "db-data:/var/lib/postgresql/data"
+      ],
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "20m",
+          "max-file": "50"
+        }
+      },
+      "networks": [
+        "default"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "pg_isready",
+          "-q",
+          "-d",
+          "clinlims",
+          "-U",
+          "clinlims"
+        ],
+        "timeout": "45s",
+        "interval": "10s",
+        "retries": 10
+      }
+    },
+    "oe.openelis.org": {
+      "image": "itechuw/openelis-global-2@sha256:b69b2cb7f75642f6be97896ad368767ac5c6383d718a3189be0580eeb2b5171e",
+      "platform": "linux/amd64",
+      "depends_on": {
+        "db.openelis.org": {
+          "condition": "service_healthy"
+        },
+        "certs": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "restart": "no",
+      "networks": [
+        "default"
+      ],
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "20m",
+          "max-file": "50"
+        }
+      },
+      "environment": [
+        "DEFAULT_PW=adminADMIN!",
+        "CATALINA_OPTS= -Ddatasource.url=jdbc:postgresql://db.openelis.org:5432/clinlims -Ddatasource.username=clinlims -Ddatasource.password=${OE_DB_PASSWORD} -Doe.ssl.truststorepath=${SSL_TRUSTSTORE_PATH} -Doe.ssl.truststorepassword=${SSL_TRUSTSTORE_PASSWORD} -Doe.ssl.keystorepath=${SSL_KEYSTORE_PATH} -Doe.ssl.keystorepassword=${SSL_KEYSTORE_PASSWORD}",
+        "SSL_KEYSTORE_PATH",
+        "SSL_KEYSTORE_PASSWORD",
+        "SSL_TRUSTSTORE_PATH",
+        "SSL_TRUSTSTORE_PASSWORD",
+        "OE_ENCRYPTION_PASSWORD=${OE_ENCRYPTION_PASSWORD:-${SSL_KEYSTORE_PASSWORD}}",
+        "TZ=Asia/Bangkok",
+        "ORG_OPENELISGLOBAL_FHIRSTORE_URI=",
+        "ANALYZER_BRIDGE_URL="
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "key_trust-store-volume",
+          "target": "/etc/openelis-global",
+          "volume": {
+            "nocopy": true
+          }
+        },
+        "lucene_index-vol:/var/lib/lucene_index",
+        "./.local/configs/logs/oeLogs:/var/lib/openelis-global/logs",
+        "./.local/configs/logs/tomcatLogs/:/usr/local/tomcat/logs",
+        "./.local/configs/properties:/var/lib/openelis-global/properties",
+        "./.local/configs/analyzer/analyzer-test-map.csv:/var/lib/openelis-global/analyzer/analyzer-test-map.csv",
+        "./.local/configs/odoo/odoo-test-product-mapping.csv:/var/lib/openelis-global/odoo/odoo-test-product-mapping.csv",
+        "./.local/configs/programs/:/var/lib/openelis-global/programs",
+        "./.local/configs/configuration:/var/lib/openelis-global/configuration",
+        "./.local/configs/menu/menu_config.json:/var/lib/openelis-global/menu/menu_config.json",
+        "./.local/configs/branding:/var/lib/openelis-global/branding",
+        "./.local/configs/nce-attachments:/var/lib/openelis-global/nce-attachments"
+      ],
+      "secrets": [
+        {
+          "source": "common.properties"
+        }
+      ]
+    },
+    "frontend.openelis.org": {
+      "image": "itechuw/openelis-global-2-frontend@sha256:2e9a288a493788d7de1437153c760f6321217325dbe44e4fdd49a69b4de48c20",
+      "platform": "linux/amd64",
+      "restart": "no",
+      "networks": [
+        "default"
+      ],
+      "volumes": [
+        "./.local/configs/translation:/usr/share/nginx/html/translation:ro"
+      ],
+      "environment": [
+        "CHOKIDAR_USEPOLLING=true"
+      ],
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "20m",
+          "max-file": "50"
+        }
+      },
+      "tty": true
+    },
+    "proxy": {
+      "image": "itechuw/openelis-global-2-proxy@sha256:1cdb0a5aa8529c6ddb88ff5fe634c3ca206c9599deb7a0a4decb8d1d6d33185a",
+      "platform": "linux/amd64",
+      "ports": [
+        "127.0.0.1:18080:80",
+        "127.0.0.1:18443:443"
+      ],
+      "environment": [
+        "OE_NGINX_CERT=apache-selfsigned.crt",
+        "OE_NGINX_KEY=apache-selfsigned.key",
+        "OE_HTTPS_PORT=18443"
+      ],
+      "command": [
+        "/bin/sh",
+        "-c",
+        "envsubst '$$OE_NGINX_CERT $$OE_NGINX_KEY $$OE_HTTPS_PORT' < /etc/nginx/nginx.conf.template > /etc/nginx/nginx.conf && exec nginx -g 'daemon off;'"
+      ],
+      "volumes": [
+        "./.local/configs/nginx/nginx.conf:/etc/nginx/nginx.conf.template:ro",
+        {
+          "type": "volume",
+          "source": "certs-vol",
+          "target": "/etc/nginx/certs",
+          "read_only": true,
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "keys-vol",
+          "target": "/etc/nginx/keys",
+          "read_only": true,
+          "volume": {
+            "nocopy": true
+          }
+        }
+      ],
+      "restart": "no",
+      "networks": [
+        "default"
+      ],
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "20m",
+          "max-file": "50"
+        }
+      },
+      "depends_on": {
+        "certs": {
+          "condition": "service_completed_successfully"
+        },
+        "oe.openelis.org": {
+          "condition": "service_started"
+        },
+        "frontend.openelis.org": {
+          "condition": "service_started"
+        }
+      }
+    }
+  },
+  "secrets": {
+    "common.properties": {
+      "file": "./.local/configs/properties/common.properties"
+    }
+  },
+  "volumes": {
+    "db-data": {},
+    "key_trust-store-volume": {},
+    "certs-vol": {},
+    "keys-vol": {},
+    "lucene_index-vol": {}
+  }
+}

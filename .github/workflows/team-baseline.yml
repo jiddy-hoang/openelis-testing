@@ -1,0 +1,22 @@
+name: Team baseline configuration
+on:
+  push:
+    branches: [team-main]
+    paths: ['team/**', 'README.md', 'README.upstream.md', '.github/workflows/team-baseline.yml']
+  pull_request:
+    branches: [team-main]
+    paths: ['team/**', 'README.md', '.github/workflows/team-baseline.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile team/local.py
+      - run: python team/local.py config
+      - run: python team/check_baseline.py
