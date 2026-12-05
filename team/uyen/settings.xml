@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Use Central first, matching the group's verified environment. No credentials. -->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">
+    <profiles>
+        <profile>
+            <id>central-first</id>
+            <repositories>
+                <repository>
+                    <id>central</id>
+                    <url>https://repo.maven.apache.org/maven2</url>
+                    <releases><enabled>true</enabled></releases>
+                    <snapshots><enabled>false</enabled></snapshots>
+                </repository>
+            </repositories>
+        </profile>
+    </profiles>
+    <activeProfiles><activeProfile>central-first</activeProfile></activeProfiles>
+</settings>
