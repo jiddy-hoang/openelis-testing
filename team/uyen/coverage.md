@@ -106,5 +106,32 @@ phẩy dư. TC_U04_13 xác nhận không tự khử trùng ID.
 
 ## Kết quả thực nghiệm
 
-Số liệu cuối cùng được đối chiếu từ [summary.json](evidence/summary.json) và
-XML của từng suite. Phần này được cập nhật sau lượt chạy trên commit test.
+Mã ứng dụng và test đã chạy tại commit
+`878cfdac762671eafc1d2f6e66b5901c6c1af5d1`. Lượt ghi minh chứng ngày
+05/12/2026 dùng Java 21.0.8, Maven 3.9.11, JUnit 4.13.1, Mockito 2.21.0 và
+JaCoCo 0.8.12. Cả 46 ca đều pass; không có failure, error hoặc skipped.
+
+| Unit | Test pass | Nhánh phủ/tổng | C2 | Dòng phủ/tổng | Nhánh thiếu |
+| --- | --- | --- | --- | --- | --- |
+| U03 | 33/33 | 17/18 | 94,44% | 23/23 | B9 sai, dòng 169, không khả thi như phân tích trên |
+| U04 | 13/13 | 12/12 | 100% | 16/16 | Không có |
+
+JaCoCo HTML làm tròn C2 U03 thành 94%; tỷ lệ chính xác 17/18 là 94,44%.
+Không sửa mẫu số JaCoCo thành 17 để tuyên bố C2 100%. Cả 17 nhánh khả thi
+của U03 đều được thực thi. Helper `getDictEntry` có 2/2 nhánh được phủ trong
+lượt U03. Bộ đếm dòng khác với nhánh: phủ hết dòng không có nghĩa phủ hết nhánh.
+
+Minh chứng độc lập:
+
+- U03: [JUnit XML](evidence/U03/surefire.xml), [log](evidence/U03/test.log),
+  [JaCoCo HTML](evidence/U03/jacoco/org.openelisglobal.result.service/ResultServiceImpl.html),
+  [JaCoCo XML](evidence/U03/jacoco/jacoco.xml).
+- U04: [JUnit XML](evidence/U04/surefire.xml), [log](evidence/U04/test.log),
+  [JaCoCo HTML](evidence/U04/jacoco/org.openelisglobal.result.service/ResultServiceImpl.html),
+  [JaCoCo XML](evidence/U04/jacoco/jacoco.xml).
+- [summary.json](evidence/summary.json) chứa commit đã chạy, thời điểm, tên
+  suite/method, bộ đếm coverage và SHA-256 của mỗi XML.
+
+Spotless apply và check trên hai file test đã thành công trước commit mã test.
+Maven đã biên dịch source test của backend rồi chạy đúng hai suite được chỉ
+định. Đây không phải kết quả toàn bộ test nhóm, CI, integration hoặc E2E.

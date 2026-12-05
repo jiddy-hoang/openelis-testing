@@ -1,0 +1,725 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ResultServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">uyen-unit-evidence</a> &gt; <a href="index.source.html" class="el_package">org.openelisglobal.result.service</a> &gt; <span class="el_source">ResultServiceImpl.java</span></div><h1>ResultServiceImpl.java</h1><pre class="source lang-java linenums">package org.openelisglobal.result.service;
+
+import java.sql.Date;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+import java.util.UUID;
+import org.apache.commons.text.StringEscapeUtils;
+import org.apache.commons.validator.GenericValidator;
+import org.json.simple.JSONObject;
+import org.openelisglobal.analysis.valueholder.Analysis;
+import org.openelisglobal.common.service.AuditableBaseObjectServiceImpl;
+import org.openelisglobal.common.util.DateUtil;
+import org.openelisglobal.common.util.StringUtil;
+import org.openelisglobal.dictionary.service.DictionaryService;
+import org.openelisglobal.dictionary.valueholder.Dictionary;
+import org.openelisglobal.referencetables.service.ReferenceTablesService;
+import org.openelisglobal.result.dao.ResultDAO;
+import org.openelisglobal.result.daoimpl.ResultDAOImpl;
+import org.openelisglobal.result.valueholder.Result;
+import org.openelisglobal.result.valueholder.ResultSignature;
+import org.openelisglobal.resultlimit.service.ResultLimitService;
+import org.openelisglobal.resultlimits.valueholder.ResultLimit;
+import org.openelisglobal.sample.valueholder.Sample;
+import org.openelisglobal.spring.util.SpringContext;
+import org.openelisglobal.test.service.TestServiceImpl;
+import org.openelisglobal.test.valueholder.Test;
+import org.openelisglobal.testanalyte.valueholder.TestAnalyte;
+import org.openelisglobal.testresult.valueholder.TestResult;
+import org.openelisglobal.typeofsample.service.TypeOfSampleService;
+import org.openelisglobal.typeoftestresult.service.TypeOfTestResultServiceImpl;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.DependsOn;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@DependsOn({ &quot;springContext&quot; })
+public class ResultServiceImpl extends AuditableBaseObjectServiceImpl&lt;Result, String&gt; implements ResultService {
+
+    @Autowired
+    private ResultDAO baseObjectDAO;
+
+    @Autowired
+    private DictionaryService dictionaryService;
+
+    @Autowired
+    private ResultSignatureService signatureService;
+
+    @Autowired
+    private TypeOfSampleService typeOfSampleService;
+
+    @Autowired
+    private ResultLimitService resultLimitService;
+
+    ResultServiceImpl() {
+<span class="fc" id="L58">        super(Result.class);</span>
+<span class="fc" id="L59">        this.auditTrailLog = true;</span>
+<span class="fc" id="L60">    }</span>
+
+    @Override
+    protected ResultDAO getBaseObjectDAO() {
+<span class="nc" id="L64">        return baseObjectDAO;</span>
+    }
+
+    @Override
+    public String insert(Result result) {
+<span class="nc bnc" id="L69" title="All 2 branches missed.">        if (result.getFhirUuid() == null) {</span>
+<span class="nc" id="L70">            result.setFhirUuid(UUID.randomUUID());</span>
+        }
+<span class="nc" id="L72">        return super.insert(result);</span>
+    }
+
+    public static String getTableReferenceId() {
+<span class="nc" id="L76">        return SpringContext.getBean(ReferenceTablesService.class).getReferenceTableByName(&quot;RESULT&quot;).getId();</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;Result&gt; getResultsByAnalysis(Analysis analysis) {
+<span class="nc" id="L82">        return baseObjectDAO.getAllMatchingOrdered(&quot;analysis.id&quot;, analysis.getId(), &quot;id&quot;, false);</span>
+    }
+
+    @Transactional(readOnly = true)
+    public String getLabSectionName(Result result) {
+<span class="nc" id="L87">        return result.getAnalysis().getTestSection().getName();</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public String getReportingTestName(Result result) {
+<span class="nc bnc" id="L93" title="All 2 branches missed.">        Test test = result.getAnalysis() != null ? result.getAnalysis().getTest() : null;</span>
+<span class="nc" id="L94">        return TestServiceImpl.getUserLocalizedReportingTestName(test);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public String getTestDescription(Result result) {
+<span class="nc bnc" id="L100" title="All 2 branches missed.">        Test test = result.getAnalysis() != null ? result.getAnalysis().getTest() : null;</span>
+<span class="nc" id="L101">        return TestServiceImpl.getLocalizedTestNameWithType(test);</span>
+    }
+
+    @Transactional(readOnly = true)
+    public String getSampleType(Result result) {
+<span class="nc bnc" id="L106" title="All 2 branches missed.">        return result.getAnalysis() != null</span>
+<span class="nc" id="L107">                ? typeOfSampleService.getNameForTypeOfSampleId(result.getAnalysis().getSampleItem().getTypeOfSampleId())</span>
+<span class="nc" id="L108">                : &quot;&quot;;</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public String getLOINCCode(Result result) {
+<span class="nc bnc" id="L114" title="All 2 branches missed.">        Test test = result.getAnalysis() != null ? result.getAnalysis().getTest() : null;</span>
+<span class="nc bnc" id="L115" title="All 2 branches missed.">        return test != null ? test.getLoinc() : &quot;&quot;;</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public String getTestTime(Result result) {
+<span class="nc" id="L121">        return result.getAnalysis().getCompletedDateForDisplay();</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public String getTestType(Result result) {
+<span class="fc" id="L127">        return result.getResultType();</span>
+    }
+
+    /**
+     * This gets the simple value of the result, it treats multiresults as single
+     * dictionary values and does not try to get the complete set
+     *
+     * @return The String value
+     */
+    @Override
+    @Transactional(readOnly = true)
+    public String getSimpleResultValue(Result result) {
+<span class="fc bfc" id="L139" title="All 2 branches covered.">        if (GenericValidator.isBlankOrNull(result.getValue())) {</span>
+<span class="fc" id="L140">            return &quot;&quot;;</span>
+        }
+
+<span class="fc bfc" id="L143" title="All 2 branches covered.">        if (TypeOfTestResultServiceImpl.ResultType.isDictionaryVariant(getTestType(result))) {</span>
+<span class="fc" id="L144">            return getDictEntry(result);</span>
+<span class="fc bfc" id="L145" title="All 2 branches covered.">        } else if (TypeOfTestResultServiceImpl.ResultType.NUMERIC.matches(getTestType(result))) {</span>
+<span class="fc" id="L146">            int significantPlaces = result.getSignificantDigits();</span>
+<span class="fc bfc" id="L147" title="All 2 branches covered.">            if (StringUtil.isScientificNotation(result.getEnteredValue())) {</span>
+<span class="fc" id="L148">                return StringUtil.padMantissa(result.getEnteredValue(), significantPlaces);</span>
+            }
+<span class="fc bfc" id="L150" title="All 2 branches covered.">            if (significantPlaces == 0) {</span>
+<span class="fc" id="L151">                return result.getValue().split(&quot;\\.&quot;)[0];</span>
+            }
+<span class="fc" id="L153">            StringBuilder value = new StringBuilder();</span>
+<span class="fc" id="L154">            value.append(result.getValue());</span>
+<span class="fc" id="L155">            int startFill = 0;</span>
+
+<span class="fc bfc" id="L157" title="All 2 branches covered.">            if (!result.getValue().contains(&quot;.&quot;)) {</span>
+<span class="fc" id="L158">                value.append(&quot;.&quot;);</span>
+            } else {
+<span class="fc" id="L160">                startFill = result.getValue().length() - result.getValue().lastIndexOf(&quot;.&quot;) - 1;</span>
+            }
+
+<span class="fc bfc" id="L163" title="All 2 branches covered.">            for (int i = startFill; i &lt; significantPlaces; i++) {</span>
+<span class="fc" id="L164">                value.append(&quot;0&quot;);</span>
+            }
+
+<span class="fc" id="L167">            return value.toString();</span>
+<span class="fc bfc" id="L168" title="All 2 branches covered.">        } else if (TypeOfTestResultServiceImpl.ResultType.ALPHA.matches(result.getResultType())</span>
+<span class="pc bpc" id="L169" title="1 of 2 branches missed.">                &amp;&amp; !GenericValidator.isBlankOrNull(result.getValue())) {</span>
+<span class="fc" id="L170">            return result.getValue().split(&quot;\\(&quot;)[0].trim();</span>
+        } else {
+<span class="fc" id="L172">            return result.getValue();</span>
+        }
+    }
+
+    /**
+     * This returns a textual representation of the result value. Multiselect
+     * results are returned as a comma delimited string. If there is a qualified
+     * value it is not included
+     *
+     * @param printable If true the results will be suitable for printing, otherwise
+     *                  they will be suitable for a web form
+     * @return A textual representation of the value
+     */
+    @Override
+    @Transactional(readOnly = true)
+    public String getResultValue(Result result, boolean printable) {
+<span class="nc" id="L188">        return getResultValue(result, &quot;,&quot;, printable, false);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public String getResultValue(Result result, String separator, boolean printable, boolean includeUOM) {
+<span class="nc bnc" id="L194" title="All 2 branches missed.">        if (GenericValidator.isBlankOrNull(result.getValue())) {</span>
+<span class="nc" id="L195">            return &quot;&quot;;</span>
+        }
+
+<span class="nc bnc" id="L198" title="All 2 branches missed.">        if (TypeOfTestResultServiceImpl.ResultType.DICTIONARY.matches(getTestType(result))) {</span>
+
+<span class="nc bnc" id="L200" title="All 2 branches missed.">            if (!printable) {</span>
+<span class="nc" id="L201">                return result.getValue();</span>
+            }
+<span class="nc" id="L203">            String reportResult = &quot;&quot;;</span>
+<span class="nc" id="L204">            List&lt;Result&gt; resultList = baseObjectDAO.getResultsByAnalysis(result.getAnalysis());</span>
+<span class="nc bnc" id="L205" title="All 2 branches missed.">            if (!resultList.isEmpty()) {</span>
+<span class="nc bnc" id="L206" title="All 2 branches missed.">                if (resultList.size() == 1) {</span>
+<span class="nc" id="L207">                    reportResult = getDictEntry(result);</span>
+                } else {
+                    // If dictionary result it can also have a quantified result
+<span class="nc" id="L210">                    List&lt;Result&gt; dictionaryResults = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L211">                    Result quantification = null;</span>
+<span class="nc bnc" id="L212" title="All 2 branches missed.">                    for (Result sibResult : resultList) {</span>
+<span class="nc bnc" id="L213" title="All 2 branches missed.">                        if (TypeOfTestResultServiceImpl.ResultType.DICTIONARY.matches(sibResult.getResultType())) {</span>
+<span class="nc" id="L214">                            dictionaryResults.add(sibResult);</span>
+<span class="nc bnc" id="L215" title="All 2 branches missed.">                        } else if (TypeOfTestResultServiceImpl.ResultType.ALPHA.matches(sibResult.getResultType())</span>
+<span class="nc bnc" id="L216" title="All 2 branches missed.">                                &amp;&amp; sibResult.getParentResult() != null) {</span>
+<span class="nc" id="L217">                            quantification = sibResult;</span>
+                        }
+<span class="nc" id="L219">                    }</span>
+
+<span class="nc bnc" id="L221" title="All 2 branches missed.">                    for (Result sibResult : dictionaryResults) {</span>
+<span class="nc" id="L222">                        Dictionary dictionary = dictionaryService.getDictionaryById(sibResult.getValue());</span>
+<span class="nc bnc" id="L223" title="All 4 branches missed.">                        reportResult = (dictionary != null &amp;&amp; dictionary.getId() != null)</span>
+<span class="nc" id="L224">                                ? dictionary.getLocalizedName()</span>
+<span class="nc" id="L225">                                : &quot;&quot;;</span>
+<span class="nc bnc" id="L226" title="All 2 branches missed.">                        if (quantification != null</span>
+<span class="nc bnc" id="L227" title="All 2 branches missed.">                                &amp;&amp; quantification.getParentResult().getId().equals(sibResult.getId())) {</span>
+<span class="nc" id="L228">                            reportResult += separator + quantification.getValue();</span>
+                        }
+<span class="nc" id="L230">                    }</span>
+                }
+            }
+
+<span class="nc bnc" id="L234" title="All 4 branches missed.">            if (includeUOM &amp;&amp; !GenericValidator.isBlankOrNull(reportResult)) {</span>
+<span class="nc" id="L235">                String uom = getUOM(result);</span>
+<span class="nc bnc" id="L236" title="All 2 branches missed.">                if (!GenericValidator.isBlankOrNull(uom)) {</span>
+<span class="nc" id="L237">                    reportResult += &quot; &quot; + uom;</span>
+                }
+            }
+
+<span class="nc" id="L241">            return StringEscapeUtils.escapeHtml4(reportResult);</span>
+<span class="nc bnc" id="L242" title="All 2 branches missed.">        } else if (TypeOfTestResultServiceImpl.ResultType.isMultiSelectVariant(getTestType(result))) {</span>
+<span class="nc" id="L243">            StringBuilder buffer = new StringBuilder();</span>
+<span class="nc" id="L244">            boolean firstPass = true;</span>
+
+<span class="nc" id="L246">            List&lt;Result&gt; results = baseObjectDAO.getResultsByAnalysis(result.getAnalysis());</span>
+
+<span class="nc bnc" id="L248" title="All 2 branches missed.">            for (Result multiResult : results) {</span>
+<span class="nc bnc" id="L249" title="All 2 branches missed.">                if (!GenericValidator.isBlankOrNull(multiResult.getValue())</span>
+<span class="nc bnc" id="L250" title="All 2 branches missed.">                        &amp;&amp; TypeOfTestResultServiceImpl.ResultType.isMultiSelectVariant(multiResult.getResultType())) {</span>
+<span class="nc bnc" id="L251" title="All 2 branches missed.">                    if (firstPass) {</span>
+<span class="nc" id="L252">                        firstPass = false;</span>
+                    } else {
+<span class="nc" id="L254">                        buffer.append(separator);</span>
+                    }
+<span class="nc" id="L256">                    buffer.append(dictionaryService.getDataForId(multiResult.getValue()).getDictEntry());</span>
+                }
+<span class="nc" id="L258">            }</span>
+<span class="nc" id="L259">            return buffer.toString();</span>
+<span class="nc bnc" id="L260" title="All 2 branches missed.">        } else if (TypeOfTestResultServiceImpl.ResultType.NUMERIC.matches(getTestType(result))) {</span>
+<span class="nc" id="L261">            int significantPlaces = result.getSignificantDigits();</span>
+<span class="nc bnc" id="L262" title="All 2 branches missed.">            if (StringUtil.isScientificNotation(result.getEnteredValue())) {</span>
+<span class="nc" id="L263">                return StringUtil.padMantissa(result.getEnteredValue(), significantPlaces)</span>
+<span class="nc" id="L264">                        + appendUOM(result, includeUOM);</span>
+            }
+<span class="nc bnc" id="L266" title="All 2 branches missed.">            if (significantPlaces == -1) {</span>
+<span class="nc" id="L267">                return result.getValue() + appendUOM(result, includeUOM);</span>
+            }
+<span class="nc bnc" id="L269" title="All 2 branches missed.">            if (significantPlaces == 0) {</span>
+<span class="nc" id="L270">                return result.getValue().split(&quot;\\.&quot;)[0] + appendUOM(result, includeUOM);</span>
+            }
+<span class="nc" id="L272">            StringBuilder value = new StringBuilder();</span>
+<span class="nc" id="L273">            value.append(result.getValue());</span>
+<span class="nc" id="L274">            int startFill = 0;</span>
+
+<span class="nc bnc" id="L276" title="All 2 branches missed.">            if (!result.getValue().contains(&quot;.&quot;)) {</span>
+<span class="nc" id="L277">                value.append(&quot;.&quot;);</span>
+            } else {
+<span class="nc" id="L279">                startFill = result.getValue(true).length() - result.getValue(true).lastIndexOf(&quot;.&quot;) - 1;</span>
+            }
+
+<span class="nc bnc" id="L282" title="All 2 branches missed.">            for (int i = startFill; i &lt; significantPlaces; i++) {</span>
+<span class="nc" id="L283">                value.append(&quot;0&quot;);</span>
+            }
+
+<span class="nc" id="L286">            return value.toString() + appendUOM(result, includeUOM);</span>
+<span class="nc bnc" id="L287" title="All 2 branches missed.">        } else if (TypeOfTestResultServiceImpl.ResultType.ALPHA.matches(result.getResultType())</span>
+<span class="nc bnc" id="L288" title="All 2 branches missed.">                &amp;&amp; !GenericValidator.isBlankOrNull(result.getValue())) {</span>
+<span class="nc" id="L289">            return result.getValue().split(&quot;\\(&quot;)[0].trim();</span>
+        } else {
+<span class="nc" id="L291">            return result.getValue();</span>
+        }
+    }
+
+    @Override
+    public String getResultValueForDisplay(Result result, String separator, boolean printable, boolean includeUOM) {
+<span class="nc bnc" id="L297" title="All 2 branches missed.">        if (GenericValidator.isBlankOrNull(result.getValue())) {</span>
+<span class="nc" id="L298">            return &quot;&quot;;</span>
+        }
+
+<span class="nc bnc" id="L301" title="All 2 branches missed.">        if (TypeOfTestResultServiceImpl.ResultType.DICTIONARY.matches(getTestType(result))) {</span>
+
+<span class="nc bnc" id="L303" title="All 2 branches missed.">            if (!printable) {</span>
+<span class="nc" id="L304">                return result.getValue();</span>
+            }
+<span class="nc" id="L306">            String reportResult = &quot;&quot;;</span>
+<span class="nc" id="L307">            List&lt;Result&gt; resultList = baseObjectDAO.getResultsByAnalysis(result.getAnalysis());</span>
+<span class="nc bnc" id="L308" title="All 2 branches missed.">            if (!resultList.isEmpty()) {</span>
+<span class="nc bnc" id="L309" title="All 2 branches missed.">                if (resultList.size() == 1) {</span>
+<span class="nc" id="L310">                    reportResult = getDictValueForDisplay(result);</span>
+                } else {
+                    // If dictionary result it can also have a quantified result
+<span class="nc" id="L313">                    List&lt;Result&gt; dictionaryResults = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L314">                    Result quantification = null;</span>
+<span class="nc bnc" id="L315" title="All 2 branches missed.">                    for (Result sibResult : resultList) {</span>
+<span class="nc bnc" id="L316" title="All 2 branches missed.">                        if (TypeOfTestResultServiceImpl.ResultType.DICTIONARY.matches(sibResult.getResultType())) {</span>
+<span class="nc" id="L317">                            dictionaryResults.add(sibResult);</span>
+<span class="nc bnc" id="L318" title="All 2 branches missed.">                        } else if (TypeOfTestResultServiceImpl.ResultType.ALPHA.matches(sibResult.getResultType())</span>
+<span class="nc bnc" id="L319" title="All 2 branches missed.">                                &amp;&amp; sibResult.getParentResult() != null) {</span>
+<span class="nc" id="L320">                            quantification = sibResult;</span>
+                        }
+<span class="nc" id="L322">                    }</span>
+
+<span class="nc bnc" id="L324" title="All 2 branches missed.">                    for (Result sibResult : dictionaryResults) {</span>
+<span class="nc" id="L325">                        Dictionary dictionary = dictionaryService.getDictionaryById(sibResult.getValue());</span>
+<span class="nc bnc" id="L326" title="All 4 branches missed.">                        reportResult = (dictionary != null &amp;&amp; dictionary.getId() != null)</span>
+<span class="nc" id="L327">                                ? dictionary.getLocalizedName()</span>
+<span class="nc" id="L328">                                : &quot;&quot;;</span>
+<span class="nc bnc" id="L329" title="All 2 branches missed.">                        if (quantification != null</span>
+<span class="nc bnc" id="L330" title="All 2 branches missed.">                                &amp;&amp; quantification.getParentResult().getId().equals(sibResult.getId())) {</span>
+<span class="nc" id="L331">                            reportResult += separator + quantification.getValue();</span>
+                        }
+<span class="nc" id="L333">                    }</span>
+                }
+            }
+
+<span class="nc bnc" id="L337" title="All 4 branches missed.">            if (includeUOM &amp;&amp; !GenericValidator.isBlankOrNull(reportResult)) {</span>
+<span class="nc" id="L338">                String uom = getUOM(result);</span>
+<span class="nc bnc" id="L339" title="All 2 branches missed.">                if (!GenericValidator.isBlankOrNull(uom)) {</span>
+<span class="nc" id="L340">                    reportResult += &quot; &quot; + uom;</span>
+                }
+            }
+
+<span class="nc" id="L344">            return StringEscapeUtils.escapeHtml4(reportResult);</span>
+<span class="nc bnc" id="L345" title="All 2 branches missed.">        } else if (TypeOfTestResultServiceImpl.ResultType.isMultiSelectVariant(getTestType(result))) {</span>
+<span class="nc" id="L346">            StringBuilder buffer = new StringBuilder();</span>
+<span class="nc" id="L347">            boolean firstPass = true;</span>
+
+<span class="nc" id="L349">            List&lt;Result&gt; results = new ResultDAOImpl().getResultsByAnalysis(result.getAnalysis());</span>
+
+<span class="nc bnc" id="L351" title="All 2 branches missed.">            for (Result multiResult : results) {</span>
+<span class="nc bnc" id="L352" title="All 2 branches missed.">                if (!GenericValidator.isBlankOrNull(multiResult.getValue())</span>
+<span class="nc bnc" id="L353" title="All 2 branches missed.">                        &amp;&amp; TypeOfTestResultServiceImpl.ResultType.isMultiSelectVariant(multiResult.getResultType())) {</span>
+<span class="nc bnc" id="L354" title="All 2 branches missed.">                    if (firstPass) {</span>
+<span class="nc" id="L355">                        firstPass = false;</span>
+                    } else {
+<span class="nc" id="L357">                        buffer.append(separator);</span>
+                    }
+<span class="nc" id="L359">                    buffer.append(dictionaryService.getDataForId(multiResult.getValue()).getDictEntry());</span>
+                }
+<span class="nc" id="L361">            }</span>
+<span class="nc" id="L362">            return buffer.toString();</span>
+<span class="nc bnc" id="L363" title="All 2 branches missed.">        } else if (TypeOfTestResultServiceImpl.ResultType.NUMERIC.matches(getTestType(result))) {</span>
+<span class="nc" id="L364">            int significantPlaces = result.getSignificantDigits();</span>
+<span class="nc bnc" id="L365" title="All 2 branches missed.">            if (StringUtil.isScientificNotation(result.getEnteredValue())) {</span>
+<span class="nc" id="L366">                return StringUtil.padMantissa(result.getEnteredValue(), significantPlaces)</span>
+<span class="nc" id="L367">                        + appendUOM(result, includeUOM);</span>
+            }
+<span class="nc bnc" id="L369" title="All 2 branches missed.">            if (significantPlaces == -1) {</span>
+<span class="nc" id="L370">                return result.getValue() + appendUOM(result, includeUOM);</span>
+            }
+<span class="nc bnc" id="L372" title="All 2 branches missed.">            if (significantPlaces == 0) {</span>
+<span class="nc" id="L373">                return result.getValue().split(&quot;\\.&quot;)[0] + appendUOM(result, includeUOM);</span>
+            }
+<span class="nc" id="L375">            StringBuilder value = new StringBuilder();</span>
+<span class="nc" id="L376">            value.append(result.getValue());</span>
+<span class="nc" id="L377">            int startFill = 0;</span>
+
+<span class="nc bnc" id="L379" title="All 2 branches missed.">            if (!result.getValue().contains(&quot;.&quot;)) {</span>
+<span class="nc" id="L380">                value.append(&quot;.&quot;);</span>
+            } else {
+<span class="nc" id="L382">                startFill = result.getValue(true).length() - result.getValue(true).lastIndexOf(&quot;.&quot;) - 1;</span>
+            }
+
+<span class="nc bnc" id="L385" title="All 2 branches missed.">            for (int i = startFill; i &lt; significantPlaces; i++) {</span>
+<span class="nc" id="L386">                value.append(&quot;0&quot;);</span>
+            }
+
+<span class="nc" id="L389">            return value.toString() + appendUOM(result, includeUOM);</span>
+<span class="nc bnc" id="L390" title="All 2 branches missed.">        } else if (TypeOfTestResultServiceImpl.ResultType.ALPHA.matches(result.getResultType())</span>
+<span class="nc bnc" id="L391" title="All 2 branches missed.">                &amp;&amp; !GenericValidator.isBlankOrNull(result.getValue())) {</span>
+<span class="nc" id="L392">            return result.getValue().split(&quot;\\(&quot;)[0].trim();</span>
+        } else {
+<span class="nc" id="L394">            return result.getValue();</span>
+        }
+    }
+
+    private String getDictEntry(Result result) {
+<span class="fc" id="L399">        Dictionary dictionary = dictionaryService.getDataForId(result.getValue());</span>
+<span class="fc bfc" id="L400" title="All 2 branches covered.">        return dictionary != null ? dictionary.getDictEntry() : &quot;&quot;;</span>
+    }
+
+    private String getDictValueForDisplay(Result result) {
+<span class="nc" id="L404">        Dictionary dictionary = dictionaryService.getDataForId(result.getValue());</span>
+<span class="nc bnc" id="L405" title="All 2 branches missed.">        if (dictionary != null) {</span>
+<span class="nc bnc" id="L406" title="All 2 branches missed.">            return dictionary.getLocalizedName() == null ? dictionary.getDictEntry() : dictionary.getLocalizedName();</span>
+        }
+<span class="nc" id="L408">        return &quot;&quot;;</span>
+    }
+
+    private String appendUOM(Result result, boolean includeUOM) {
+<span class="nc bnc" id="L412" title="All 4 branches missed.">        if (includeUOM &amp;&amp; result.getAnalysis().getTest().getUnitOfMeasure() != null) {</span>
+<span class="nc" id="L413">            return &quot; &quot; + result.getAnalysis().getTest().getUnitOfMeasure().getName();</span>
+        } else {
+<span class="nc" id="L415">            return &quot;&quot;;</span>
+        }
+    }
+
+    @Transactional(readOnly = true)
+    public String getMultiSelectSelectedIdValues(Result result) {
+<span class="nc bnc" id="L421" title="All 2 branches missed.">        if (GenericValidator.isBlankOrNull(result.getValue())) {</span>
+<span class="nc" id="L422">            return &quot;&quot;;</span>
+        }
+
+<span class="nc bnc" id="L425" title="All 2 branches missed.">        if (TypeOfTestResultServiceImpl.ResultType.MULTISELECT.getCharacterValue().equals(getTestType(result))) {</span>
+<span class="nc" id="L426">            StringBuilder buffer = new StringBuilder();</span>
+<span class="nc" id="L427">            boolean firstPass = true;</span>
+
+<span class="nc" id="L429">            List&lt;Result&gt; results = baseObjectDAO.getResultsByAnalysis(result.getAnalysis());</span>
+
+<span class="nc bnc" id="L431" title="All 2 branches missed.">            for (Result multiResult : results) {</span>
+<span class="nc bnc" id="L432" title="All 2 branches missed.">                if (!GenericValidator.isBlankOrNull(multiResult.getValue())</span>
+<span class="nc bnc" id="L433" title="All 2 branches missed.">                        &amp;&amp; TypeOfTestResultServiceImpl.ResultType.isMultiSelectVariant(multiResult.getResultType())) {</span>
+<span class="nc bnc" id="L434" title="All 2 branches missed.">                    if (firstPass) {</span>
+<span class="nc" id="L435">                        firstPass = false;</span>
+                    } else {
+<span class="nc" id="L437">                        buffer.append(&quot;,&quot;);</span>
+                    }
+<span class="nc" id="L439">                    buffer.append(multiResult.getValue());</span>
+                }
+<span class="nc" id="L441">            }</span>
+<span class="nc" id="L442">            return buffer.toString();</span>
+        }
+
+<span class="nc" id="L445">        return &quot;&quot;;</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public String getUOM(Result result) {
+<span class="nc bnc" id="L451" title="All 2 branches missed.">        Test test = result.getAnalysis() != null ? result.getAnalysis().getTest() : null;</span>
+<span class="nc bnc" id="L452" title="All 4 branches missed.">        return test != null &amp;&amp; test.getUnitOfMeasure() != null ? test.getUnitOfMeasure().getUnitOfMeasureName() : &quot;&quot;;</span>
+    }
+
+    @Transactional(readOnly = true)
+    public double getlowNormalRange(Result result) {
+<span class="nc" id="L457">        return result.getMinNormal();</span>
+    }
+
+    @Transactional(readOnly = true)
+    public double getHighNormalRange(Result result) {
+<span class="nc" id="L462">        return result.getMaxNormal();</span>
+    }
+
+    /**
+     * @return true if any of the result limits for this test have a gender
+     *         specification
+     */
+    public boolean ageInRangeCriteria(Result result) {
+<span class="nc" id="L470">        List&lt;ResultLimit&gt; resultLimits = getResultLimits(result);</span>
+
+<span class="nc bnc" id="L472" title="All 2 branches missed.">        for (ResultLimit limit : resultLimits) {</span>
+<span class="nc bnc" id="L473" title="All 2 branches missed.">            if (limit.getMaxAge() != limit.getMinAge()) {</span>
+<span class="nc" id="L474">                return true;</span>
+            }
+<span class="nc" id="L476">        }</span>
+
+<span class="nc" id="L478">        return false;</span>
+    }
+
+    public boolean genderInRangeCritera(Result result) {
+<span class="nc" id="L482">        List&lt;ResultLimit&gt; resultLimits = getResultLimits(result);</span>
+
+<span class="nc bnc" id="L484" title="All 2 branches missed.">        for (ResultLimit limit : resultLimits) {</span>
+<span class="nc bnc" id="L485" title="All 2 branches missed.">            if (!GenericValidator.isBlankOrNull(limit.getGender())) {</span>
+<span class="nc" id="L486">                return true;</span>
+            }
+<span class="nc" id="L488">        }</span>
+
+<span class="nc" id="L490">        return false;</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public String getDisplayReferenceRange(Result result, boolean includeSelectList) {
+<span class="nc" id="L496">        String range = &quot;&quot;;</span>
+<span class="nc bnc" id="L497" title="All 2 branches missed.">        if (TypeOfTestResultServiceImpl.ResultType.NUMERIC.matches(result.getResultType())) {</span>
+<span class="nc bnc" id="L498" title="All 4 branches missed.">            if (result.getMinNormal() != null &amp;&amp; result.getMaxNormal() != null</span>
+<span class="nc bnc" id="L499" title="All 2 branches missed.">                    &amp;&amp; !result.getMinNormal().equals(result.getMaxNormal())) {</span>
+<span class="nc" id="L500">                range = SpringContext.getBean(ResultLimitService.class).getDisplayNormalRange(result.getMinNormal(),</span>
+<span class="nc" id="L501">                        result.getMaxNormal(), String.valueOf(result.getSignificantDigits()), &quot;-&quot;);</span>
+            }
+<span class="nc bnc" id="L503" title="All 2 branches missed.">        } else if (includeSelectList</span>
+<span class="nc bnc" id="L504" title="All 2 branches missed.">                &amp;&amp; TypeOfTestResultServiceImpl.ResultType.isDictionaryVariant(result.getResultType())) {</span>
+<span class="nc" id="L505">            List&lt;ResultLimit&gt; limits = getResultLimits(result);</span>
+<span class="nc bnc" id="L506" title="All 4 branches missed.">            if (!limits.isEmpty() &amp;&amp; !GenericValidator.isBlankOrNull(limits.get(0).getDictionaryNormalId())) {</span>
+<span class="nc" id="L507">                range = dictionaryService.getDataForId(limits.get(0).getDictionaryNormalId()).getLocalizedName();</span>
+            }
+        }
+<span class="nc" id="L510">        return range;</span>
+    }
+
+    private List&lt;ResultLimit&gt; getResultLimits(Result result) {
+<span class="nc bnc" id="L514" title="All 2 branches missed.">        Test test = result.getAnalysis() != null ? result.getAnalysis().getTest() : null;</span>
+<span class="nc bnc" id="L515" title="All 2 branches missed.">        List&lt;ResultLimit&gt; resultLimit = test != null ? resultLimitService.getAllResultLimitsForTest(test.getId())</span>
+<span class="nc" id="L516">                : new ArrayList&lt;&gt;();</span>
+
+<span class="nc" id="L518">        return resultLimit;</span>
+    }
+
+    @Override
+    public boolean isAbnormalDictionaryResult(Result result) {
+<span class="nc bnc" id="L523" title="All 2 branches missed.">        if (result.getValue() != null</span>
+<span class="nc bnc" id="L524" title="All 2 branches missed.">                &amp;&amp; TypeOfTestResultServiceImpl.ResultType.isDictionaryVariant(result.getResultType())) {</span>
+<span class="nc" id="L525">            List&lt;ResultLimit&gt; limits = getResultLimits(result);</span>
+<span class="nc bnc" id="L526" title="All 2 branches missed.">            if (!limits.isEmpty()) {</span>
+<span class="nc bnc" id="L527" title="All 4 branches missed.">                return !result.getValue().equals(limits.get(0).getDictionaryNormalId()) &amp;&amp; !isNormalOption(result);</span>
+            }
+        }
+
+<span class="nc" id="L531">        return false;</span>
+    }
+
+    private boolean isNormalOption(Result result) {
+<span class="nc" id="L535">        TestResult option = result.getTestResult();</span>
+<span class="nc bnc" id="L536" title="All 4 branches missed.">        return option != null &amp;&amp; result.getValue().equals(option.getValue())</span>
+<span class="nc bnc" id="L537" title="All 2 branches missed.">                &amp;&amp; Boolean.TRUE.equals(option.getIsNormal());</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public String getLastUpdatedTime(Result result) {
+<span class="nc" id="L543">        return DateUtil.convertTimestampToStringDate(result.getLastupdated());</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public String getSignature(Result result) {
+<span class="nc" id="L549">        List&lt;ResultSignature&gt; signatures = signatureService.getResultSignaturesByResult(result);</span>
+<span class="nc bnc" id="L550" title="All 2 branches missed.">        return signatures.isEmpty() ? &quot;&quot; : signatures.get(0).getNonUserName();</span>
+    }
+
+    public static List&lt;Result&gt; getResultsInTimePeriodWithTest(Date startDate, Date endDate, String testId) {
+<span class="nc" id="L554">        return currentResultDAO().getResultsForTestInDateRange(testId, startDate,</span>
+<span class="nc" id="L555">                DateUtil.addDaysToSQLDate(endDate, 1));</span>
+    }
+
+    public static List&lt;Result&gt; getResultsInTimePeriodInPanel(Date lowDate, Date highDate, String panelId) {
+<span class="nc" id="L559">        return currentResultDAO().getResultsForPanelInDateRange(panelId, lowDate,</span>
+<span class="nc" id="L560">                DateUtil.addDaysToSQLDate(highDate, 1));</span>
+    }
+
+    public static List&lt;Result&gt; getResultsInTimePeriodInTestSection(Date lowDate, Date highDate, String testSectionId) {
+<span class="nc" id="L564">        return currentResultDAO().getResultsForTestSectionInDateRange(testSectionId, lowDate,</span>
+<span class="nc" id="L565">                DateUtil.addDaysToSQLDate(highDate, 1));</span>
+    }
+
+    private static ResultDAO currentResultDAO() {
+<span class="nc" id="L569">        return SpringContext.getBean(ResultDAO.class);</span>
+    }
+
+    public static String getJSONStringForMultiSelect(List&lt;Result&gt; resultList) {
+<span class="nc" id="L573">        Collections.sort(resultList, new Comparator&lt;Result&gt;() {</span>
+            @Override
+            public int compare(Result o1, Result o2) {
+                return o1.getGrouping() - o2.getGrouping();
+            }
+        });
+
+<span class="nc" id="L580">        JSONObject jsonRep = new JSONObject();</span>
+
+<span class="nc" id="L582">        int currentGrouping = -1;</span>
+<span class="nc" id="L583">        StringBuilder currentString = new StringBuilder();</span>
+
+<span class="nc bnc" id="L585" title="All 2 branches missed.">        for (Result result : resultList) {</span>
+<span class="nc bnc" id="L586" title="All 2 branches missed.">            if (TypeOfTestResultServiceImpl.ResultType.isMultiSelectVariant(result.getResultType())</span>
+<span class="nc bnc" id="L587" title="All 2 branches missed.">                    &amp;&amp; result.getValue() != null) {</span>
+<span class="nc bnc" id="L588" title="All 2 branches missed.">                if (currentGrouping != result.getGrouping()) {</span>
+<span class="nc bnc" id="L589" title="All 2 branches missed.">                    if (currentString.length() &gt; 1) {</span>
+<span class="nc" id="L590">                        currentString.setLength(currentString.length() - 1);</span>
+<span class="nc" id="L591">                        jsonRep.put(String.valueOf(currentGrouping), currentString.toString());</span>
+                    }
+
+<span class="nc" id="L594">                    currentGrouping = result.getGrouping();</span>
+<span class="nc" id="L595">                    currentString = new StringBuilder();</span>
+                }
+
+<span class="nc" id="L598">                currentString.append(result.getValue());</span>
+<span class="nc" id="L599">                currentString.append(&quot;,&quot;);</span>
+            }
+<span class="nc" id="L601">        }</span>
+
+<span class="nc bnc" id="L603" title="All 2 branches missed.">        if (currentString.length() &gt; 1) {</span>
+<span class="nc" id="L604">            currentString.setLength(currentString.length() - 1);</span>
+<span class="nc" id="L605">            jsonRep.put(String.valueOf(currentGrouping), currentString.toString());</span>
+        }
+
+<span class="nc" id="L608">        return jsonRep.toJSONString();</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public void getData(Result result) {
+<span class="nc" id="L614">        getBaseObjectDAO().getData(result);</span>
+<span class="nc" id="L615">    }</span>
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;Result&gt; getResultsForTestSectionInDateRange(String testSectionId, Date lowDate, Date highDate) {
+<span class="nc" id="L620">        return getBaseObjectDAO().getResultsForTestSectionInDateRange(testSectionId, lowDate, highDate);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public void getResultByAnalysisAndAnalyte(Result result, Analysis analysis, TestAnalyte ta) {
+<span class="nc" id="L626">        getBaseObjectDAO().getResultByAnalysisAndAnalyte(result, analysis, ta);</span>
+<span class="nc" id="L627">    }</span>
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;Result&gt; getResultsForAnalysisIdList(List&lt;String&gt; analysisIdList) {
+<span class="nc" id="L632">        return getBaseObjectDAO().getResultsForAnalysisIdList(analysisIdList);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;Result&gt; getResultsForPanelInDateRange(String panelId, Date lowDate, Date highDate) {
+<span class="nc" id="L638">        return getBaseObjectDAO().getResultsForPanelInDateRange(panelId, lowDate, highDate);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;Result&gt; getResultsForSample(Sample sample) {
+<span class="nc" id="L644">        return getBaseObjectDAO().getResultsForSample(sample);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Result getResultForAnalyteInAnalysisSet(String analyteId, List&lt;String&gt; analysisIDList) {
+<span class="nc" id="L650">        return getBaseObjectDAO().getResultForAnalyteInAnalysisSet(analyteId, analysisIDList);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;Result&gt; getResultsForTestInDateRange(String testId, Date startDate, Date endDate) {
+<span class="nc" id="L656">        return getBaseObjectDAO().getResultsForTestInDateRange(testId, startDate, endDate);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public void getResultByTestResult(Result result, TestResult testResult) {
+<span class="nc" id="L662">        getBaseObjectDAO().getResultByTestResult(result, testResult);</span>
+<span class="nc" id="L663">    }</span>
+
+    @Override
+    @Transactional(readOnly = true)
+    public Result getResultForAnalyteAndSampleItem(String analyteId, String sampleItemId) {
+<span class="nc" id="L668">        return getBaseObjectDAO().getResultForAnalyteAndSampleItem(analyteId, sampleItemId);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;Result&gt; getResultsForTestAndSample(String sampleId, String testId) {
+<span class="nc" id="L674">        return getBaseObjectDAO().getResultsForTestAndSample(sampleId, testId);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;Result&gt; getReportableResultsByAnalysis(Analysis analysis) {
+<span class="nc" id="L680">        return getBaseObjectDAO().getReportableResultsByAnalysis(analysis);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;Result&gt; getChildResults(String resultId) {
+<span class="nc" id="L686">        return getBaseObjectDAO().getChildResults(resultId);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;Result&gt; getAllResults() {
+<span class="nc" id="L692">        return getBaseObjectDAO().getAllResults();</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Result getResultById(Result result) {
+<span class="nc" id="L698">        return getBaseObjectDAO().getResultById(result);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Result getResultById(String resultId) {
+<span class="nc" id="L704">        return getBaseObjectDAO().getResultById(resultId);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;Result&gt; getPageOfResults(int startingRecNo) {
+<span class="nc" id="L710">        return getBaseObjectDAO().getPageOfResults(startingRecNo);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Result getResultByFhirUuid(String fhirUuid) {
+<span class="nc" id="L716">        return baseObjectDAO.getResultByFhirUuid(fhirUuid);</span>
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List&lt;Result&gt; getResultsByPatientUuid(String patientUuid) {
+<span class="nc" id="L722">        return baseObjectDAO.getResultsByPatientUuid(patientUuid);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
