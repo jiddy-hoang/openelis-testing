@@ -19,7 +19,9 @@ for pair in U07:U07ResultFlagTest U08:U08IsClearTest; do
     mkdir -p "$evidence/$unit"
     "${mvn_cmd[@]}" "-Dtest=$suite" -DfailIfNoTests=true -Djacoco.append=false \
         "-Djacoco.destFile=$PWD/target/trung-$unit.exec" test 2>&1 | tee "$evidence/$unit/test.log"
-    cp "target/surefire-reports/TEST-org.openelisglobal.resultvalidation.util.$suite.xml" "$evidence/$unit/surefire.xml"
+    # Drop <properties>: it lists machine paths and JVM settings, not test results.
+    sed '/<properties>/,/<\/properties>/d' \
+        "target/surefire-reports/TEST-org.openelisglobal.resultvalidation.util.$suite.xml" >"$evidence/$unit/surefire.xml"
     "${mvn_cmd[@]}" -f team/unit-test/U07-U08-report-pom.xml "-Dunit=$unit" jacoco:report 2>&1 |
         tee "$evidence/$unit/report.log"
 done
