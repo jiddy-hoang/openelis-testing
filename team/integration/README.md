@@ -1,9 +1,10 @@
 # Thiết lập Integration cho I01 đến I05
 
-Giữ nguyên năm cụm và điểm vào trong [TASK Integration](https://docs.google.com/document/d/1PnHVZrswHrbtAWAQBAWQrrEz2HyZjSwmBw8ezule4L4/edit?tab=t.aud5mxensyxs).
-Baseline nguồn là `ab77c88bb4dc8d7004a9eaf14847dda3e0ad3bdb`.
-G03 cung cấp DB, Spring context, ranh giới transaction, smoke và cách lưu
-minh chứng; [flow-matrix.csv](flow-matrix.csv), [kịch bản](scenarios.md) và
+Giữ nguyên năm cụm và điểm vào trong
+[TASK Integration](https://docs.google.com/document/d/1PnHVZrswHrbtAWAQBAWQrrEz2HyZjSwmBw8ezule4L4/edit?tab=t.aud5mxensyxs).
+Baseline nguồn là `ab77c88bb4dc8d7004a9eaf14847dda3e0ad3bdb`. G03 cung cấp DB,
+Spring context, ranh giới transaction, smoke và cách lưu minh chứng;
+[flow-matrix.csv](flow-matrix.csv), [kịch bản](scenarios.md) và
 [quy ước dữ liệu](fixtures.md) chuẩn bị G04 cho từng người.
 
 ## Chuẩn bị máy
@@ -14,18 +15,18 @@ minh chứng; [flow-matrix.csv](flow-matrix.csv), [kịch bản](scenarios.md) v
 2. Checkout nhánh setup đã review, khởi tạo submodule đúng pin:
    `git submodule update --init --recursive`. Dựng dependency dataexport nếu
    cache máy chưa có:
-   `mvn -f dataexport/pom.xml install -DskipTests -Dmaven.test.skip=true`.
-   Kiểm tra POM root của submodule tồn tại trước khi chạy.
+   `mvn -f dataexport/pom.xml install -DskipTests -Dmaven.test.skip=true`. Kiểm
+   tra POM root của submodule tồn tại trước khi chạy.
 3. Dùng [settings.xml](settings.xml) để ưu tiên Central khi tải dependency.
    Không sao chép cache, đường dẫn tuyệt đối hoặc mật khẩu từ máy khác.
 4. Chạy smoke hai lần. Chỉ bắt đầu các suite nghiệp vụ khi smoke pass, rollback
    đã được xác nhận và cấu hình chung được nhóm review.
 
-DB test do Testcontainers tạo, dùng port ngẫu nhiên, không kết nối DB của
-ứng dụng/System Test. Không cần bật stack web. Docker context được chọn trên
-máy được giữ nguyên; runner chuyển endpoint của context sang DOCKER_HOST cho
-Java, rồi khôi phục biến môi trường sau lượt chạy. Nếu đã đặt DOCKER_HOST,
-runner tôn trọng giá trị đó.
+DB test do Testcontainers tạo, dùng port ngẫu nhiên, không kết nối DB của ứng
+dụng/System Test. Không cần bật stack web. Docker context được chọn trên máy
+được giữ nguyên; runner chuyển endpoint của context sang DOCKER_HOST cho Java,
+rồi khôi phục biến môi trường sau lượt chạy. Nếu đã đặt DOCKER_HOST, runner tôn
+trọng giá trị đó.
 
 ## Chạy trên Windows hoặc PowerShell 7
 
@@ -38,11 +39,11 @@ runner tôn trọng giá trị đó.
 ```
 
 Nếu chưa có Maven trên PATH, truyền `-Maven 'đường-dẫn/mvn.cmd'`.
-`-LocalRepository` chọn cache riêng khi cần; `-Offline` chỉ dùng sau khi đã
-tải đủ dependency. Runner kiểm tra lớp được chọn có tồn tại, lưu report của
-lượt mới vào `.runs/<suite>-<UTC>-<iteration>`, kiểm tra số test thực chạy và
-không chấp nhận failure, error hay skipped. `All` chỉ thành công khi đủ cả
-năm suite nghiệp vụ. Không tạo file test rỗng để làm selector thành công.
+`-LocalRepository` chọn cache riêng khi cần; `-Offline` chỉ dùng sau khi đã tải
+đủ dependency. Runner kiểm tra lớp được chọn có tồn tại, lưu report của lượt mới
+vào `.runs/<suite>-<UTC>-<iteration>`, kiểm tra số test thực chạy và không chấp
+nhận failure, error hay skipped. `All` chỉ thành công khi đủ cả năm suite nghiệp
+vụ. Không tạo file test rỗng để làm selector thành công.
 
 ## Chạy Maven trực tiếp trên macOS hoặc Linux
 
@@ -53,12 +54,13 @@ mvn -B -s team/integration/settings.xml -Dtest=I02ResultValueIntegrationTest -Df
 ```
 
 Dùng `-Dteam.integration.evidence=<thư-mục-riêng>` để lưu log PostgreSQL của
-smoke. Surefire XML nằm ở `target/surefire-reports`. Runner sao chép XML mới của đúng
-suite sau lượt chạy, kiểm tra thời điểm file để tránh dùng report cũ. Để chạy đủ bộ, liệt kê đúng năm tên lớp trong
-[environment.json](environment.json), phân cách bằng dấu phẩy trong một
-`-Dtest=...`. Không dùng `-Dtest=*IntegrationTest`: repo có nhiều test gốc
-ngoài phạm vi và chữ Integration trong tên không tự chuyển test sang Failsafe.
-Lượt này dùng **Surefire**, lifecycle **test**.
+smoke. Surefire XML nằm ở `target/surefire-reports`. Runner sao chép XML mới của
+đúng suite sau lượt chạy, kiểm tra thời điểm file để tránh dùng report cũ. Để
+chạy đủ bộ, liệt kê đúng năm tên lớp trong [environment.json](environment.json),
+phân cách bằng dấu phẩy trong một `-Dtest=...`. Không dùng
+`-Dtest=*IntegrationTest`: repo có nhiều test gốc ngoài phạm vi và chữ
+Integration trong tên không tự chuyển test sang Failsafe. Lượt này dùng
+**Surefire**, lifecycle **test**.
 
 ## Viết suite trên nền chung
 
@@ -66,9 +68,9 @@ Lượt này dùng **Surefire**, lifecycle **test**.
 [TeamIntegrationTestBase](../../src/test/java/org/openelisglobal/team/integration/TeamIntegrationTestBase.java).
 Giữ tên suite đã chốt để runner chọn đúng. Từng `@Before` tạo hoặc nạp fixture
 của chính ca đó; dùng `flushAndClear()` trước lượt đọc lại. Kiểm tra bean của
-chuỗi bằng `requireRealBeans(...)`. Kế thừa lớp chung sẽ bật transaction test
-và rollback; riêng những ca cần chứng minh commit ngoài transaction phải thiết
-kế cleanup theo ID và đọc từ transaction khác rõ ràng.
+chuỗi bằng `requireRealBeans(...)`. Kế thừa lớp chung sẽ bật transaction test và
+rollback; riêng những ca cần chứng minh commit ngoài transaction phải thiết kế
+cleanup theo ID và đọc từ transaction khác rõ ràng.
 
 Ví dụ cấu trúc, nội dung assertion cần lấy từ bảng ca:
 
@@ -87,31 +89,31 @@ viết assertion và chạy I01–I05 của từng thành viên.
 
 [TeamIntegrationDatabaseConfig](../../src/test/java/org/openelisglobal/team/integration/TeamIntegrationDatabaseConfig.java)
 khóa PostgreSQL **14.4 bằng digest đa kiến trúc**, dùng lại seed và Liquibase
-của BaseTestConfig; URL/user/password lấy từ container trước khi tạo EntityManager.
-Không dùng SQL tùy biến sửa schema để vượt lỗi. Hệ thống dùng test persistence
-unit của repo, schema `clinlims`, migration context `test`.
+của BaseTestConfig; URL/user/password lấy từ container trước khi tạo
+EntityManager. Không dùng SQL tùy biến sửa schema để vượt lỗi. Hệ thống dùng
+test persistence unit của repo, schema `clinlims`, migration context `test`.
 
 Base gốc có NOT_SUPPORTED; lớp chung của nhóm thay bằng transaction test cùng
 JpaTransactionManager. Smoke ghi category, dictionary và localization qua
-service thật, flush/clear, đọc lại qua DAO, gọi ResultService, rồi xác minh
-sau rollback cả ba ID đã biến mất. Đây là kiểm tra đọc DB mới sau transaction;
-chỉ clear session không được coi là cleanup.
+service thật, flush/clear, đọc lại qua DAO, gọi ResultService, rồi xác minh sau
+rollback cả ba ID đã biến mất. Đây là kiểm tra đọc DB mới sau transaction; chỉ
+clear session không được coi là cleanup.
 
 ## Bean và quyền
 
 Xem [ma trận thật/mock](real-mock.md). Các bean ngoài chuỗi do AppTestConfig
 thay thế vẫn phải được ghi nhận. MockMvc từ lớp nền gọi Spring MVC thật nhưng
 không tự đại diện toàn bộ filter chain bảo mật production. I04/I05 cần tạo
-principal, UserSessionData, role Validation và quyền lab unit bằng service
-thật theo từng ca. Nếu kiểm tra authentication/filter thì phải thêm Security
-filter chain phù hợp và assertion riêng.
+principal, UserSessionData, role Validation và quyền lab unit bằng service thật
+theo từng ca. Nếu kiểm tra authentication/filter thì phải thêm Security filter
+chain phù hợp và assertion riêng.
 
 ## Minh chứng và bàn giao
 
-[verification.md](verification.md) ghi kết quả smoke thực tế; phần nghiệp vụ
-mỗi người lưu ở `team/evidence/integration/I01` đến `I05`. Giữ log Maven,
-Surefire XML, fixture, commit, cấu hình thật/mock và hậu điều kiện DB. Coverage
-là bổ sung, không có yêu cầu C2 100% cho Integration.
+[verification.md](verification.md) ghi kết quả smoke thực tế; phần nghiệp vụ mỗi
+người lưu ở `team/evidence/integration/I01` đến `I05`. Giữ log Maven, Surefire
+XML, fixture, commit, cấu hình thật/mock và hậu điều kiện DB. Coverage là bổ
+sung, không có yêu cầu C2 100% cho Integration.
 
 Tạo nhánh `integration/ten-ban` từ `team-main` sau khi cấu hình chung được
 review/merge. PR chỉ vào `team-main`. Smoke pass trên một máy không có nghĩa

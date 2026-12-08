@@ -26,19 +26,22 @@ public class U04GetMultiSelectSelectedIdValuesTest {
 
     @Parameterized.Parameters(name = "{0}")
     public static Collection<Object[]> cases() {
-        return Arrays.asList(new Object[][] {
-                { "TC_U04_01", "M", null, new String[][] {}, "" },
-                { "TC_U04_02", "M", "", new String[][] {}, "" },
-                { "TC_U04_03", "M", " \t ", new String[][] {}, "" },
-                { "TC_U04_04", "D", "101", new String[][] {}, "" },
-                { "TC_U04_05", "C", "101", new String[][] {}, "" },
+        return Arrays.asList(new Object[][] { { "TC_U04_01", "M", null, new String[][] {}, "" },
+                { "TC_U04_02", "M", "", new String[][] {}, "" }, { "TC_U04_03", "M", " \t ", new String[][] {}, "" },
+                { "TC_U04_04", "D", "101", new String[][] {}, "" }, { "TC_U04_05", "C", "101", new String[][] {}, "" },
                 { "TC_U04_06", null, "101", new String[][] {}, "" },
                 { "TC_U04_07", "M", "root", new String[][] {}, "" },
-                { "TC_U04_08", "M", "root", new String[][] { { "M", "101" } }, "101" },
-                { "TC_U04_09", "M", "root", new String[][] { { "M", "303" }, { "M", "101" }, { "M", "202" } }, "303,101,202" },
+                { "TC_U04_08", "M", "root", new String[][] { { "M", "101" } }, "101" }, { "TC_U04_09", "M", "root",
+                        new String[][] { { "M", "303" }, { "M", "101" }, { "M", "202" } }, "303,101,202" },
                 { "TC_U04_10", "M", "root", new String[][] { { "C", "202" } }, "202" },
-                { "TC_U04_11", "M", "root", new String[][] { { "M", null }, { "M", "" }, { "M", " \t " }, { "D", "999" }, { null, "999" }, { "", "999" } }, "" },
-                { "TC_U04_12", "M", "root", new String[][] { { "D", "999" }, { "M", "" }, { "M", "303" }, { "M", null }, { "A", "text" }, { "C", "101" }, { "M", " " } }, "303,101" },
+                { "TC_U04_11", "M", "root",
+                        new String[][] { { "M", null }, { "M", "" }, { "M", " \t " }, { "D", "999" }, { null, "999" },
+                                { "", "999" } },
+                        "" },
+                { "TC_U04_12", "M", "root",
+                        new String[][] { { "D", "999" }, { "M", "" }, { "M", "303" }, { "M", null }, { "A", "text" },
+                                { "C", "101" }, { "M", " " } },
+                        "303,101" },
                 { "TC_U04_13", "M", "root", new String[][] { { "M", "101" }, { "C", "101" } }, "101,101" } });
     }
 
@@ -50,7 +53,8 @@ public class U04GetMultiSelectSelectedIdValuesTest {
     private ResultServiceImpl service;
     private ResultDAO resultDAO;
 
-    public U04GetMultiSelectSelectedIdValuesTest(String id, String type, String value, String[][] rows, String expected) {
+    public U04GetMultiSelectSelectedIdValuesTest(String id, String type, String value, String[][] rows,
+            String expected) {
         this.id = id;
         this.type = type;
         this.value = value;

@@ -48,11 +48,10 @@ public class TeamIntegrationEnvironmentSmokeTest extends TeamIntegrationTestBase
 
     @Test
     public void G03_realServicesWriteReadAndRollbackOwnedData() throws Exception {
-        requireRealBeans(SampleService.class, AnalysisService.class, AnalysisDAO.class,
-                SampleAdditionalFieldDAO.class, DictionaryService.class, DictionaryDAO.class,
-                ResultService.class, ResultDAO.class, PatientService.class, ResultLimitService.class,
-                ResultsValidationUtility.class, AccessionValidationRestController.class,
-                ResultValidationService.class);
+        requireRealBeans(SampleService.class, AnalysisService.class, AnalysisDAO.class, SampleAdditionalFieldDAO.class,
+                DictionaryService.class, DictionaryDAO.class, ResultService.class, ResultDAO.class,
+                PatientService.class, ResultLimitService.class, ResultsValidationUtility.class,
+                AccessionValidationRestController.class, ResultValidationService.class);
         try (Connection connection = dataSource.getConnection()) {
             assertEquals("PostgreSQL", connection.getMetaData().getDatabaseProductName());
             String version = connection.getMetaData().getDatabaseProductVersion();

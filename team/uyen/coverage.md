@@ -6,14 +6,14 @@ Mỗi Unit chạy riêng suite của Uyên bằng JUnit 4 và agent JaCoCo 0.8.1
 `jacoco.append=false` với file `.exec` riêng ngăn cộng dồn từ các test gốc hay
 Unit khác. XML/HTML được xuất bằng project report-only sau lượt chạy tương ứng.
 Đọc counter `BRANCH` của đúng method có descriptor
-`(Lorg/openelisglobal/result/valueholder/Result;)Ljava/lang/String;`.
-C2 = covered / (covered + missed), không lấy coverage toàn class.
+`(Lorg/openelisglobal/result/valueholder/Result;)Ljava/lang/String;`. C2 =
+covered / (covered + missed), không lấy coverage toàn class.
 
 Helper `getDictEntry`, `Result.getValue`, `StringUtil.isScientificNotation`,
-`StringUtil.padMantissa` và bộ phân loại loại kết quả đều chạy thật. Ca test
-bao gồm những hành vi helper quan trọng, nhưng phần trăm method ngoài không
-được dùng để tuyên bố tất cả nhánh của helper đều được phủ. Report chọn một
-class để giữ minh chứng gọn; không áp dụng yêu cầu 100% cho toàn class.
+`StringUtil.padMantissa` và bộ phân loại loại kết quả đều chạy thật. Ca test bao
+gồm những hành vi helper quan trọng, nhưng phần trăm method ngoài không được
+dùng để tuyên bố tất cả nhánh của helper đều được phủ. Report chọn một class để
+giữ minh chứng gọn; không áp dụng yêu cầu 100% cho toàn class.
 
 ## U03
 
@@ -43,17 +43,17 @@ flowchart TD
     B9 -- Không, không khả thi --> F
 ```
 
-| Điều kiện | Ca cho hướng đúng | Ca cho hướng sai |
-| --- | --- | --- |
-| B1 value trống | 01–03 | 04–33 |
-| B2 dictionary variant | 04–07 | 08–33 |
-| B3 numeric | 08–26 | 27–33 |
-| B4 scientific notation | 19–26 | 08–18 |
-| B5 precision = 0 | 10–12 | 08–09, 13–18 |
-| B6 không chứa dấu chấm | 09, 13–14 | 08, 15–18 |
-| B7 vòng đệm i < precision | 13–15, 18 | 08–09, 16–17; thoát vòng ở 13–15, 18 |
-| B8 alpha | 27–28 | 29–33 |
-| B9 alpha value không trống | 27–28 | Không khả thi với Result thật ổn định |
+| Điều kiện                  | Ca cho hướng đúng | Ca cho hướng sai                      |
+| -------------------------- | ----------------- | ------------------------------------- |
+| B1 value trống             | 01–03             | 04–33                                 |
+| B2 dictionary variant      | 04–07             | 08–33                                 |
+| B3 numeric                 | 08–26             | 27–33                                 |
+| B4 scientific notation     | 19–26             | 08–18                                 |
+| B5 precision = 0           | 10–12             | 08–09, 13–18                          |
+| B6 không chứa dấu chấm     | 09, 13–14         | 08, 15–18                             |
+| B7 vòng đệm i < precision  | 13–15, 18         | 08–09, 16–17; thoát vòng ở 13–15, 18  |
+| B8 alpha                   | 27–28             | 29–33                                 |
+| B9 alpha value không trống | 27–28             | Không khả thi với Result thật ổn định |
 
 Các mã số trong bảng là hậu tố `TC_U03_`. Với B9, B1 đã trả về nếu
 `GenericValidator.isBlankOrNull(result.getValue())` đúng. Sau đó không có bước
@@ -90,36 +90,36 @@ flowchart TD
     APPEND --> C3
 ```
 
-| Điều kiện | Ca cho hướng đúng | Ca cho hướng sai |
-| --- | --- | --- |
-| C1 input value trống | 01–03 | 04–13 |
-| C2 input loại M | 07–13 | 04–06 |
-| C3 còn phần tử | 08–13 | 07 và thoát vòng ở 08–13 |
-| C4 value phần tử không trống | 08–13 | 11–12 |
-| C5 multiselect variant | 08–10, 12–13 | 11–12 |
-| C6 firstPass | 08–10, 12–13 | 09, 12–13 |
+| Điều kiện                    | Ca cho hướng đúng | Ca cho hướng sai         |
+| ---------------------------- | ----------------- | ------------------------ |
+| C1 input value trống         | 01–03             | 04–13                    |
+| C2 input loại M              | 07–13             | 04–06                    |
+| C3 còn phần tử               | 08–13             | 07 và thoát vòng ở 08–13 |
+| C4 value phần tử không trống | 08–13             | 11–12                    |
+| C5 multiselect variant       | 08–10, 12–13      | 11–12                    |
+| C6 firstPass                 | 08–10, 12–13      | 09, 12–13                |
 
-Các mã số là hậu tố `TC_U04_`. EC gồm list rỗng, một/nhiều phần tử, toàn phần
-tử bị lọc và list trộn. Dữ liệu không được sắp xếp sẵn giúp phát hiện sort sai;
-phần tử bị lọc ở đầu/giữa/cuối giúp phát hiện cập nhật firstPass sai và dấu
-phẩy dư. TC_U04_13 xác nhận không tự khử trùng ID.
+Các mã số là hậu tố `TC_U04_`. EC gồm list rỗng, một/nhiều phần tử, toàn phần tử
+bị lọc và list trộn. Dữ liệu không được sắp xếp sẵn giúp phát hiện sort sai;
+phần tử bị lọc ở đầu/giữa/cuối giúp phát hiện cập nhật firstPass sai và dấu phẩy
+dư. TC_U04_13 xác nhận không tự khử trùng ID.
 
 ## Kết quả thực nghiệm
 
 Mã ứng dụng và test đã chạy tại commit
-`878cfdac762671eafc1d2f6e66b5901c6c1af5d1`. Lượt ghi minh chứng ngày
-05/12/2026 dùng Java 21.0.8, Maven 3.9.11, JUnit 4.13.1, Mockito 2.21.0 và
-JaCoCo 0.8.12. Cả 46 ca đều pass; không có failure, error hoặc skipped.
+`878cfdac762671eafc1d2f6e66b5901c6c1af5d1`. Lượt ghi minh chứng ngày 05/12/2026
+dùng Java 21.0.8, Maven 3.9.11, JUnit 4.13.1, Mockito 2.21.0 và JaCoCo 0.8.12.
+Cả 46 ca đều pass; không có failure, error hoặc skipped.
 
-| Unit | Test pass | Nhánh phủ/tổng | C2 | Dòng phủ/tổng | Nhánh thiếu |
-| --- | --- | --- | --- | --- | --- |
-| U03 | 33/33 | 17/18 | 94,44% | 23/23 | B9 sai, dòng 169, không khả thi như phân tích trên |
-| U04 | 13/13 | 12/12 | 100% | 16/16 | Không có |
+| Unit | Test pass | Nhánh phủ/tổng | C2     | Dòng phủ/tổng | Nhánh thiếu                                        |
+| ---- | --------- | -------------- | ------ | ------------- | -------------------------------------------------- |
+| U03  | 33/33     | 17/18          | 94,44% | 23/23         | B9 sai, dòng 169, không khả thi như phân tích trên |
+| U04  | 13/13     | 12/12          | 100%   | 16/16         | Không có                                           |
 
-JaCoCo HTML làm tròn C2 U03 thành 94%; tỷ lệ chính xác 17/18 là 94,44%.
-Không sửa mẫu số JaCoCo thành 17 để tuyên bố C2 100%. Cả 17 nhánh khả thi
-của U03 đều được thực thi. Helper `getDictEntry` có 2/2 nhánh được phủ trong
-lượt U03. Bộ đếm dòng khác với nhánh: phủ hết dòng không có nghĩa phủ hết nhánh.
+JaCoCo HTML làm tròn C2 U03 thành 94%; tỷ lệ chính xác 17/18 là 94,44%. Không
+sửa mẫu số JaCoCo thành 17 để tuyên bố C2 100%. Cả 17 nhánh khả thi của U03 đều
+được thực thi. Helper `getDictEntry` có 2/2 nhánh được phủ trong lượt U03. Bộ
+đếm dòng khác với nhánh: phủ hết dòng không có nghĩa phủ hết nhánh.
 
 Minh chứng độc lập:
 

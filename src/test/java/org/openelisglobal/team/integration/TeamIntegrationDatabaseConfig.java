@@ -12,8 +12,8 @@ import org.testcontainers.utility.DockerImageName;
 @Configuration
 public class TeamIntegrationDatabaseConfig extends BaseTestConfig {
     public static final String POSTGRES_IMAGE = "postgres:14.4@sha256:9ceb24f8c5f15c053d973a3610866f473690875dc13eb3282b45302189321040";
-    private static final PostgreSQLContainer<?> DATABASE =
-            new PostgreSQLContainer<>(DockerImageName.parse(POSTGRES_IMAGE).asCompatibleSubstituteFor("postgres"));
+    private static final PostgreSQLContainer<?> DATABASE = new PostgreSQLContainer<>(
+            DockerImageName.parse(POSTGRES_IMAGE).asCompatibleSubstituteFor("postgres"));
 
     @Override
     protected PostgreSQLContainer<?> databaseContainer() {

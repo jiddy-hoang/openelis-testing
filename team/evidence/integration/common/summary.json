@@ -67,7 +67,7 @@
         },
         {
           "path": "run-1/surefire/TEST-org.openelisglobal.team.integration.TeamIntegrationEnvironmentSmokeTest.xml",
-          "sha256": "fec2d1415fa0f5abc2f4b96bab79a2c9428deb816fbcd71f3d6bf99487cefb5b"
+          "sha256": "4e978ffd3f3d12de06670a1848d965330a3b3d60494aeb990f575d18aa7eeddb"
         }
       ]
     },
@@ -133,10 +133,10 @@
         },
         {
           "path": "run-2/surefire/TEST-org.openelisglobal.team.integration.TeamIntegrationEnvironmentSmokeTest.xml",
-          "sha256": "9cc9103635cfc43d820d8f9621cea505ea8c51ee3fa873e13cd6111c7a00e0e0"
+          "sha256": "4e1aab237c39c79549d64454acaa6ba827b7b4fc5acd4fc7f5c6a1d7a994055b"
         }
       ]
     }
   ],
-  "checksum_format": "Files normalized to UTF-8 without BOM and LF, matching team/.gitattributes before SHA-256."
+  "checksum_format": "Files normalized to UTF-8 without BOM and LF, matching team/.gitattributes before SHA-256. XML also has trailing spaces removed and a final newline for Spotless; test values are unchanged."
 }

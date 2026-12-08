@@ -31,23 +31,20 @@ public abstract class TeamIntegrationTestBase extends BaseWebContextSensitiveTes
     public void requireTeamTransaction() {
         assertTrue("Team integration tests must start a rollback-managed transaction", TestTransaction.isActive());
         assertTrue("Team integration transactions must roll back", TestTransaction.isFlaggedForRollback());
-        requireRealBeans(
-                org.openelisglobal.sample.service.SampleService.class,
+        requireRealBeans(org.openelisglobal.sample.service.SampleService.class,
                 org.openelisglobal.analysis.service.AnalysisService.class,
                 org.openelisglobal.analysis.dao.AnalysisDAO.class,
                 org.openelisglobal.sample.dao.SampleAdditionalFieldDAO.class,
                 org.openelisglobal.dictionary.service.DictionaryService.class,
                 org.openelisglobal.dictionary.dao.DictionaryDAO.class,
-                org.openelisglobal.result.service.ResultService.class,
-                org.openelisglobal.result.dao.ResultDAO.class,
+                org.openelisglobal.result.service.ResultService.class, org.openelisglobal.result.dao.ResultDAO.class,
                 org.openelisglobal.patient.service.PatientService.class,
                 org.openelisglobal.resultlimit.service.ResultLimitService.class,
                 org.openelisglobal.resultlimits.dao.ResultLimitDAO.class,
                 org.openelisglobal.resultvalidation.util.ResultsValidationUtility.class,
                 org.openelisglobal.resultvalidation.controller.rest.AccessionValidationRestController.class,
                 org.openelisglobal.resultvalidation.service.ResultValidationService.class,
-                org.openelisglobal.alert.service.AlertService.class,
-                org.openelisglobal.alert.dao.AlertDAO.class,
+                org.openelisglobal.alert.service.AlertService.class, org.openelisglobal.alert.dao.AlertDAO.class,
                 org.openelisglobal.qaevent.service.NCEventService.class,
                 org.openelisglobal.qaevent.dao.NCEventDAO.class,
                 org.openelisglobal.qaevent.service.NceSpecimenService.class,
@@ -63,7 +60,9 @@ public abstract class TeamIntegrationTestBase extends BaseWebContextSensitiveTes
         teamEntityManager.clear();
     }
 
-    /** Fail early if a boundary under test was accidentally replaced with a mock. */
+    /**
+     * Fail early if a boundary under test was accidentally replaced with a mock.
+     */
     protected void requireRealBeans(Class<?>... types) {
         for (Class<?> type : types) {
             Map<String, ?> beans = webApplicationContext.getBeansOfType(type);
