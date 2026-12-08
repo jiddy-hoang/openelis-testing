@@ -9,10 +9,15 @@ Spring context, ranh giới transaction, smoke và cách lưu minh chứng;
 
 ## Chuẩn bị máy
 
+Setup đã merge vào `team-main` qua
+[PR #4](https://github.com/jiddy-hoang/openelis-testing/pull/4). Smoke trên
+commit merge `2798d4f60` đã pass và xác minh rollback.
+
 1. Java **21**, Maven **3.9.11** đã dùng để xác minh, Git và Docker đang chạy
    Linux containers. Bật Docker Desktop trước khi chạy. Lượt đầu cần mạng và
    dung lượng tải PostgreSQL, Ryuk và Maven dependency.
-2. Checkout nhánh setup đã review, khởi tạo submodule đúng pin:
+2. Cập nhật `team-main` (`git fetch origin`, `git switch team-main`,
+   `git pull --ff-only origin team-main`), khởi tạo submodule đúng pin:
    `git submodule update --init --recursive`. Dựng dependency dataexport nếu
    cache máy chưa có:
    `mvn -f dataexport/pom.xml install -DskipTests -Dmaven.test.skip=true`. Kiểm
@@ -20,7 +25,7 @@ Spring context, ranh giới transaction, smoke và cách lưu minh chứng;
 3. Dùng [settings.xml](settings.xml) để ưu tiên Central khi tải dependency.
    Không sao chép cache, đường dẫn tuyệt đối hoặc mật khẩu từ máy khác.
 4. Chạy smoke hai lần. Chỉ bắt đầu các suite nghiệp vụ khi smoke pass, rollback
-   đã được xác nhận và cấu hình chung được nhóm review.
+   đã được xác nhận trên máy mình.
 
 DB test do Testcontainers tạo, dùng port ngẫu nhiên, không kết nối DB của ứng
 dụng/System Test. Không cần bật stack web. Docker context được chọn trên máy
@@ -115,6 +120,10 @@ người lưu ở `team/evidence/integration/I01` đến `I05`. Giữ log Maven,
 XML, fixture, commit, cấu hình thật/mock và hậu điều kiện DB. Coverage là bổ
 sung, không có yêu cầu C2 100% cho Integration.
 
-Tạo nhánh `integration/ten-ban` từ `team-main` sau khi cấu hình chung được
-review/merge. PR chỉ vào `team-main`. Smoke pass trên một máy không có nghĩa
-toàn bộ 5 suite hoặc tất cả máy thành viên đã pass.
+Tạo nhánh `integration/ten-ban` từ `team-main` mới nhất sau khi Smoke trên máy
+mình pass. PR chỉ vào `team-main`. Smoke pass trên một máy không có nghĩa toàn
+bộ 5 suite hoặc tất cả máy thành viên đã pass.
+
+Khi lưu XML minh chứng vào Git, chuẩn hóa LF, bỏ khoảng trắng cuối dòng và thêm
+newline cuối file theo Spotless; cập nhật checksum sau bước này. Giữ nguyên số
+liệu test và nội dung assertion trong report.
