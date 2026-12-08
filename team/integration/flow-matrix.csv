@@ -1,0 +1,7 @@
+cluster,owner,reviewer,suite,entry,real_boundary,data_owner,evidence,status
+I01,Thuy,Uyen,I01SampleIntegrationTest,"SampleService.sampleContainsTest;saveSampleAdditionalField","SampleService;AnalysisService/DAO;SampleAdditionalFieldDAO;PostgreSQL",I01,"team/evidence/integration/I01",DESIGNED_NOT_RUN
+I02,Uyen,Tung,I02ResultValueIntegrationTest,"ResultService.getSimpleResultValue;getMultiSelectSelectedIdValues","ResultService;DictionaryService/DAO;ResultDAO;PostgreSQL",I02,"team/evidence/integration/I02",DESIGNED_NOT_RUN
+I03,Tung,Trung,I03ValidationSignalIntegrationTest,ResultsValidationUtility.getValidationAnalysisBySample,"Utility;Analysis/Result/Sample/Patient/Test/ResultLimit services and DAOs;ValidationSignals;PostgreSQL",I03,"team/evidence/integration/I03",DESIGNED_NOT_RUN
+I04,Trung,Van,I04ValidationQueueIntegrationTest,GET /rest/AccessionValidation,"Controller;Utility;services/DAOs;real QC/NCE/Alert signals;PostgreSQL",I04,"team/evidence/integration/I04",DESIGNED_NOT_RUN
+I05-a,Van,Thuy,I05ReleaseIntegrationTest,POST /rest/AccessionValidation/release-clear,"Controller;allClear;createUpdateList;persistdata;Analysis/Result/Sample/Note services/DAOs;PostgreSQL",I05,"team/evidence/integration/I05",DESIGNED_NOT_RUN
+I05-b,Van,Thuy,I05ReleaseIntegrationTest,POST /rest/AccessionValidation/analysis/{analysisId}/release,"Controller;rejectIfStale;isStale;persistSingleAnalysis;persistdata;services/DAOs;PostgreSQL",I05,"team/evidence/integration/I05",DESIGNED_NOT_RUN

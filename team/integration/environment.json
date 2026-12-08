@@ -1,0 +1,26 @@
+{
+  "source_baseline": "ab77c88bb4dc8d7004a9eaf14847dda3e0ad3bdb",
+  "java_major": 21,
+  "maven_verified": "3.9.11",
+  "junit": "4.13.1",
+  "spring_test": "baseline pom.xml",
+  "runner": "Maven Surefire 3.2.5, test lifecycle",
+  "postgres_image": "postgres:14.4@sha256:9ceb24f8c5f15c053d973a3610866f473690875dc13eb3282b45302189321040",
+  "initialization": [
+    "src/test/resources/postgre-db-init",
+    "classpath:liquibase/base-changelog.xml (contexts=test)"
+  ],
+  "test_context": [
+    "TeamIntegrationDatabaseConfig",
+    "AppTestConfig",
+    "profile=test"
+  ],
+  "transaction": "TeamIntegrationTestBase overrides NOT_SUPPORTED with @Transactional + @Rollback",
+  "suites": {
+    "I01": "I01SampleIntegrationTest",
+    "I02": "I02ResultValueIntegrationTest",
+    "I03": "I03ValidationSignalIntegrationTest",
+    "I04": "I04ValidationQueueIntegrationTest",
+    "I05": "I05ReleaseIntegrationTest"
+  }
+}
