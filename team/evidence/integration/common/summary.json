@@ -1,0 +1,142 @@
+{
+  "source_commit": "f76b1969f4f484f45f280c3b9adbf2a64893a844",
+  "baseline": "ab77c88bb4dc8d7004a9eaf14847dda3e0ad3bdb",
+  "status": "PASS",
+  "scope": "G03 environment smoke only. Business suites I01-I05 are designed, not executed.",
+  "real_bean_types": 24,
+  "runs": [
+    {
+      "directory": "run-1",
+      "result": {
+        "source_commit": "f76b1969f4f484f45f280c3b9adbf2a64893a844",
+        "source_dirty": false,
+        "suite": "Smoke",
+        "expected_classes": [
+          "TeamIntegrationEnvironmentSmokeTest"
+        ],
+        "iteration": 1,
+        "java": "java version \"21.0.8\" 2025-07-15 LTS\r\nJava(TM) SE Runtime Environment (build 21.0.8+12-LTS-250)\r\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.8+12-LTS-250, mixed mode, sharing)",
+        "docker_context": "desktop-linux",
+        "docker_server": "29.9.2",
+        "postgres_image": "postgres:14.4@sha256:9ceb24f8c5f15c053d973a3610866f473690875dc13eb3282b45302189321040",
+        "recorded_at_utc": "2026-12-08T18:38:36.1893117Z",
+        "status": "PASS",
+        "reports": [
+          {
+            "skipped": 0,
+            "class": "org.openelisglobal.team.integration.TeamIntegrationEnvironmentSmokeTest",
+            "tests": 1,
+            "errors": 0,
+            "failures": 0
+          }
+        ],
+        "command_arguments": [
+          "-B",
+          "-s",
+          "C:\\Users\\Admin\\Documents\\Codex\\openelis-testing.worktrees\\https-docs-google-com-document-d-1pnhvzrswhrbtaw\\team\\integration\\settings.xml",
+          "-Dmaven.repo.local=C:/Users/Admin/.m2/repository",
+          "-o",
+          "-Dtest=TeamIntegrationEnvironmentSmokeTest",
+          "-DfailIfNoTests=true",
+          "-Dsurefire.failIfNoSpecifiedTests=true",
+          "-DskipTests=false",
+          "-Dmaven.test.skip=false",
+          "-Dteam.integration.evidence=C:\\Users\\Admin\\Documents\\Codex\\openelis-testing.worktrees\\https-docs-google-com-document-d-1pnhvzrswhrbtaw\\team\\integration\\.runs\\Smoke-20261208T183836178Z-1",
+          "-Djacoco.append=false",
+          "-Djacoco.destFile=C:\\Users\\Admin\\Documents\\Codex\\openelis-testing.worktrees\\https-docs-google-com-document-d-1pnhvzrswhrbtaw\\team\\integration\\.runs\\Smoke-20261208T183836178Z-1/jacoco.exec",
+          "test"
+        ],
+        "maven_exit_code": 0
+      },
+      "files": [
+        {
+          "path": "run-1/maven.log",
+          "sha256": "7a0b000cb45537c592abafacbdcb8f16b4efd1b33971f0da2835a95bc8fe6c28"
+        },
+        {
+          "path": "run-1/postgres.log",
+          "sha256": "3caea65bdf5a20e92d996bbc2826fc8d5e75332cd7045d8e406ef6c62c5be67b"
+        },
+        {
+          "path": "run-1/real-beans.txt",
+          "sha256": "3c673f63ed4f2d67c0625c3a39b4e024005b1a4d963e290dc6dbd0bfbb042afc"
+        },
+        {
+          "path": "run-1/summary.json",
+          "sha256": "1878a025bbfcda3b0cd561c5c6bb6becca91a4fa8ad6651d2c7a6a28eaca992e"
+        },
+        {
+          "path": "run-1/surefire/TEST-org.openelisglobal.team.integration.TeamIntegrationEnvironmentSmokeTest.xml",
+          "sha256": "fec2d1415fa0f5abc2f4b96bab79a2c9428deb816fbcd71f3d6bf99487cefb5b"
+        }
+      ]
+    },
+    {
+      "directory": "run-2",
+      "result": {
+        "source_commit": "f76b1969f4f484f45f280c3b9adbf2a64893a844",
+        "source_dirty": false,
+        "suite": "Smoke",
+        "expected_classes": [
+          "TeamIntegrationEnvironmentSmokeTest"
+        ],
+        "iteration": 2,
+        "java": "java version \"21.0.8\" 2025-07-15 LTS\r\nJava(TM) SE Runtime Environment (build 21.0.8+12-LTS-250)\r\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.8+12-LTS-250, mixed mode, sharing)",
+        "docker_context": "desktop-linux",
+        "docker_server": "29.9.2",
+        "postgres_image": "postgres:14.4@sha256:9ceb24f8c5f15c053d973a3610866f473690875dc13eb3282b45302189321040",
+        "recorded_at_utc": "2026-12-08T18:40:15.0202884Z",
+        "status": "PASS",
+        "reports": [
+          {
+            "skipped": 0,
+            "class": "org.openelisglobal.team.integration.TeamIntegrationEnvironmentSmokeTest",
+            "tests": 1,
+            "errors": 0,
+            "failures": 0
+          }
+        ],
+        "command_arguments": [
+          "-B",
+          "-s",
+          "C:\\Users\\Admin\\Documents\\Codex\\openelis-testing.worktrees\\https-docs-google-com-document-d-1pnhvzrswhrbtaw\\team\\integration\\settings.xml",
+          "-Dmaven.repo.local=C:/Users/Admin/.m2/repository",
+          "-o",
+          "-Dtest=TeamIntegrationEnvironmentSmokeTest",
+          "-DfailIfNoTests=true",
+          "-Dsurefire.failIfNoSpecifiedTests=true",
+          "-DskipTests=false",
+          "-Dmaven.test.skip=false",
+          "-Dteam.integration.evidence=C:\\Users\\Admin\\Documents\\Codex\\openelis-testing.worktrees\\https-docs-google-com-document-d-1pnhvzrswhrbtaw\\team\\integration\\.runs\\Smoke-20261208T184015018Z-2",
+          "-Djacoco.append=false",
+          "-Djacoco.destFile=C:\\Users\\Admin\\Documents\\Codex\\openelis-testing.worktrees\\https-docs-google-com-document-d-1pnhvzrswhrbtaw\\team\\integration\\.runs\\Smoke-20261208T184015018Z-2/jacoco.exec",
+          "test"
+        ],
+        "maven_exit_code": 0
+      },
+      "files": [
+        {
+          "path": "run-2/maven.log",
+          "sha256": "ec74d9a12aea5ca2e122c388dfddce810f08363591b6fd574c54ff69a6d53c19"
+        },
+        {
+          "path": "run-2/postgres.log",
+          "sha256": "19e103ab74f15ed5b807300661526f0d0d95ce3cbf6e26f499a5e904e4092a2f"
+        },
+        {
+          "path": "run-2/real-beans.txt",
+          "sha256": "3c673f63ed4f2d67c0625c3a39b4e024005b1a4d963e290dc6dbd0bfbb042afc"
+        },
+        {
+          "path": "run-2/summary.json",
+          "sha256": "8739e1593aa14e6e19b26260574c829e9784787649ce109f2f69e798bdd2f203"
+        },
+        {
+          "path": "run-2/surefire/TEST-org.openelisglobal.team.integration.TeamIntegrationEnvironmentSmokeTest.xml",
+          "sha256": "9cc9103635cfc43d820d8f9621cea505ea8c51ee3fa873e13cd6111c7a00e0e0"
+        }
+      ]
+    }
+  ],
+  "checksum_format": "Files normalized to UTF-8 without BOM and LF, matching team/.gitattributes before SHA-256."
+}
