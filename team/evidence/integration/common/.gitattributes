@@ -1,0 +1,3 @@
+# Preserve generated Maven/Surefire transcripts including their whitespace.
+*.log -whitespace
+*.xml -whitespace

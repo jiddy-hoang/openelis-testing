@@ -2,8 +2,8 @@
 
 ## Mục tiêu
 
-Kiểm thử một luồng nghiệp vụ thống nhất trên OpenELIS 3.3.0 xuyên suốt ba cấp độ.
-Nhóm không xây ứng dụng mới và chưa thay đổi quy tắc nghiệp vụ của baseline.
+Kiểm thử một luồng nghiệp vụ thống nhất trên OpenELIS 3.3.0 xuyên suốt ba cấp
+độ. Nhóm không xây ứng dụng mới và chưa thay đổi quy tắc nghiệp vụ của baseline.
 
 ## Trong phạm vi
 
@@ -16,32 +16,33 @@ Nhóm không xây ứng dụng mới và chưa thay đổi quy tắc nghiệp v�
 
 ## Vai trò dự kiến
 
-| Vai trò nghiệp vụ | Quyền/Role có trong mã nguồn để đối chiếu |
-|---|---|
-| Quản trị | `Global Administrator`, quản lý tài khoản và cấu hình |
-| Tiếp nhận mẫu | `Reception` |
-| Nhập kết quả | `Results` |
-| Duyệt kết quả | `Validation` |
-| Xem báo cáo | `Reports` |
+| Vai trò nghiệp vụ | Quyền/Role có trong mã nguồn để đối chiếu             |
+| ----------------- | ----------------------------------------------------- |
+| Quản trị          | `Global Administrator`, quản lý tài khoản và cấu hình |
+| Tiếp nhận mẫu     | `Reception`                                           |
+| Nhập kết quả      | `Results`                                             |
+| Duyệt kết quả     | `Validation`                                          |
+| Xem báo cáo       | `Reports`                                             |
 
-Tên trên đối chiếu từ `src/main/java/org/openelisglobal/common/constants/Constants.java`.
-Cần xác nhận cách gán Role theo lab unit và hành vi thực tế trên bản chạy trước khi
-viết expected result. Hiện mới xác minh khả năng chạy/đăng nhập admin, chưa coi các
+Tên trên đối chiếu từ
+`src/main/java/org/openelisglobal/common/constants/Constants.java`. Cần xác nhận
+cách gán Role theo lab unit và hành vi thực tế trên bản chạy trước khi viết
+expected result. Hiện mới xác minh khả năng chạy/đăng nhập admin, chưa coi các
 tài khoản vai trò chuyên biệt hoặc dữ liệu nghiệp vụ đã được tạo sẵn.
 
 ## Kế hoạch ba giai đoạn
 
-| Giai đoạn | Đối tượng | Cách thực hiện | Minh chứng |
-|---|---|---|---|
-| Unit | Khoảng 10 hàm có logic trong mẫu, validation, kết quả/trạng thái | EC/BVA/DT khi phù hợp; phân tích nhánh và đo branch coverage. Mock phụ thuộc bên ngoài unit. | Bảng test, source test, log, JaCoCo HTML/XML |
-| Integration | Các chuỗi Controller–Service–DAO–DB và service gọi service | Thành phần trong chuỗi phải chạy thật; DB test độc lập, mỗi test sở hữu dữ liệu của nó. | Sơ đồ dependency, ma trận phụ thuộc, log và assertion dữ liệu |
-| System | User Story tiếp nhận–nhập–duyệt, quyền được phép/bị từ chối | Chỉ Playwright cho test mới; thao tác trên Web UI và assertion kết quả nhìn thấy được. | Report, screenshot, video/trace, commit và cấu hình chạy |
+| Giai đoạn   | Đối tượng                                                        | Cách thực hiện                                                                               | Minh chứng                                                    |
+| ----------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Unit        | Khoảng 10 hàm có logic trong mẫu, validation, kết quả/trạng thái | EC/BVA/DT khi phù hợp; phân tích nhánh và đo branch coverage. Mock phụ thuộc bên ngoài unit. | Bảng test, source test, log, JaCoCo HTML/XML                  |
+| Integration | Các chuỗi Controller–Service–DAO–DB và service gọi service       | Thành phần trong chuỗi phải chạy thật; DB test độc lập, mỗi test sở hữu dữ liệu của nó.      | Sơ đồ dependency, ma trận phụ thuộc, log và assertion dữ liệu |
+| System      | User Story tiếp nhận–nhập–duyệt, quyền được phép/bị từ chối      | Chỉ Playwright cho test mới; thao tác trên Web UI và assertion kết quả nhìn thấy được.       | Report, screenshot, video/trace, commit và cấu hình chạy      |
 
 Các điểm bắt đầu khảo sát: `SampleServiceImpl`, `ResultValidationController`,
 `ResultValidationServiceImpl`, các validator và dịch vụ trạng thái liên quan.
 Danh sách khoảng 10 hàm cụ thể và User Story chưa chốt; không chọn getter/setter
-chỉ để đủ số lượng. Coverage mục tiêu được quyết định sau khi lập danh sách nhánh
-và kiểm tra tính khả thi, không tự coi phải đạt 100% mọi hàm.
+chỉ để đủ số lượng. Coverage mục tiêu được quyết định sau khi lập danh sách
+nhánh và kiểm tra tính khả thi, không tự coi phải đạt 100% mọi hàm.
 
 ## Ngoài phạm vi ban đầu
 

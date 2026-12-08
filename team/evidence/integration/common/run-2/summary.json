@@ -1,0 +1,41 @@
+{
+  "source_commit": "f76b1969f4f484f45f280c3b9adbf2a64893a844",
+  "source_dirty": false,
+  "suite": "Smoke",
+  "expected_classes": [
+    "TeamIntegrationEnvironmentSmokeTest"
+  ],
+  "iteration": 2,
+  "java": "java version \"21.0.8\" 2025-07-15 LTS\r\nJava(TM) SE Runtime Environment (build 21.0.8+12-LTS-250)\r\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.8+12-LTS-250, mixed mode, sharing)",
+  "docker_context": "desktop-linux",
+  "docker_server": "29.9.2",
+  "postgres_image": "postgres:14.4@sha256:9ceb24f8c5f15c053d973a3610866f473690875dc13eb3282b45302189321040",
+  "recorded_at_utc": "2026-12-08T18:40:15.0202884Z",
+  "status": "PASS",
+  "reports": [
+    {
+      "skipped": 0,
+      "class": "org.openelisglobal.team.integration.TeamIntegrationEnvironmentSmokeTest",
+      "tests": 1,
+      "errors": 0,
+      "failures": 0
+    }
+  ],
+  "command_arguments": [
+    "-B",
+    "-s",
+    "C:\\Users\\Admin\\Documents\\Codex\\openelis-testing.worktrees\\https-docs-google-com-document-d-1pnhvzrswhrbtaw\\team\\integration\\settings.xml",
+    "-Dmaven.repo.local=C:/Users/Admin/.m2/repository",
+    "-o",
+    "-Dtest=TeamIntegrationEnvironmentSmokeTest",
+    "-DfailIfNoTests=true",
+    "-Dsurefire.failIfNoSpecifiedTests=true",
+    "-DskipTests=false",
+    "-Dmaven.test.skip=false",
+    "-Dteam.integration.evidence=C:\\Users\\Admin\\Documents\\Codex\\openelis-testing.worktrees\\https-docs-google-com-document-d-1pnhvzrswhrbtaw\\team\\integration\\.runs\\Smoke-20261208T184015018Z-2",
+    "-Djacoco.append=false",
+    "-Djacoco.destFile=C:\\Users\\Admin\\Documents\\Codex\\openelis-testing.worktrees\\https-docs-google-com-document-d-1pnhvzrswhrbtaw\\team\\integration\\.runs\\Smoke-20261208T184015018Z-2/jacoco.exec",
+    "test"
+  ],
+  "maven_exit_code": 0
+}

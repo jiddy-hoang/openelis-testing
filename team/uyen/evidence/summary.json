@@ -1,0 +1,71 @@
+{
+    "source_commit":  "878cfdac762671eafc1d2f6e66b5901c6c1af5d1",
+    "recorded_at_utc":  "2026-12-05T15:39:13.8648836Z",
+    "scope":  "Only Uyen U03 and U04; independent execution data per suite. Not full CI or team test results.",
+    "units":  [
+                  {
+                      "unit":  "U03",
+                      "suite":  "U03GetSimpleResultValueTest",
+                      "method":  "getSimpleResultValue",
+                      "tests":  33,
+                      "failures":  0,
+                      "errors":  0,
+                      "skipped":  0,
+                      "counters":  {
+                                       "INSTRUCTION":  {
+                                                           "covered":  108,
+                                                           "missed":  0
+                                                       },
+                                       "BRANCH":  {
+                                                      "covered":  17,
+                                                      "missed":  1
+                                                  },
+                                       "LINE":  {
+                                                    "covered":  23,
+                                                    "missed":  0
+                                                },
+                                       "COMPLEXITY":  {
+                                                          "covered":  9,
+                                                          "missed":  1
+                                                      },
+                                       "METHOD":  {
+                                                      "covered":  1,
+                                                      "missed":  0
+                                                  }
+                                   },
+                      "xml_sha256":  "66d88d6e29a8641d4ea5db5390edeee2040286d01b45a22d337eb059ff273007"
+                  },
+                  {
+                      "unit":  "U04",
+                      "suite":  "U04GetMultiSelectSelectedIdValuesTest",
+                      "method":  "getMultiSelectSelectedIdValues",
+                      "tests":  13,
+                      "failures":  0,
+                      "errors":  0,
+                      "skipped":  0,
+                      "counters":  {
+                                       "INSTRUCTION":  {
+                                                           "covered":  63,
+                                                           "missed":  0
+                                                       },
+                                       "BRANCH":  {
+                                                      "covered":  12,
+                                                      "missed":  0
+                                                  },
+                                       "LINE":  {
+                                                    "covered":  16,
+                                                    "missed":  0
+                                                },
+                                       "COMPLEXITY":  {
+                                                          "covered":  7,
+                                                          "missed":  0
+                                                      },
+                                       "METHOD":  {
+                                                      "covered":  1,
+                                                      "missed":  0
+                                                  }
+                                   },
+                      "xml_sha256":  "ea0289bc95f0eb9c0fbbacc6e0e44fbcfb0a7fb6d0ec900c2a85a665a97ce1e2"
+                  }
+              ]
+}
