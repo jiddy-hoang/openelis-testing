@@ -1,0 +1,16 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------< org.openelisglobal.team:trung-unit-evidence >-------------
+[INFO] Building trung-unit-evidence 1
+[INFO]   from U07-U08-report-pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (default-cli) @ trung-unit-evidence ---
+[INFO] Loading execution data file /Users/macbook/testfinal/openelis-testing/team/unit-test/../../target/trung-U08.exec
+[INFO] Analyzed bundle 'trung-unit-evidence' with 1 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.423 s
+[INFO] Finished at: 2026-12-09T04:18:56+07:00
+[INFO] ------------------------------------------------------------------------

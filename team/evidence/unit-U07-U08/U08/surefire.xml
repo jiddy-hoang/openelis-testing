@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.openelisglobal.resultvalidation.util.U08IsClearTest" time="0.046" tests="14" errors="0" skipped="0" failures="0">
+  <testcase name="TC_U08_09_ackPending_notClear" classname="org.openelisglobal.resultvalidation.util.U08IsClearTest" time="0.005"/>
+  <testcase name="TC_U08_13_qcLowerCaseFail_clear" classname="org.openelisglobal.resultvalidation.util.U08IsClearTest" time="0.0"/>
+  <testcase name="TC_U08_11_qcNull_clear" classname="org.openelisglobal.resultvalidation.util.U08IsClearTest" time="0.0"/>
+  <testcase name="TC_U08_08_nonconforming_notClear" classname="org.openelisglobal.resultvalidation.util.U08IsClearTest" time="0.0"/>
+  <testcase name="TC_U08_10_qcUnknown_clear" classname="org.openelisglobal.resultvalidation.util.U08IsClearTest" time="0.0"/>
+  <testcase name="TC_U08_07_critical_notClear" classname="org.openelisglobal.resultvalidation.util.U08IsClearTest" time="0.0"/>
+  <testcase name="TC_U08_02_rangeUnknown_notClear" classname="org.openelisglobal.resultvalidation.util.U08IsClearTest" time="0.0"/>
+  <testcase name="TC_U08_12_qcEmpty_clear" classname="org.openelisglobal.resultvalidation.util.U08IsClearTest" time="0.001"/>
+  <testcase name="TC_U08_03_outOfRange_notClear" classname="org.openelisglobal.resultvalidation.util.U08IsClearTest" time="0.0"/>
+  <testcase name="TC_U08_01_allConditionsAllow_clear" classname="org.openelisglobal.resultvalidation.util.U08IsClearTest" time="0.0"/>
+  <testcase name="TC_U08_05_nceOpen_notClear" classname="org.openelisglobal.resultvalidation.util.U08IsClearTest" time="0.0"/>
+  <testcase name="TC_U08_06_modified_notClear" classname="org.openelisglobal.resultvalidation.util.U08IsClearTest" time="0.001"/>
+  <testcase name="TC_U08_04_qcFail_notClear" classname="org.openelisglobal.resultvalidation.util.U08IsClearTest" time="0.0"/>
+  <testcase name="TC_U08_14_fullDecisionTable_onlyOneCombinationIsClear" classname="org.openelisglobal.resultvalidation.util.U08IsClearTest" time="0.0"/>
+</testsuite>
