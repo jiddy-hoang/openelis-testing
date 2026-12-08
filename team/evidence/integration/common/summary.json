@@ -138,5 +138,72 @@
       ]
     }
   ],
-  "checksum_format": "Files normalized to UTF-8 without BOM and LF, matching team/.gitattributes before SHA-256. XML also has trailing spaces removed and a final newline for Spotless; test values are unchanged."
+  "checksum_format": "Files normalized to UTF-8 without BOM and LF, matching team/.gitattributes before SHA-256. XML also has trailing spaces removed and a final newline for Spotless; test values are unchanged.",
+  "post_merge_validation": {
+    "pull_request": "https://github.com/jiddy-hoang/openelis-testing/pull/4",
+    "real_bean_types": 24,
+    "files": [
+      {
+        "sha256": "3dd0a1318205a1f2406cbcb8fc0f57adb099fccbe6b74befd7fc5fdde28b52b8",
+        "path": "post-merge/maven.log"
+      },
+      {
+        "sha256": "37e5ac60ebc1463826addec4deb6fe1842a8a72dcb130f6c87dc40f2e02e685b",
+        "path": "post-merge/postgres.log"
+      },
+      {
+        "sha256": "3c673f63ed4f2d67c0625c3a39b4e024005b1a4d963e290dc6dbd0bfbb042afc",
+        "path": "post-merge/real-beans.txt"
+      },
+      {
+        "sha256": "5fb1d5eda2978b0e59af3af7c6c3a2a988415b3254e62250bfcebd09eec722bc",
+        "path": "post-merge/summary.json"
+      },
+      {
+        "sha256": "576b25ec445b699eb9f4e85a7e0482c778816107916a9019f8c013580daf4378",
+        "path": "post-merge/surefire/TEST-org.openelisglobal.team.integration.TeamIntegrationEnvironmentSmokeTest.xml"
+      }
+    ],
+    "result": {
+      "source_commit": "2798d4f601606645423a26b73b1622dea98be6df",
+      "source_dirty": false,
+      "suite": "Smoke",
+      "expected_classes": [
+        "TeamIntegrationEnvironmentSmokeTest"
+      ],
+      "iteration": 1,
+      "java": "java version \"21.0.8\" 2025-07-15 LTS\r\nJava(TM) SE Runtime Environment (build 21.0.8+12-LTS-250)\r\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.8+12-LTS-250, mixed mode, sharing)",
+      "docker_context": "desktop-linux",
+      "docker_server": "29.9.2",
+      "postgres_image": "postgres:14.4@sha256:9ceb24f8c5f15c053d973a3610866f473690875dc13eb3282b45302189321040",
+      "recorded_at_utc": "2026-12-08T20:36:16.4649612Z",
+      "status": "PASS",
+      "reports": [
+        {
+          "tests": 1,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0,
+          "class": "org.openelisglobal.team.integration.TeamIntegrationEnvironmentSmokeTest"
+        }
+      ],
+      "command_arguments": [
+        "-B",
+        "-s",
+        "C:\\Users\\Admin\\Documents\\Codex\\openelis-testing.worktrees\\https-docs-google-com-document-d-1pnhvzrswhrbtaw\\team\\integration\\settings.xml",
+        "-Dmaven.repo.local=C:/Users/Admin/.m2/repository",
+        "-o",
+        "-Dtest=TeamIntegrationEnvironmentSmokeTest",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.failIfNoSpecifiedTests=true",
+        "-DskipTests=false",
+        "-Dmaven.test.skip=false",
+        "-Dteam.integration.evidence=C:\\Users\\Admin\\Documents\\Codex\\openelis-testing.worktrees\\https-docs-google-com-document-d-1pnhvzrswhrbtaw\\team\\integration\\.runs\\Smoke-20261208T203616454Z-1",
+        "-Djacoco.append=false",
+        "-Djacoco.destFile=C:\\Users\\Admin\\Documents\\Codex\\openelis-testing.worktrees\\https-docs-google-com-document-d-1pnhvzrswhrbtaw\\team\\integration\\.runs\\Smoke-20261208T203616454Z-1/jacoco.exec",
+        "test"
+      ],
+      "maven_exit_code": 0
+    }
+  }
 }

@@ -37,10 +37,21 @@ triển khai test mới. I01–I05 vẫn ở trạng thái thiết kế: các su
 fixture cụ thể của từng ca và kết quả nghiệp vụ do thành viên phụ trách thực
 hiện.
 
-Cấu hình dùng chung cần nhóm review và merge vào team-main trước khi tạo các
-nhánh integration/ten-ban. Sau merge, chạy lại smoke trên commit chung; mỗi máy
-thành viên chạy smoke để kiểm tra Docker, quyền và dependency riêng. Không suy
-ra toàn bộ nghiệp vụ hoặc cả năm máy đã pass từ hai lượt smoke này.
+Cấu hình đã merge vào `team-main` qua
+[PR #4](https://github.com/jiddy-hoang/openelis-testing/pull/4). Smoke trên
+commit merge `2798d4f601606645423a26b73b1622dea98be6df`, source sạch, đã pass: 1
+test, 0 failure, 0 error, 0 skipped; PostgreSQL 14.4, 24 loại bean thật, ghi–đọc
+và rollback dictionary/category/localization thành công. Minh chứng đầy đủ ở
+[common/post-merge](../evidence/integration/common/post-merge/summary.json). Mỗi
+máy thành viên vẫn phải chạy Smoke để kiểm tra Docker, quyền và dependency
+riêng.
+
+Trước merge, `gh pr checks 4` trên head `416fa73ea` trả exit 0: các check được
+đăng đều pass hoặc được workflow bỏ qua, gồm Formatting, Build + Test và hai
+checkpoint Backend/Frontend. Workflow E2E không chọn nhánh đích `team-main`;
+validator Submodule pins giới hạn repo upstream. Hai check này không có kết quả
+trên PR và không được coi là đã pass. Không suy ra nghiệp vụ I01–I05 hoặc cả năm
+máy đã pass từ kết quả môi trường.
 
 ## Chẩn đoán lỗi thường gặp
 
