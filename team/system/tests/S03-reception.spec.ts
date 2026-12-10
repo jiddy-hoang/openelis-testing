@@ -19,6 +19,7 @@ test.describe("US03 Reception tiếp nhận mẫu @thuy", () => {
     const order = await createOrderThroughUI(page, info);
     await page.goto(
       `${ENTER_ORDER}?order=${encodeURIComponent(order.labNumber)}`,
+      { waitUntil: "domcontentloaded" },
     );
     await expect(page.locator("#labNumber")).toHaveValue(order.labNumber);
     const section = page.getByTestId("patient-search-section");
@@ -111,7 +112,10 @@ test.describe("US03 Reception tiếp nhận mẫu @thuy", () => {
         patientId: control.patientId,
       });
       await expectOrderAbsent(reception.page, labNumber);
-      await reports.page.goto(ENTER_ORDER);
+      await reports.page.goto(ENTER_ORDER, {
+        waitUntil: "domcontentloaded",
+        timeout: 30_000,
+      });
       await expect(
         reports.page.getByText("Access Denied", { exact: true }),
       ).toBeVisible();

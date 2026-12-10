@@ -5,7 +5,15 @@ export const ENTER_ORDER = "/order/clinical/enter";
 export const SAVE_ORDER = API + "/rest/SamplePatientEntry";
 
 export async function openNewOrder(page: Page) {
-  await page.goto(ENTER_ORDER);
+  // Follow the application's router through the real menu. A hard reload here
+  // needlessly re-fetches the large application bundle after login.
+  const nav = page.getByRole("navigation", { name: "Side navigation" });
+  await nav.getByRole("button", { name: "Order", exact: true }).click();
+  await nav
+    .getByRole("button", { name: "Add Clinical Order", exact: true })
+    .click();
+  await nav.getByRole("link", { name: "Enter Order", exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(ENTER_ORDER + "$"));
   await expect(page.locator("#labNumber")).not.toHaveValue("");
   return page.locator("#labNumber").inputValue();
 }
