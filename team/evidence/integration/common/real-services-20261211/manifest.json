@@ -1,0 +1,31 @@
+{
+  "source_commit": "04fb044a654e8a53aa4433d077605070e3044e7c",
+  "suite": "Smoke",
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "normalization": "Surefire XML normalized to LF, trailing whitespace removed, final newline added; assertions and test counts unchanged",
+  "files": [
+    {
+      "path": "maven.log",
+      "sha256": "b7ac30af5322c1128a52e9217a01a35f2a75f1681c8c9fff038bb77bca749f25",
+      "bytes": 763829
+    },
+    {
+      "path": "postgres.log",
+      "sha256": "149c34b929a06ad648e9452c96e9b1747b3b23ae707bf1d599739163c413ccc3",
+      "bytes": 29906
+    },
+    {
+      "path": "summary.json",
+      "sha256": "338cb141360625b2751d6826cc3c33d785d127bd0fb0a177bd7dee96bb1f50fd",
+      "bytes": 1727
+    },
+    {
+      "path": "surefire/TEST-org.openelisglobal.team.integration.TeamIntegrationEnvironmentSmokeTest.xml",
+      "sha256": "dcec8e217c93e4f5e040d79790818e4f99a56867e3af1a0f341ae569f2d89aa2",
+      "bytes": 806476
+    }
+  ]
+}

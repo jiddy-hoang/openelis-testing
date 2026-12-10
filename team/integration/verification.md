@@ -72,3 +72,26 @@ XML minh chứng được bỏ khoảng trắng cuối dòng và thêm newline c
 Spotless. Checksum trong summary được cập nhật trên file đã chuẩn hóa; số test,
 assertion và kết quả gốc giữ nguyên. Formatter cũng chuẩn hóa trình bày
 Java/Markdown, không thay đổi logic kiểm thử.
+
+## Cấu hình chung sau rà mock ngày 11/12/2026
+
+Smoke chạy trên source sạch tại `04fb044a654e8a53aa4433d077605070e3044e7c`, chỉ
+chọn TeamIntegrationEnvironmentSmokeTest: **1 test, 0 failure, 0 error, 0
+skipped**, Maven exit 0. Spring context dùng TeamIntegrationDatabaseConfig và
+TeamIntegrationAppTestConfig; PostgreSQL 14.4 tạo mới bởi Testcontainers.
+
+- Guard xác nhận 29 loại bean không phải mock/spy, gồm DisplayListService,
+  TestNotificationService, hai service cấu hình thông báo và NotificationDAO.
+- Metamodel có SampleAdditionalField, TestNotificationConfig và
+  AnalysisNotificationConfig; query cấu hình và NotificationDAO chạy thật.
+- Các alias bean thông báo trỏ đúng singleton thật; DisplayListService khớp
+  singleton của ứng dụng và nạp được danh sách section.
+- Ghi–đọc Dictionary/Category/Localization và kiểm tra sau rollback đều đạt.
+- Không gọi gửi thông báo; không chạy I01–I05 hoặc sửa Unit/System. Trung và Vân
+  tự cập nhật nhánh, chạy Smoke rồi I04/I05, lưu kết quả riêng theo commit.
+
+[Minh chứng Smoke cấu hình mới](../evidence/integration/common/real-services-20261211/summary.json)
+gồm Maven log, PostgreSQL log và Surefire XML mới. `manifest.json` ghi checksum
+các file bàn giao sau khi chuẩn hóa XML; số liệu test giữ nguyên. Các lượt probe
+thử nghiệm trước đó được giữ riêng trong gói audit, không đưa vào suite chung và
+không dùng thay kết quả nghiệp vụ.
