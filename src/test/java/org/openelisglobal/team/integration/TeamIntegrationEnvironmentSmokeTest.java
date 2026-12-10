@@ -3,19 +3,27 @@ package org.openelisglobal.team.integration;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 
 import java.sql.Connection;
+import java.util.List;
 import java.util.UUID;
 import javax.sql.DataSource;
 import org.junit.Test;
 import org.openelisglobal.analysis.dao.AnalysisDAO;
 import org.openelisglobal.analysis.service.AnalysisService;
+import org.openelisglobal.common.services.DisplayListService;
 import org.openelisglobal.dictionary.dao.DictionaryDAO;
 import org.openelisglobal.dictionary.service.DictionaryService;
 import org.openelisglobal.dictionary.valueholder.Dictionary;
 import org.openelisglobal.dictionarycategory.dao.DictionaryCategoryDAO;
 import org.openelisglobal.dictionarycategory.service.DictionaryCategoryService;
 import org.openelisglobal.dictionarycategory.valueholder.DictionaryCategory;
+import org.openelisglobal.notification.service.AnalysisNotificationConfigService;
+import org.openelisglobal.notification.service.TestNotificationConfigService;
+import org.openelisglobal.notification.valueholder.AnalysisNotificationConfig;
+import org.openelisglobal.notification.valueholder.TestNotificationConfig;
+import org.openelisglobal.notifications.dao.NotificationDAO;
 import org.openelisglobal.patient.service.PatientService;
 import org.openelisglobal.result.dao.ResultDAO;
 import org.openelisglobal.result.service.ResultService;
@@ -26,6 +34,7 @@ import org.openelisglobal.resultvalidation.service.ResultValidationService;
 import org.openelisglobal.resultvalidation.util.ResultsValidationUtility;
 import org.openelisglobal.sample.dao.SampleAdditionalFieldDAO;
 import org.openelisglobal.sample.service.SampleService;
+import org.openelisglobal.sample.valueholder.SampleAdditionalField;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.transaction.AfterTransaction;
 
@@ -52,6 +61,26 @@ public class TeamIntegrationEnvironmentSmokeTest extends TeamIntegrationTestBase
                 DictionaryService.class, DictionaryDAO.class, ResultService.class, ResultDAO.class,
                 PatientService.class, ResultLimitService.class, ResultsValidationUtility.class,
                 AccessionValidationRestController.class, ResultValidationService.class);
+        for (Class<?> type : List.of(SampleAdditionalField.class, TestNotificationConfig.class,
+                AnalysisNotificationConfig.class)) {
+            assertNotNull(teamEntityManager.getMetamodel().entity(type));
+            System.out.println("TEAM_ENTITY_MAPPING_OK " + type.getSimpleName());
+        }
+        DisplayListService display = webApplicationContext.getBean(DisplayListService.class);
+        assertSame(display, DisplayListService.getInstance());
+        assertNotNull(display.getList(DisplayListService.ListType.TEST_SECTION_BY_NAME));
+        assertSame(webApplicationContext.getBean(TestNotificationConfigService.class),
+                webApplicationContext.getBean("testNotificationConfigService"));
+        assertSame(webApplicationContext.getBean(AnalysisNotificationConfigService.class),
+                webApplicationContext.getBean("analysisNotificationConfigService"));
+        assertSame(webApplicationContext.getBean(NotificationDAO.class),
+                webApplicationContext.getBean("notificationDAO"));
+        assertNotNull(webApplicationContext.getBean(TestNotificationConfigService.class)
+                .getTestNotificationConfigForTestId("1"));
+        assertNotNull(webApplicationContext.getBean(AnalysisNotificationConfigService.class)
+                .getAnalysisNotificationConfigForAnalysisId("1"));
+        assertNotNull(webApplicationContext.getBean(NotificationDAO.class).getNotificationsByUserId(1L));
+        System.out.println("TEAM_REAL_CONFIGURATION_OK display/configuration/notificationDAO; no send invoked");
         try (Connection connection = dataSource.getConnection()) {
             assertEquals("PostgreSQL", connection.getMetaData().getDatabaseProductName());
             String version = connection.getMetaData().getDatabaseProductVersion();
