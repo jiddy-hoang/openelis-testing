@@ -5,22 +5,22 @@
   "failures": 0,
   "errors": 0,
   "skipped": 0,
-  "normalization": "Surefire XML normalized to LF, trailing whitespace removed, final newline added; assertions and test counts unchanged",
+  "normalization": "All evidence text stored as LF; Surefire XML trailing whitespace removed and final newline added. Test counts and assertions unchanged.",
   "files": [
     {
       "path": "maven.log",
-      "sha256": "b7ac30af5322c1128a52e9217a01a35f2a75f1681c8c9fff038bb77bca749f25",
-      "bytes": 763829
+      "sha256": "f14cb24cb6b7764f8dfbe955c5a3bbb9370209df496fa56f0cc5fe3e81e76152",
+      "bytes": 752592
     },
     {
       "path": "postgres.log",
-      "sha256": "149c34b929a06ad648e9452c96e9b1747b3b23ae707bf1d599739163c413ccc3",
-      "bytes": 29906
+      "sha256": "7340ed9b210b9308aea7aec025d8f8bc1132f61a3735e0c6f346f3bc6baffb4d",
+      "bytes": 29888
     },
     {
       "path": "summary.json",
-      "sha256": "338cb141360625b2751d6826cc3c33d785d127bd0fb0a177bd7dee96bb1f50fd",
-      "bytes": 1727
+      "sha256": "f3cdc8bf200d0a5e5f4322b47802841d8230700b40a75c71316cb50f30056b34",
+      "bytes": 1687
     },
     {
       "path": "surefire/TEST-org.openelisglobal.team.integration.TeamIntegrationEnvironmentSmokeTest.xml",
