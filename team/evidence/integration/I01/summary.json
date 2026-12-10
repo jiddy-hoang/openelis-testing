@@ -1,0 +1,257 @@
+{
+    "source_commit":  "f1863a06e6d1a21fb417d4fc5f541d69e9801c09",
+    "config_commit":  "7f1bdd97ba175392befb64162b040534a6e6784f",
+    "baseline":  "4ed576721d1f076fc926eee828b9c60d452f2ef5",
+    "status":  "PASS",
+    "scope":  "I01 (Thuy, reviewer Uyen): SampleServiceImpl.sampleContainsTest -\u003e AnalysisService/AnalysisDAO -\u003e PostgreSQL; SampleServiceImpl.saveSampleAdditionalField -\u003e SampleAdditionalFieldDAO -\u003e PostgreSQL. 4 ca TC_I01_01..04. Ket qua chinh thuc: run-3-pass; run-1/run-2 la lan chay loi duoc giu lam minh chung.",
+    "runs":  [
+                 {
+                     "directory":  "run-1-error-not-mapped",
+                     "note":  "Truoc khi sua cau hinh: TC_I01_03/04 Error - SampleAdditionalField not mapped / Unknown entity (test-persistence.xml exclude-unlisted-classes=true, thieu entity).",
+                     "result":  {
+                                    "source_commit":  "4ed576721d1f076fc926eee828b9c60d452f2ef5",
+                                    "source_dirty":  true,
+                                    "suite":  "I01",
+                                    "expected_classes":  [
+                                                             "I01SampleIntegrationTest"
+                                                         ],
+                                    "iteration":  1,
+                                    "java":  "java.exe : openjdk version \"21.0.13.1\" 2026-11-17 LTS\r\nAt D:\\GitHub\\openelis-testing\\team\\integration\\run.ps1:31 char:19\r\n+     $javaOutput = \u0026 java -version 2\u003e\u00261 | Out-String\r\n+                   ~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (openjdk version... 2026-11-17 LTS:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)",
+                                    "docker_context":  "desktop-linux",
+                                    "docker_server":  "28.4.0",
+                                    "postgres_image":  "postgres:14.4@sha256:9ceb24f8c5f15c053d973a3610866f473690875dc13eb3282b45302189321040",
+                                    "recorded_at_utc":  "2026-12-10T12:56:46.5215944Z",
+                                    "status":  "ERROR",
+                                    "reports":  [
+                                                    {
+                                                        "skipped":  0,
+                                                        "errors":  2,
+                                                        "tests":  4,
+                                                        "class":  "org.openelisglobal.team.integration.I01SampleIntegrationTest",
+                                                        "failures":  0
+                                                    }
+                                                ],
+                                    "command_arguments":  [
+                                                              "-B",
+                                                              "-s",
+                                                              "D:\\GitHub\\openelis-testing\\team\\integration\\settings.xml",
+                                                              "-Dtest=I01SampleIntegrationTest",
+                                                              "-DfailIfNoTests=true",
+                                                              "-Dsurefire.failIfNoSpecifiedTests=true",
+                                                              "-DskipTests=false",
+                                                              "-Dmaven.test.skip=false",
+                                                              "-Dteam.integration.evidence=D:\\GitHub\\openelis-testing\\team\\integration\\.runs\\I01-20261210T125646514Z-1",
+                                                              "-Djacoco.append=false",
+                                                              "-Djacoco.destFile=D:\\GitHub\\openelis-testing\\team\\integration\\.runs\\I01-20261210T125646514Z-1/jacoco.exec",
+                                                              "test"
+                                                          ],
+                                    "maven_exit_code":  1
+                                },
+                     "files":  [
+                                   {
+                                       "path":  "run-1-error-not-mapped/jacoco.exec",
+                                       "sha256":  "d95fef619c4b32ec9eb7e2df90a782b72ed4bcd1a16d3566203b70301c4364d7"
+                                   },
+                                   {
+                                       "path":  "run-1-error-not-mapped/maven.log",
+                                       "sha256":  "2f9d2bf0f843c48f0583b6598d307e1d3dc6f608e4651e37d4e975b9192a34d0"
+                                   },
+                                   {
+                                       "path":  "run-1-error-not-mapped/summary.json",
+                                       "sha256":  "de02ff43bf3d22530f94a950459763cc437a40d061b36d086237e1cd91c79388"
+                                   },
+                                   {
+                                       "path":  "run-1-error-not-mapped/surefire/TEST-org.openelisglobal.team.integration.I01SampleIntegrationTest.xml",
+                                       "sha256":  "613a63b9e8a503a108c178396840da7646fd0c480868d0f0beb7d95741c11a7f"
+                                   }
+                               ]
+                 },
+                 {
+                     "directory":  "run-2-error-detached",
+                     "note":  "Sau khi map entity: TC_I01_04 Pass; TC_I01_03 Error - detached Sample do fixture flushAndClear truoc khi gan field. Da sua fixture (nap lai Sample), giu nguyen assertion.",
+                     "result":  {
+                                    "source_commit":  "4ed576721d1f076fc926eee828b9c60d452f2ef5",
+                                    "source_dirty":  true,
+                                    "suite":  "I01",
+                                    "expected_classes":  [
+                                                             "I01SampleIntegrationTest"
+                                                         ],
+                                    "iteration":  1,
+                                    "java":  "java.exe : openjdk version \"21.0.13.1\" 2026-11-17 LTS\r\nAt D:\\GitHub\\openelis-testing\\team\\integration\\run.ps1:31 char:19\r\n+     $javaOutput = \u0026 java -version 2\u003e\u00261 | Out-String\r\n+                   ~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (openjdk version... 2026-11-17 LTS:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)",
+                                    "docker_context":  "desktop-linux",
+                                    "docker_server":  "28.4.0",
+                                    "postgres_image":  "postgres:14.4@sha256:9ceb24f8c5f15c053d973a3610866f473690875dc13eb3282b45302189321040",
+                                    "recorded_at_utc":  "2026-12-10T13:44:07.9269716Z",
+                                    "status":  "ERROR",
+                                    "reports":  [
+                                                    {
+                                                        "skipped":  0,
+                                                        "errors":  1,
+                                                        "tests":  4,
+                                                        "class":  "org.openelisglobal.team.integration.I01SampleIntegrationTest",
+                                                        "failures":  0
+                                                    }
+                                                ],
+                                    "command_arguments":  [
+                                                              "-B",
+                                                              "-s",
+                                                              "D:\\GitHub\\openelis-testing\\team\\integration\\settings.xml",
+                                                              "-Dtest=I01SampleIntegrationTest",
+                                                              "-DfailIfNoTests=true",
+                                                              "-Dsurefire.failIfNoSpecifiedTests=true",
+                                                              "-DskipTests=false",
+                                                              "-Dmaven.test.skip=false",
+                                                              "-Dteam.integration.evidence=D:\\GitHub\\openelis-testing\\team\\integration\\.runs\\I01-20261210T134407885Z-1",
+                                                              "-Djacoco.append=false",
+                                                              "-Djacoco.destFile=D:\\GitHub\\openelis-testing\\team\\integration\\.runs\\I01-20261210T134407885Z-1/jacoco.exec",
+                                                              "test"
+                                                          ],
+                                    "maven_exit_code":  1
+                                },
+                     "files":  [
+                                   {
+                                       "path":  "run-2-error-detached/jacoco.exec",
+                                       "sha256":  "8a8d8b4402bf17c626874e3b9bd59c652c2a0665ec37e6f9757d96c9d16a36e5"
+                                   },
+                                   {
+                                       "path":  "run-2-error-detached/maven.log",
+                                       "sha256":  "8f06816c7fe1274285fda46fb2d38a748c851a3d7fb3a7290b5def85446cb5ab"
+                                   },
+                                   {
+                                       "path":  "run-2-error-detached/summary.json",
+                                       "sha256":  "6f6a5556065f76ed69871850a7211ab47621b935c5953a9f46f5c58616154749"
+                                   },
+                                   {
+                                       "path":  "run-2-error-detached/surefire/TEST-org.openelisglobal.team.integration.I01SampleIntegrationTest.xml",
+                                       "sha256":  "91d80df7ecaade14724f10100e0f5e94b2719f41031eef8a5e51f23b63780413"
+                                   }
+                               ]
+                 },
+                 {
+                     "directory":  "run-3-pass",
+                     "note":  "Lan chay chinh thuc tren commit sach f1863a06e: 4/4 Pass, rollback xac nhan cho moi ca.",
+                     "result":  {
+                                    "source_commit":  "f1863a06e6d1a21fb417d4fc5f541d69e9801c09",
+                                    "source_dirty":  false,
+                                    "suite":  "I01",
+                                    "expected_classes":  [
+                                                             "I01SampleIntegrationTest"
+                                                         ],
+                                    "iteration":  1,
+                                    "java":  "java.exe : openjdk version \"21.0.13.1\" 2026-11-17 LTS\r\nAt D:\\GitHub\\openelis-testing\\team\\integration\\run.ps1:31 char:19\r\n+     $javaOutput = \u0026 java -version 2\u003e\u00261 | Out-String\r\n+                   ~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (openjdk version... 2026-11-17 LTS:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)",
+                                    "docker_context":  "desktop-linux",
+                                    "docker_server":  "28.4.0",
+                                    "postgres_image":  "postgres:14.4@sha256:9ceb24f8c5f15c053d973a3610866f473690875dc13eb3282b45302189321040",
+                                    "recorded_at_utc":  "2026-12-10T14:08:29.1573514Z",
+                                    "status":  "PASS",
+                                    "reports":  [
+                                                    {
+                                                        "skipped":  0,
+                                                        "errors":  0,
+                                                        "tests":  4,
+                                                        "class":  "org.openelisglobal.team.integration.I01SampleIntegrationTest",
+                                                        "failures":  0
+                                                    }
+                                                ],
+                                    "command_arguments":  [
+                                                              "-B",
+                                                              "-s",
+                                                              "D:\\GitHub\\openelis-testing\\team\\integration\\settings.xml",
+                                                              "-Dtest=I01SampleIntegrationTest",
+                                                              "-DfailIfNoTests=true",
+                                                              "-Dsurefire.failIfNoSpecifiedTests=true",
+                                                              "-DskipTests=false",
+                                                              "-Dmaven.test.skip=false",
+                                                              "-Dteam.integration.evidence=D:\\GitHub\\openelis-testing\\team\\integration\\.runs\\I01-20261210T140829082Z-1",
+                                                              "-Djacoco.append=false",
+                                                              "-Djacoco.destFile=D:\\GitHub\\openelis-testing\\team\\integration\\.runs\\I01-20261210T140829082Z-1/jacoco.exec",
+                                                              "test"
+                                                          ],
+                                    "maven_exit_code":  0
+                                },
+                     "files":  [
+                                   {
+                                       "path":  "run-3-pass/jacoco.exec",
+                                       "sha256":  "30a721908b04619a97ab23c0bedb0b2fd85510d815211bb566e7f4491d8a3884"
+                                   },
+                                   {
+                                       "path":  "run-3-pass/maven.log",
+                                       "sha256":  "b9586ecc3bc88afff28a2a2d4726236d966f91bd596e5ead70879fd02d635397"
+                                   },
+                                   {
+                                       "path":  "run-3-pass/summary.json",
+                                       "sha256":  "0d0c34d0a69a012443ab9844b26ae45b1f267cde800d8619c7dee6dd77df76e8"
+                                   },
+                                   {
+                                       "path":  "run-3-pass/surefire/TEST-org.openelisglobal.team.integration.I01SampleIntegrationTest.xml",
+                                       "sha256":  "40b40aa88cfd5f4392d70fbbb13411ca97eb45faf4cba0b0a6e3ff95a9548969"
+                                   }
+                               ]
+                 },
+                 {
+                     "directory":  "smoke-after-config",
+                     "note":  "Smoke 1/1 Pass sau khi them \u003cclass\u003e SampleAdditionalField vao test-persistence.xml (moi truong chung khong bi anh huong).",
+                     "result":  {
+                                    "source_commit":  "f1863a06e6d1a21fb417d4fc5f541d69e9801c09",
+                                    "source_dirty":  false,
+                                    "suite":  "Smoke",
+                                    "expected_classes":  [
+                                                             "TeamIntegrationEnvironmentSmokeTest"
+                                                         ],
+                                    "iteration":  1,
+                                    "java":  "java.exe : openjdk version \"21.0.13.1\" 2026-11-17 LTS\r\nAt D:\\GitHub\\openelis-testing\\team\\integration\\run.ps1:31 char:19\r\n+     $javaOutput = \u0026 java -version 2\u003e\u00261 | Out-String\r\n+                   ~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (openjdk version... 2026-11-17 LTS:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)",
+                                    "docker_context":  "desktop-linux",
+                                    "docker_server":  "28.4.0",
+                                    "postgres_image":  "postgres:14.4@sha256:9ceb24f8c5f15c053d973a3610866f473690875dc13eb3282b45302189321040",
+                                    "recorded_at_utc":  "2026-12-10T14:00:56.7667389Z",
+                                    "status":  "PASS",
+                                    "reports":  [
+                                                    {
+                                                        "skipped":  0,
+                                                        "errors":  0,
+                                                        "tests":  1,
+                                                        "class":  "org.openelisglobal.team.integration.TeamIntegrationEnvironmentSmokeTest",
+                                                        "failures":  0
+                                                    }
+                                                ],
+                                    "command_arguments":  [
+                                                              "-B",
+                                                              "-s",
+                                                              "D:\\GitHub\\openelis-testing\\team\\integration\\settings.xml",
+                                                              "-Dtest=TeamIntegrationEnvironmentSmokeTest",
+                                                              "-DfailIfNoTests=true",
+                                                              "-Dsurefire.failIfNoSpecifiedTests=true",
+                                                              "-DskipTests=false",
+                                                              "-Dmaven.test.skip=false",
+                                                              "-Dteam.integration.evidence=D:\\GitHub\\openelis-testing\\team\\integration\\.runs\\Smoke-20261210T140056732Z-1",
+                                                              "-Djacoco.append=false",
+                                                              "-Djacoco.destFile=D:\\GitHub\\openelis-testing\\team\\integration\\.runs\\Smoke-20261210T140056732Z-1/jacoco.exec",
+                                                              "test"
+                                                          ],
+                                    "maven_exit_code":  0
+                                },
+                     "files":  [
+                                   {
+                                       "path":  "smoke-after-config/jacoco.exec",
+                                       "sha256":  "78ee50b48d7ba34fec02f6bd83a6fed13f7a71199bbf1bcb262d0bc8c669a3f8"
+                                   },
+                                   {
+                                       "path":  "smoke-after-config/maven.log",
+                                       "sha256":  "063ea2bdd351a5ef29efd2a3582734bafa5edcab06a4b49ce631867ceaa173b8"
+                                   },
+                                   {
+                                       "path":  "smoke-after-config/postgres.log",
+                                       "sha256":  "5a137425d683294f215de7a2c3864259fce624a6c33a59f43bb41d02380c11d2"
+                                   },
+                                   {
+                                       "path":  "smoke-after-config/summary.json",
+                                       "sha256":  "46ac4a5baed6d84e954e9f359cfb01d8f79a499d175780f884943354a2de88fc"
+                                   },
+                                   {
+                                       "path":  "smoke-after-config/surefire/TEST-org.openelisglobal.team.integration.TeamIntegrationEnvironmentSmokeTest.xml",
+                                       "sha256":  "5fe18d2305546a0afe147652a835462282f1e15d6f044be5f740d16f62ec7fdd"
+                                   }
+                               ]
+                 }
+             ]
+}

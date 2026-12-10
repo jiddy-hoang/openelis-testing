@@ -1,0 +1,39 @@
+{
+    "source_commit":  "4ed576721d1f076fc926eee828b9c60d452f2ef5",
+    "source_dirty":  true,
+    "suite":  "I01",
+    "expected_classes":  [
+                             "I01SampleIntegrationTest"
+                         ],
+    "iteration":  1,
+    "java":  "java.exe : openjdk version \"21.0.13.1\" 2026-11-17 LTS\r\nAt D:\\GitHub\\openelis-testing\\team\\integration\\run.ps1:31 char:19\r\n+     $javaOutput = \u0026 java -version 2\u003e\u00261 | Out-String\r\n+                   ~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (openjdk version... 2026-11-17 LTS:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)",
+    "docker_context":  "desktop-linux",
+    "docker_server":  "28.4.0",
+    "postgres_image":  "postgres:14.4@sha256:9ceb24f8c5f15c053d973a3610866f473690875dc13eb3282b45302189321040",
+    "recorded_at_utc":  "2026-12-10T12:56:46.5215944Z",
+    "status":  "ERROR",
+    "reports":  [
+                    {
+                        "skipped":  0,
+                        "errors":  2,
+                        "tests":  4,
+                        "class":  "org.openelisglobal.team.integration.I01SampleIntegrationTest",
+                        "failures":  0
+                    }
+                ],
+    "command_arguments":  [
+                              "-B",
+                              "-s",
+                              "D:\\GitHub\\openelis-testing\\team\\integration\\settings.xml",
+                              "-Dtest=I01SampleIntegrationTest",
+                              "-DfailIfNoTests=true",
+                              "-Dsurefire.failIfNoSpecifiedTests=true",
+                              "-DskipTests=false",
+                              "-Dmaven.test.skip=false",
+                              "-Dteam.integration.evidence=D:\\GitHub\\openelis-testing\\team\\integration\\.runs\\I01-20261210T125646514Z-1",
+                              "-Djacoco.append=false",
+                              "-Djacoco.destFile=D:\\GitHub\\openelis-testing\\team\\integration\\.runs\\I01-20261210T125646514Z-1/jacoco.exec",
+                              "test"
+                          ],
+    "maven_exit_code":  1
+}
