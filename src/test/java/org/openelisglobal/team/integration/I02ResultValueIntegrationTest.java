@@ -180,7 +180,8 @@ public class I02ResultValueIntegrationTest extends TeamIntegrationTestBase {
         entry.setDictionaryCategory(category);
         entry.setDictEntry(label);
         entry.setIsActive("Y");
-        entry.setLocalAbbreviation("I02");
+        // Optional abbreviation stays null: duplicate abbreviations within a
+        // category are correctly rejected by the real DictionaryService.
         entry.setSysUserId(TEST_SYS_USER_ID);
         dictionaryService.insert(entry);
         owned.add(entry);

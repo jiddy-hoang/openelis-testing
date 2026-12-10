@@ -28,6 +28,9 @@ chứng riêng interceptor `@Transactional(readOnly=true)` của method này.
 
 ## Quy ước bàn giao cho Tùng / Trung / Vân
 
+Dictionary có label riêng và để localAbbreviation null (trường tùy chọn). Không
+tái dùng cùng abbreviation trong một category vì service thật từ chối.
+
 - Mỗi suite tự tạo record/ID; không đọc ID hoặc record do I02 tạo, không cần I02
   chạy trước. Seed tham chiếu loại kết quả chỉ đọc, không thay đổi.
 - `Result.resultType` dùng ký tự D/M/C/A. `TestResult.testResultType` dùng ID
