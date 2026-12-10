@@ -106,12 +106,15 @@ clear session không được coi là cleanup.
 
 ## Bean và quyền
 
-Xem [ma trận thật/mock](real-mock.md). Các bean ngoài chuỗi do AppTestConfig
-thay thế vẫn phải được ghi nhận. MockMvc từ lớp nền gọi Spring MVC thật nhưng
-không tự đại diện toàn bộ filter chain bảo mật production. I04/I05 cần tạo
-principal, UserSessionData, role Validation và quyền lab unit bằng service thật
-theo từng ca. Nếu kiểm tra authentication/filter thì phải thêm Security filter
-chain phù hợp và assertion riêng.
+Xem [ma trận thật/mock](real-mock.md). Cấu hình riêng
+TeamIntegrationAppTestConfig kế thừa AppTestConfig nhưng dùng DisplayListService
+và bốn thành phần thông báo nội bộ thật. AppTestConfig của Unit Test giữ nguyên.
+SMTP/SMS/FHIR/HTTP ngoài hệ thống vẫn được cô lập và phải ghi rõ giới hạn trong
+kết quả. MockMvc từ lớp nền gọi Spring MVC thật nhưng không tự đại diện toàn bộ
+filter chain bảo mật production. I04/I05 cần tạo principal, UserSessionData,
+role Validation và quyền lab unit bằng service thật theo từng ca. Nếu kiểm tra
+authentication/filter thì phải thêm Security filter chain phù hợp và assertion
+riêng.
 
 ## Minh chứng và bàn giao
 
@@ -127,3 +130,25 @@ bộ 5 suite hoặc tất cả máy thành viên đã pass.
 Khi lưu XML minh chứng vào Git, chuẩn hóa LF, bỏ khoảng trắng cuối dòng và thêm
 newline cuối file theo Spotless; cập nhật checksum sau bước này. Giữ nguyên số
 liệu test và nội dung assertion trong report.
+
+## Cập nhật cấu hình chung ngày 11/12/2026
+
+Kế thừa TeamIntegrationTestBase sẽ dùng TeamIntegrationAppTestConfig; không cần
+chép cấu hình probe hoặc sửa AppTestConfig gốc. Guard kiểm tra 29 loại bean
+không phải mock/spy. Các tên bean thông báo cũ trỏ đến đúng implementation đã
+được Spring scan, không tạo thêm bản sao service/DAO.
+
+Test persistence bổ sung mapping SampleAdditionalField, TestNotificationConfig
+và AnalysisNotificationConfig. Smoke kiểm tra metamodel, nạp danh sách section,
+query cấu hình thông báo và NotificationDAO thật, rồi xác minh ghi–đọc–rollback
+như trước. Smoke không gọi gửi thông báo, không thay kết quả I04/I05.
+
+Trung (I04) và Vân (I05) cập nhật cấu hình chung từ team-main vào nhánh riêng,
+chạy Smoke rồi tự chạy suite của mình và lưu XML/log mới cùng commit. Nếu nhánh
+đã có mapping SampleAdditionalField thì chỉ giữ một khai báo. Nếu có cấu hình
+riêng còn override DisplayListService hoặc thông báo nội bộ bằng mock, bỏ phần
+override đó để dùng cấu hình chung.
+
+DisplayListService có cache tĩnh; nếu fixture sửa dữ liệu danh sách, suite phải
+làm mới/khôi phục cache phù hợp. Rollback DB không tự xóa cache. Giới hạn
+security filter và transport bên ngoài ở ma trận thật/mock vẫn giữ nguyên.
