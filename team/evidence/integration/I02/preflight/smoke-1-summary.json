@@ -1,0 +1,39 @@
+{
+    "source_commit":  "7fcd6d3e665d154d2e5f8888c075d3bfde5f155d",
+    "source_dirty":  false,
+    "suite":  "Smoke",
+    "expected_classes":  [
+                             "TeamIntegrationEnvironmentSmokeTest"
+                         ],
+    "iteration":  1,
+    "java":  "java.exe : java version \"21.0.8\" 2025-07-15 LTS\r\nAt C:\\Users\\Admin\\Documents\\Codex\\openelis-testing\\.worktrees\\uyen-integration\\team\\integration\\run.ps1:31 char:19\r\n+     $javaOutput = \u0026 java -version 2\u003e\u00261 | Out-String\r\n+                   ~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (java version \"21.0.8\" 2025-07-15 LTS:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\nJava(TM) SE Runtime Environment (build 21.0.8+12-LTS-250)\r\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.8+12-LTS-250, mixed mode, sharing)",
+    "docker_context":  "desktop-linux",
+    "docker_server":  "29.9.2",
+    "postgres_image":  "postgres:14.4@sha256:9ceb24f8c5f15c053d973a3610866f473690875dc13eb3282b45302189321040",
+    "recorded_at_utc":  "2026-12-10T19:08:02.6088162Z",
+    "status":  "PASS",
+    "reports":  [
+                    {
+                        "skipped":  0,
+                        "errors":  0,
+                        "tests":  1,
+                        "class":  "org.openelisglobal.team.integration.TeamIntegrationEnvironmentSmokeTest",
+                        "failures":  0
+                    }
+                ],
+    "command_arguments":  [
+                              "-B",
+                              "-s",
+                              "C:\\Users\\Admin\\Documents\\Codex\\openelis-testing\\.worktrees\\uyen-integration\\team\\integration\\settings.xml",
+                              "-Dtest=TeamIntegrationEnvironmentSmokeTest",
+                              "-DfailIfNoTests=true",
+                              "-Dsurefire.failIfNoSpecifiedTests=true",
+                              "-DskipTests=false",
+                              "-Dmaven.test.skip=false",
+                              "-Dteam.integration.evidence=C:\\Users\\Admin\\Documents\\Codex\\openelis-testing\\.worktrees\\uyen-integration\\team\\integration\\.runs\\Smoke-20261210T190802598Z-1",
+                              "-Djacoco.append=false",
+                              "-Djacoco.destFile=C:\\Users\\Admin\\Documents\\Codex\\openelis-testing\\.worktrees\\uyen-integration\\team\\integration\\.runs\\Smoke-20261210T190802598Z-1/jacoco.exec",
+                              "test"
+                          ],
+    "maven_exit_code":  0
+}

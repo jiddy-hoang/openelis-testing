@@ -1,0 +1,22 @@
+// Focused source-checked view of the group's selected Graphify paths.
+// This is not a new Graphify extraction or a complete call graph.
+digraph I02 {
+  graph [rankdir=LR, bgcolor="white", fontname="Arial", label="I02 - Real result value integration paths", labelloc=t];
+  node [shape=box, style="rounded,filled", fillcolor="#edf5ff", fontname="Arial", fontsize=11];
+  edge [fontname="Arial", fontsize=10];
+  source [label="Result reloaded from PostgreSQL"];
+  simple [label="ResultServiceImpl\ngetSimpleResultValue(Result)"];
+  entry [label="getDictEntry(Result)"];
+  service [label="DictionaryServiceImpl\ngetDataForId(String)"];
+  dictionary [label="DictionaryDAOImpl\ngetDataForId(String)"];
+  multi [label="ResultServiceImpl\ngetMultiSelectSelectedIdValues(Result)"];
+  result [label="ResultDAOImpl\ngetResultsByAnalysis(Analysis)"];
+  filter [label="Keep M/C, nonblank value\nJoin IDs with comma"];
+  db [shape=cylinder, fillcolor="#defbe6", label="PostgreSQL 14.4\nTestcontainers"];
+  source -> simple [label="I02-a / TC01-02"];
+  simple -> entry -> service -> dictionary -> db;
+  source -> multi [label="I02-b / TC03-06"];
+  multi -> result;
+  result -> db [label="analysis ID / order by r.id"];
+  result -> filter;
+}
