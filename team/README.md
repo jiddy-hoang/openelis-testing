@@ -8,18 +8,18 @@ Nghiệp vụ dự kiến: **tiếp nhận mẫu → nhập kết quả → duy�
 
 ## Những phần đã chốt
 
-| Nội dung                                    | Quyết định                                                                   |
-| ------------------------------------------- | ---------------------------------------------------------------------------- |
-| Mã nguồn gốc                                | OpenELIS Global **3.3.0**                                                    |
-| Commit gốc                                  | `bcead488e7c6a633113a5981bb2131690c1dbab3`                                   |
-| Nhánh làm việc chung                        | `team-main`                                                                  |
-| Môi trường xem ứng dụng/System Test ban đầu | Bộ image release 3.3.0 khóa bằng digest; cấu hình local light                |
-| Backend                                     | Java 21, Spring MVC/Security, Hibernate, Maven, WAR/Tomcat                   |
-| Frontend và DB                              | React 17, PostgreSQL                                                         |
-| Unit / coverage                             | JUnit 4, Mockito, JaCoCo                                                     |
-| Integration                                 | Spring Test, PostgreSQL Testcontainers                                       |
-| Dependency                                  | jdeps + Graphviz; bổ sung đối chiếu DI trong mã nguồn                        |
-| System Test                                 | Chỉ Playwright cho test mới; chạy automation và xuất report/video/screenshot |
+| Nội dung                                    | Quyết định                                                         |
+| ------------------------------------------- | ------------------------------------------------------------------ |
+| Mã nguồn gốc                                | OpenELIS Global **3.3.0**                                          |
+| Commit gốc                                  | `bcead488e7c6a633113a5981bb2131690c1dbab3`                         |
+| Nhánh làm việc chung                        | `team-main`                                                        |
+| Môi trường xem ứng dụng/System Test ban đầu | Bộ image release 3.3.0 khóa bằng digest; cấu hình local light      |
+| Backend                                     | Java 21, Spring MVC/Security, Hibernate, Maven, WAR/Tomcat         |
+| Frontend và DB                              | React 17, PostgreSQL                                               |
+| Unit / coverage                             | JUnit 4, Mockito, JaCoCo                                           |
+| Integration                                 | Spring Test, PostgreSQL Testcontainers                             |
+| Dependency                                  | jdeps + Graphviz; bổ sung đối chiếu DI trong mã nguồn              |
+| System Test                                 | Playwright, runner riêng trong `team/system`; report và screenshot |
 
 Đọc [khóa phiên bản](BASELINE.json), [hướng dẫn local](SETUP.md),
 [phạm vi dự kiến](SCOPE.md) và [kết quả xác minh](VERIFICATION.md).
@@ -54,6 +54,8 @@ Phần mã ứng dụng được giữ nguyên tại baseline. Hướng dẫn v�
 nằm trong `team/`. [README gốc](../README.upstream.md) và giấy phép upstream vẫn
 được giữ lại.
 
-Các hàm Unit, chuỗi Integration và User Story cụ thể được chọn tiếp sau khi cả
-nhóm khảo sát bản chạy; phạm vi hiện tại là định hướng, không phải kết quả test
-đã hoàn thành.
+Phần System đã có [nền chung và US03 mẫu](system/README.md): tài khoản đúng
+Role, helper, lệnh chạy và report. Mỗi thành viên tự viết script cho User Story
+đã nhận trong Docs nhóm. Chạy ví dụ bằng
+`python team/system/run.py --story US03` sau bước setup trong hướng dẫn; việc có
+thiết kế không đồng nghĩa toàn bộ test đã chạy đạt.

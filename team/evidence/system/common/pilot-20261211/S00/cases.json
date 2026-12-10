@@ -1,0 +1,138 @@
+[
+  {
+    "caseId": "TC_S00_01",
+    "title": "TC_S00_01 admin: đăng nhập đúng Role",
+    "file": "S00-auth.spec.ts",
+    "line": 20,
+    "status": "passed",
+    "durationMs": 2953,
+    "fixture": [],
+    "evidence": []
+  },
+  {
+    "caseId": "TC_S00_01",
+    "title": "TC_S00_01 users: đăng nhập đúng Role",
+    "file": "S00-auth.spec.ts",
+    "line": 20,
+    "status": "passed",
+    "durationMs": 2739,
+    "fixture": [],
+    "evidence": []
+  },
+  {
+    "caseId": "TC_S00_01",
+    "title": "TC_S00_01 reception: đăng nhập đúng Role",
+    "file": "S00-auth.spec.ts",
+    "line": 20,
+    "status": "passed",
+    "durationMs": 2810,
+    "fixture": [],
+    "evidence": [
+      "TC_S00_01-authenticated-reception.png"
+    ]
+  },
+  {
+    "caseId": "TC_S00_01",
+    "title": "TC_S00_01 results: đăng nhập đúng Role",
+    "file": "S00-auth.spec.ts",
+    "line": 20,
+    "status": "passed",
+    "durationMs": 2771,
+    "fixture": [],
+    "evidence": []
+  },
+  {
+    "caseId": "TC_S00_01",
+    "title": "TC_S00_01 reports: đăng nhập đúng Role",
+    "file": "S00-auth.spec.ts",
+    "line": 20,
+    "status": "passed",
+    "durationMs": 2711,
+    "fixture": [],
+    "evidence": []
+  },
+  {
+    "caseId": "TC_S00_01",
+    "title": "TC_S00_01 validation: đăng nhập đúng Role",
+    "file": "S00-auth.spec.ts",
+    "line": 20,
+    "status": "passed",
+    "durationMs": 2754,
+    "fixture": [],
+    "evidence": []
+  },
+  {
+    "caseId": "TC_S00_01",
+    "title": "TC_S00_01 audit: đăng nhập đúng Role",
+    "file": "S00-auth.spec.ts",
+    "line": 20,
+    "status": "passed",
+    "durationMs": 2790,
+    "fixture": [],
+    "evidence": []
+  },
+  {
+    "caseId": "TC_S00_01",
+    "title": "TC_S00_01 import: đăng nhập đúng Role",
+    "file": "S00-auth.spec.ts",
+    "line": 20,
+    "status": "passed",
+    "durationMs": 2770,
+    "fixture": [],
+    "evidence": []
+  },
+  {
+    "caseId": "TC_S00_01",
+    "title": "TC_S00_01 pathology: đăng nhập đúng Role",
+    "file": "S00-auth.spec.ts",
+    "line": 20,
+    "status": "passed",
+    "durationMs": 2842,
+    "fixture": [],
+    "evidence": []
+  },
+  {
+    "caseId": "TC_S00_01",
+    "title": "TC_S00_01 cytology: đăng nhập đúng Role",
+    "file": "S00-auth.spec.ts",
+    "line": 20,
+    "status": "passed",
+    "durationMs": 2761,
+    "fixture": [],
+    "evidence": []
+  },
+  {
+    "caseId": "TC_S00_01",
+    "title": "TC_S00_01 qa: đăng nhập đúng Role",
+    "file": "S00-auth.spec.ts",
+    "line": 20,
+    "status": "passed",
+    "durationMs": 2719,
+    "fixture": [],
+    "evidence": []
+  },
+  {
+    "caseId": "TC_S00_02",
+    "title": "TC_S00_02 sai mật khẩu không tạo phiên",
+    "file": "S00-auth.spec.ts",
+    "line": 26,
+    "status": "passed",
+    "durationMs": 2306,
+    "fixture": [],
+    "evidence": [
+      "TC_S00_02-invalid-login.png"
+    ]
+  },
+  {
+    "caseId": "TC_S00_03",
+    "title": "TC_S00_03 đăng xuất làm mất phiên",
+    "file": "S00-auth.spec.ts",
+    "line": 39,
+    "status": "passed",
+    "durationMs": 4509,
+    "fixture": [],
+    "evidence": [
+      "TC_S00_03-logout-protected-route.png"
+    ]
+  }
+]
