@@ -16,6 +16,9 @@ import java.util.stream.Collectors;
 import org.junit.Before;
 import org.junit.Test;
 import org.openelisglobal.analysis.valueholder.Analysis;
+import org.openelisglobal.common.services.IStatusService;
+import org.openelisglobal.common.services.StatusService.AnalysisStatus;
+import org.openelisglobal.common.services.StatusService.OrderStatus;
 import org.openelisglobal.common.valueholder.BaseObject;
 import org.openelisglobal.dictionary.service.DictionaryService;
 import org.openelisglobal.dictionary.valueholder.Dictionary;
@@ -43,6 +46,8 @@ public class I02ResultValueIntegrationTest extends TeamIntegrationTestBase {
     private DictionaryService dictionaryService;
     @Autowired
     private DictionaryCategoryService categoryService;
+    @Autowired
+    private IStatusService statusService;
 
     private final List<BaseObject<String>> owned = new ArrayList<>();
     private Dictionary first;
@@ -53,6 +58,7 @@ public class I02ResultValueIntegrationTest extends TeamIntegrationTestBase {
 
     @Before
     public void createOwnedFixture() {
+        requireRealBeans(IStatusService.class);
         // This baseline exposes multiselect only on the implementation, not on
         // ResultService. Use Spring's actual singleton inside the test transaction;
         // never construct a second service or replace its injected dependencies.
@@ -77,6 +83,7 @@ public class I02ResultValueIntegrationTest extends TeamIntegrationTestBase {
         Sample sample = new Sample();
         sample.setAccessionNumber("I02-" + suffix.substring(0, 16));
         sample.setDomain("H");
+        sample.setStatusId(statusService.getStatusID(OrderStatus.Entered));
         sample.setEnteredDate(Date.valueOf("2026-01-15"));
         sample.setReceivedTimestamp(Timestamp.valueOf("2026-01-15 10:00:00"));
         sample.setSysUserId(TEST_SYS_USER_ID);
@@ -84,6 +91,7 @@ public class I02ResultValueIntegrationTest extends TeamIntegrationTestBase {
         SampleItem item = new SampleItem();
         item.setSample(sample);
         item.setSortOrder("1");
+        item.setStatusId(statusService.getStatusID(AnalysisStatus.NotStarted));
         persist(item);
         analysisA = analysis(item);
         analysisB = analysis(item);
@@ -194,6 +202,7 @@ public class I02ResultValueIntegrationTest extends TeamIntegrationTestBase {
         analysis.setSampleItem(item);
         analysis.setTest(labTest);
         analysis.setAnalysisType("ROUTINE");
+        analysis.setStatusId(statusService.getStatusID(AnalysisStatus.NotStarted));
         analysis.setRevision("1");
         analysis.setEnteredDate(Timestamp.valueOf("2026-01-15 10:00:00"));
         return persist(analysis);

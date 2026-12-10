@@ -28,6 +28,9 @@ chứng riêng interceptor `@Transactional(readOnly=true)` của method này.
 
 ## Quy ước bàn giao cho Tùng / Trung / Vân
 
+Sample dùng trạng thái Entered, SampleItem và Analysis dùng NotStarted; lấy ID
+qua IStatusService thật, không bỏ trống status_id bắt buộc của SampleItem.
+
 Dictionary có label riêng và để localAbbreviation null (trường tùy chọn). Không
 tái dùng cùng abbreviation trong một category vì service thật từ chối.
 
