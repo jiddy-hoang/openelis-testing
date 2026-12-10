@@ -1,0 +1,13 @@
+flowchart LR
+  DB[(PostgreSQL test DB)]
+  R[Result nạp lại từ DB] --> A[ResultService.getSimpleResultValue]
+  A --> E[getDictEntry]
+  E --> DS[DictionaryServiceImpl.getDataForId]
+  DS --> DD[DictionaryDAOImpl.getDataForId]
+  DD --> DB
+  R --> B[ResultService.getMultiSelectSelectedIdValues]
+  B --> RD[ResultDAOImpl.getResultsByAnalysis]
+  RD --> Q[where analysis.id = ID / order by r.id]
+  Q --> DB
+  RD --> F[Lọc M/C và giá trị không trống]
+  F --> O[Ghép ID bằng dấu phẩy]
