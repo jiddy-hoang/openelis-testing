@@ -1,0 +1,22 @@
+{
+  "source_commit": "c3b829387ab59feff17ffb55cc0471b220ce553b",
+  "note": "SHA256 of committed Git blobs, materialized with canonical LF text and unchanged binary bytes",
+  "files": {
+    ".gitattributes": "170c43fdbe1f06df3cb5289081f1b5b49ccc7c9fedcc9c17d88bbf8740a65fe3",
+    "README.md": "2abb93a97d5cf5f468fa272d64b1ba5b70a6369d9103e065e4f31c5022fe54cc",
+    "diagnostics/duplicate-abbreviation-summary.json": "d381d09e49e6d4c6f74e2633c633604546d248d32ea3dc1defc42f5bc092c2d4",
+    "diagnostics/missing-status-summary.json": "5ca5b6ed1bcb8b1033cf94d5257126e427b928125466242875899d51669535c9",
+    "preflight/smoke-1-summary.json": "86989e8e61ec1241de9b421d5a3e1a38f7fdabefcac167a6c26f325d95015d3c",
+    "preflight/smoke-2-summary.json": "295fc8ba2225985aec326580d20ede245670c9a6cf725883260df705692a9819",
+    "run-1/jacoco.exec": "ea7a5b370875e5152a0ac0fde0315bef9ba8b411b78685aaa826849d0611a407",
+    "run-1/maven.log": "2c9010d55e4413ef38673d8c7d83ff58c74a32f6b84fb30ab322904e7cb5ba65",
+    "run-1/postgres.log": "be3b9aa2a3eb38e850d6ef9f4f68148f503cdaa63a6f76f969523eaa6cff4ece",
+    "run-1/summary.json": "ac6ddf14120e9df82174d3633b769a2e660214426c6e7fa90d8b06e9cfc700ad",
+    "run-1/surefire/TEST-org.openelisglobal.team.integration.I02ResultValueIntegrationTest.xml": "010784100bf8408ce89254729e6465c8cc39d6466c84c7bf5a62c0c727e22cc4",
+    "run-2/jacoco.exec": "4ff7ed126eff1ab482b0e352da0537e53d657aea5d73f8465ffeb11fdb8596ea",
+    "run-2/maven.log": "128c62b34ad5f45353aa4cb85b0f4621ff0baceb46e77638b7da7bafdb223ffb",
+    "run-2/postgres.log": "064cfa020f06f22a20ed57941a4883ad55e028051a3ec71a7ab6502fd16a36c0",
+    "run-2/summary.json": "5330b3725c656f581dccd834e8fb17f3929454c972bec31a645f8f45ee4272d3",
+    "run-2/surefire/TEST-org.openelisglobal.team.integration.I02ResultValueIntegrationTest.xml": "e0f2a0dae558c34a63fb5797d9b14f5de31b8deab547e9e8f83968d2ced2dc14"
+  }
+}
