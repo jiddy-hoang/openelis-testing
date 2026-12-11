@@ -42,6 +42,9 @@ import org.springframework.security.core.context.SecurityContextImpl;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.openelisglobal.common.services.DisplayListService;
+import org.openelisglobal.common.services.DisplayListService.ListType;
+import org.springframework.test.context.transaction.AfterTransaction;
 
 /**
  * I05 - Release and stale-data guard (links U09 allClear, U10 isStale).
@@ -95,6 +98,11 @@ public class I05ReleaseIntegrationTest extends TeamIntegrationTestBase {
         authenticateAs("testUser");
         userService.saveUserLabUnitRoles(systemUserService.get("1"), Map.of("AllLabUnits", Set.of("9400")), "1");
         flushAndClear();
+        // DisplayListService is real since team-main 7fcd6d3e6 (PR #10). Its test-section lists
+        // were cached at context start-up, before this fixture added test_section 1, so the
+        // lab-unit filter of the queue GET would drop analyses 100/102. Reload them here;
+        // reloadTestSectionListsAfterRollback() restores the cache once the transaction is rolled back.
+        refreshTestSectionLists();
         session = validatorSession();
         // Save the old flag and restore it in @After, even when an assertion fails.
         bulkFlagBefore = ConfigurationProperties.getInstance().getPropertyValue(Property.ALLOW_BULK_RELEASE_CLEAR);
@@ -105,6 +113,18 @@ public class I05ReleaseIntegrationTest extends TeamIntegrationTestBase {
     public void restoreFlag() {
         ConfigurationProperties.getInstance().setPropertyValue(Property.ALLOW_BULK_RELEASE_CLEAR,
                 bulkFlagBefore == null ? "true" : bulkFlagBefore);
+    }
+
+    /** Runs after the test transaction is rolled back, so the cache no longer lists fixture sections. */
+    @AfterTransaction
+    public void reloadTestSectionListsAfterRollback() {
+        refreshTestSectionLists();
+    }
+
+    private static void refreshTestSectionLists() {
+        DisplayListService lists = DisplayListService.getInstance();
+        lists.refreshList(ListType.TEST_SECTION_ACTIVE);
+        lists.refreshList(ListType.TEST_SECTION_INACTIVE);
     }
 
     // ------------------------------------------------------------------ I05-a
