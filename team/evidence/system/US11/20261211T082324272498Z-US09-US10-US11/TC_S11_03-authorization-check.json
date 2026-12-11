@@ -1,0 +1,8 @@
+{
+  "registerStatus": 403,
+  "correctiveActionReadStatus": 401,
+  "correctiveActionWriteStatus": 401,
+  "writeBody": "{ \"status\": 401, \"message\": \"Not Authorized\" }",
+  "intruderVisibleToQa": false,
+  "originalStillVisibleToQa": true
+}
