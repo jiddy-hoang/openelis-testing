@@ -1,9 +1,10 @@
 {
-    "source_commit":  "f1863a06e6d1a21fb417d4fc5f541d69e9801c09",
+    "source_commit":  "6f0d1358529443e56315426450ce7498c432e615",
     "config_commit":  "7f1bdd97ba175392befb64162b040534a6e6784f",
-    "baseline":  "4ed576721d1f076fc926eee828b9c60d452f2ef5",
+    "initial_pass_commit":  "f1863a06e6d1a21fb417d4fc5f541d69e9801c09",
+    "baseline":  "fa4e3e3ff8d230e840af6aa44db82b9572d6ba32",
     "status":  "PASS",
-    "scope":  "I01 (Thuy, reviewer Uyen): SampleServiceImpl.sampleContainsTest -\u003e AnalysisService/AnalysisDAO -\u003e PostgreSQL; SampleServiceImpl.saveSampleAdditionalField -\u003e SampleAdditionalFieldDAO -\u003e PostgreSQL. 4 ca TC_I01_01..04. Ket qua chinh thuc: run-3-pass; run-1/run-2 la lan chay loi duoc giu lam minh chung.",
+    "scope":  "I01 (Thuy, reviewer Uyen): SampleServiceImpl.sampleContainsTest -\u003e AnalysisService/AnalysisDAO -\u003e PostgreSQL; SampleServiceImpl.saveSampleAdditionalField -\u003e SampleAdditionalFieldDAO -\u003e PostgreSQL. 4 ca TC_I01_01..04. Ket qua moi nhat: run-4-after-team-main (sau khi merge cau hinh chung PR #10); run-3-pass la ket qua ban dau tai f1863a06e; run-1/run-2 la lan chay loi duoc giu lam minh chung.",
     "runs":  [
                  {
                      "directory":  "run-1-error-not-mapped",
@@ -250,6 +251,132 @@
                                    {
                                        "path":  "smoke-after-config/surefire/TEST-org.openelisglobal.team.integration.TeamIntegrationEnvironmentSmokeTest.xml",
                                        "sha256":  "5fe18d2305546a0afe147652a835462282f1e15d6f044be5f740d16f62ec7fdd"
+                                   }
+                               ]
+                 },
+                 {
+                     "directory":  "run-4-after-team-main",
+                     "note":  "Kiem tra lai sau khi merge team-main (PR #10 cau hinh chung 7fcd6d3e6, TeamIntegrationAppTestConfig) va them nhan I01-a/b vao chu thich: 4/4 Pass tren commit sach.",
+                     "result":  {
+                                    "source_commit":  "6f0d1358529443e56315426450ce7498c432e615",
+                                    "source_dirty":  false,
+                                    "suite":  "I01",
+                                    "expected_classes":  [
+                                                             "I01SampleIntegrationTest"
+                                                         ],
+                                    "iteration":  1,
+                                    "java":  "java.exe : openjdk version \"21.0.13.1\" 2026-11-17 LTS\r\nAt D:\\GitHub\\openelis-testing\\team\\integration\\run.ps1:31 char:19\r\n+     $javaOutput = \u0026 java -version 2\u003e\u00261 | Out-String\r\n+                   ~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (openjdk version... 2026-11-17 LTS:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)",
+                                    "docker_context":  "desktop-linux",
+                                    "docker_server":  "28.4.0",
+                                    "postgres_image":  "postgres:14.4@sha256:9ceb24f8c5f15c053d973a3610866f473690875dc13eb3282b45302189321040",
+                                    "recorded_at_utc":  "2026-12-11T15:31:39.5089317Z",
+                                    "status":  "PASS",
+                                    "reports":  [
+                                                    {
+                                                        "skipped":  0,
+                                                        "errors":  0,
+                                                        "tests":  4,
+                                                        "class":  "org.openelisglobal.team.integration.I01SampleIntegrationTest",
+                                                        "failures":  0
+                                                    }
+                                                ],
+                                    "command_arguments":  [
+                                                              "-B",
+                                                              "-s",
+                                                              "D:\\GitHub\\openelis-testing\\team\\integration\\settings.xml",
+                                                              "-Dtest=I01SampleIntegrationTest",
+                                                              "-DfailIfNoTests=true",
+                                                              "-Dsurefire.failIfNoSpecifiedTests=true",
+                                                              "-DskipTests=false",
+                                                              "-Dmaven.test.skip=false",
+                                                              "-Dteam.integration.evidence=D:\\GitHub\\openelis-testing\\team\\integration\\.runs\\I01-20261211T153139501Z-1",
+                                                              "-Djacoco.append=false",
+                                                              "-Djacoco.destFile=D:\\GitHub\\openelis-testing\\team\\integration\\.runs\\I01-20261211T153139501Z-1/jacoco.exec",
+                                                              "test"
+                                                          ],
+                                    "maven_exit_code":  0
+                                },
+                     "files":  [
+                                   {
+                                       "path":  "run-4-after-team-main/jacoco.exec",
+                                       "sha256":  "84b2a3a0c0adb4462fec823b2b8cec7094e6afddba9168307217b93ca2029c49"
+                                   },
+                                   {
+                                       "path":  "run-4-after-team-main/maven.log",
+                                       "sha256":  "3bce69bf04e638eb6ad4c067dfcaa7fefdc851a141f96f49facf54c40a5bcd1a"
+                                   },
+                                   {
+                                       "path":  "run-4-after-team-main/summary.json",
+                                       "sha256":  "47f8e0cc930eca489613fb0722a7b43c691e2e93dfc0be977b04e663d17d96e3"
+                                   },
+                                   {
+                                       "path":  "run-4-after-team-main/surefire/TEST-org.openelisglobal.team.integration.I01SampleIntegrationTest.xml",
+                                       "sha256":  "8437ede4d9875e6d85a7416e2daad15807af5283a5dbd661542f2d822accdffc"
+                                   }
+                               ]
+                 },
+                 {
+                     "directory":  "smoke-after-team-main",
+                     "note":  "Smoke 1/1 Pass tren nhanh da merge team-main; co TEAM_ENTITY_MAPPING_OK SampleAdditionalField.",
+                     "result":  {
+                                    "source_commit":  "6f0d1358529443e56315426450ce7498c432e615",
+                                    "source_dirty":  false,
+                                    "suite":  "Smoke",
+                                    "expected_classes":  [
+                                                             "TeamIntegrationEnvironmentSmokeTest"
+                                                         ],
+                                    "iteration":  1,
+                                    "java":  "java.exe : openjdk version \"21.0.13.1\" 2026-11-17 LTS\r\nAt D:\\GitHub\\openelis-testing\\team\\integration\\run.ps1:31 char:19\r\n+     $javaOutput = \u0026 java -version 2\u003e\u00261 | Out-String\r\n+                   ~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (openjdk version... 2026-11-17 LTS:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)",
+                                    "docker_context":  "desktop-linux",
+                                    "docker_server":  "28.4.0",
+                                    "postgres_image":  "postgres:14.4@sha256:9ceb24f8c5f15c053d973a3610866f473690875dc13eb3282b45302189321040",
+                                    "recorded_at_utc":  "2026-12-11T15:29:12.2396590Z",
+                                    "status":  "PASS",
+                                    "reports":  [
+                                                    {
+                                                        "skipped":  0,
+                                                        "errors":  0,
+                                                        "tests":  1,
+                                                        "class":  "org.openelisglobal.team.integration.TeamIntegrationEnvironmentSmokeTest",
+                                                        "failures":  0
+                                                    }
+                                                ],
+                                    "command_arguments":  [
+                                                              "-B",
+                                                              "-s",
+                                                              "D:\\GitHub\\openelis-testing\\team\\integration\\settings.xml",
+                                                              "-Dtest=TeamIntegrationEnvironmentSmokeTest",
+                                                              "-DfailIfNoTests=true",
+                                                              "-Dsurefire.failIfNoSpecifiedTests=true",
+                                                              "-DskipTests=false",
+                                                              "-Dmaven.test.skip=false",
+                                                              "-Dteam.integration.evidence=D:\\GitHub\\openelis-testing\\team\\integration\\.runs\\Smoke-20261211T152912231Z-1",
+                                                              "-Djacoco.append=false",
+                                                              "-Djacoco.destFile=D:\\GitHub\\openelis-testing\\team\\integration\\.runs\\Smoke-20261211T152912231Z-1/jacoco.exec",
+                                                              "test"
+                                                          ],
+                                    "maven_exit_code":  0
+                                },
+                     "files":  [
+                                   {
+                                       "path":  "smoke-after-team-main/jacoco.exec",
+                                       "sha256":  "2e8565830d5fdb6915db86486be0ec51e2d7128ffac68dbbea663ef74767969e"
+                                   },
+                                   {
+                                       "path":  "smoke-after-team-main/maven.log",
+                                       "sha256":  "f3143f3f3e8e6115f134485a6b82eed7fd776ea87ecb9384f7a9745bccfdc6c3"
+                                   },
+                                   {
+                                       "path":  "smoke-after-team-main/postgres.log",
+                                       "sha256":  "6c6b9c8582a5d4f4d78eb580dc14841c106f870ae5b46628b8f1f0c7dae30291"
+                                   },
+                                   {
+                                       "path":  "smoke-after-team-main/summary.json",
+                                       "sha256":  "559fdc9373ab21a947122c08402331264bf3b3cf16eeb05de1bfdbc9c58902a4"
+                                   },
+                                   {
+                                       "path":  "smoke-after-team-main/surefire/TEST-org.openelisglobal.team.integration.TeamIntegrationEnvironmentSmokeTest.xml",
+                                       "sha256":  "ae3223c027745e8a7a40fa8686156fd57fb6294bb64f386d07317488d91578f9"
                                    }
                                ]
                  }
