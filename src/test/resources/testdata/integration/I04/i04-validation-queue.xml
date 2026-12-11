@@ -1,0 +1,214 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<dataset>
+    <!-- I04 (Trung) fixture: owned by I04ValidationQueueIntegrationTest only,
+        loaded inside its rollback transaction. Provenance: structure copied from
+        testdata/validation-bulk-release.xml and testdata/component-units.xml (upstream
+        tests), thresholds from team/integration/scenarios.md. Thresholds (test-specific,
+        not clinical defaults), all three limits: valid 0 - 100, critical 5 / 20,
+        normal 12 - 18. No gender, all ages (max_age is set to Infinity in setUp
+        because DbUnit cannot write it), so the limit applies without a patient.
+        One accession per case, every analysis awaiting validation (Technical Acceptance,
+        revision 1 = first save, so not modified): IT-I04-01 analysis 401 15 NORMAL,
+        no QC evaluation IT-I04-02 analysis 402 19 ABNORMAL (below critical high
+        20) IT-I04-03 analysis 403 21 CRITICAL (above 20, inside valid 100) IT-I04-04
+        analysis 404 101 INVALID (above valid high 100) IT-I04-05 analysis 405 15
+        NORMAL, QC FAIL set in setUp via ResultService IT-I04-06 analysis 406 two
+        components: 15 (NORMAL) and 19 (ABNORMAL) IT-I04-07 analysis 407 15 NORMAL,
+        QC PASS set in setUp via ResultService -->
+
+    <system_role id="9400" name="Validation"
+        description="Validate results" display_key="role.validator"
+        active="true" editable="false" />
+    <system_user id="1" login_name="testUser" last_name="Doe"
+        first_name="John" is_active="Y" is_employee="Y"
+        lastupdated="2025-01-01 12:00:00" />
+
+    <status_of_sample id="1" description="Sample Entered"
+        code="1" status_type="SAMPLE" name="Entered"
+        lastupdated="2025-01-01 12:00:00" />
+    <status_of_sample id="2"
+        description="Technical Acceptance" code="2" status_type="ANALYSIS"
+        name="Technical Acceptance" lastupdated="2025-01-01 12:00:00" />
+
+    <localization id="1" description="Test Name" />
+    <localization_value id="1" localization_id="1"
+        locale="en" value="I04 Numeric" />
+    <localization id="2" description="Test Name" />
+    <localization_value id="2" localization_id="2"
+        locale="en" value="I04 Panel" />
+    <supported_locale id="1" locale_code="en"
+        display_name="English" is_active="true" is_fallback="true"
+        sort_order="1" />
+
+    <type_of_sample id="1" description="Serum" domain="H"
+        name_localization_id="1" lastupdated="2025-01-01 12:00:00" />
+
+    <!-- is_active="Y": the lab-unit filter only admits tests of ACTIVE sections. -->
+    <test_section id="1" name="I04 Chemistry"
+        description="I04 section" is_external="N" is_active="Y"
+        lastupdated="2025-01-01 12:00:00" sort_order="1"
+        name_localization_id="1" display_key="i04" />
+
+    <test_formats id="1" lastupdated="2025-01-01 12:00:00" />
+
+    <test id="1" description="I04 Numeric" loinc="2345-7"
+        is_active="Y" is_reportable="Y" orderable="true"
+        lastupdated="2025-01-01 12:00:00" test_section_id="1"
+        test_format_id="1" sort_order="1" name="I04 Numeric"
+        guid="it-i04-numeric" name_localization_id="1" />
+    <test id="2" description="I04 Panel" loinc="2951-2" is_active="Y"
+        is_reportable="Y" orderable="true" lastupdated="2025-01-01 12:00:00"
+        test_section_id="1" test_format_id="1" sort_order="2" name="I04 Panel"
+        guid="it-i04-panel" name_localization_id="2" />
+
+    <test_result_component id="i04-c1" test_id="2"
+        code="C1" label="Part one" display_order="1" result_type="N"
+        is_active="Y" lastupdated="2025-01-01 12:00:00" />
+    <test_result_component id="i04-c2" test_id="2"
+        code="C2" label="Part two" display_order="2" result_type="N"
+        is_active="Y" lastupdated="2025-01-01 12:00:00" />
+
+    <test_result id="1" test_id="1" result_group="1"
+        tst_rslt_type="N" significant_digits="2"
+        lastupdated="2025-01-01 12:00:00" sort_order="1"
+        is_quantifiable="false" is_active="true" is_normal="true" />
+    <test_result id="2" test_id="2" result_group="1"
+        component_id="i04-c1" tst_rslt_type="N" significant_digits="2"
+        lastupdated="2025-01-01 12:00:00" sort_order="1"
+        is_quantifiable="false" is_active="true" is_normal="true" />
+    <test_result id="3" test_id="2" result_group="2"
+        component_id="i04-c2" tst_rslt_type="N" significant_digits="2"
+        lastupdated="2025-01-01 12:00:00" sort_order="2"
+        is_quantifiable="false" is_active="true" is_normal="true" />
+
+    <result_limits id="1" test_id="1" test_result_type_id="1"
+        min_age="0" max_age="120" low_normal="12.0" high_normal="18.0"
+        low_valid="0.0" high_valid="100.0" low_critical="5.0"
+        high_critical="20.0" low_reporting_range="0.0"
+        high_reporting_range="100.0" lastupdated="2025-01-01 12:00:00"
+        always_validate="false" />
+    <result_limits id="2" test_id="2" test_result_type_id="1"
+        component_id="i04-c1" min_age="0" max_age="120" low_normal="12.0"
+        high_normal="18.0" low_valid="0.0" high_valid="100.0"
+        low_critical="5.0" high_critical="20.0" low_reporting_range="0.0"
+        high_reporting_range="100.0" lastupdated="2025-01-01 12:00:00"
+        always_validate="false" />
+    <result_limits id="3" test_id="2" test_result_type_id="1"
+        component_id="i04-c2" min_age="0" max_age="120" low_normal="12.0"
+        high_normal="18.0" low_valid="0.0" high_valid="100.0"
+        low_critical="5.0" high_critical="20.0" low_reporting_range="0.0"
+        high_reporting_range="100.0" lastupdated="2025-01-01 12:00:00"
+        always_validate="false" />
+
+    <sample id="401" accession_number="IT-I04-01" status_id="1"
+        received_date="2026-01-15 10:00:00.0"
+        entered_date="2026-01-15 10:00:00.0"
+        collection_date="2026-01-15 10:00:00.0"
+        lastupdated="2026-01-15 10:00:00" />
+    <sample id="402" accession_number="IT-I04-02" status_id="1"
+        received_date="2026-01-15 10:00:00.0"
+        entered_date="2026-01-15 10:00:00.0"
+        collection_date="2026-01-15 10:00:00.0"
+        lastupdated="2026-01-15 10:00:00" />
+    <sample id="403" accession_number="IT-I04-03" status_id="1"
+        received_date="2026-01-15 10:00:00.0"
+        entered_date="2026-01-15 10:00:00.0"
+        collection_date="2026-01-15 10:00:00.0"
+        lastupdated="2026-01-15 10:00:00" />
+    <sample id="404" accession_number="IT-I04-04" status_id="1"
+        received_date="2026-01-15 10:00:00.0"
+        entered_date="2026-01-15 10:00:00.0"
+        collection_date="2026-01-15 10:00:00.0"
+        lastupdated="2026-01-15 10:00:00" />
+    <sample id="405" accession_number="IT-I04-05" status_id="1"
+        received_date="2026-01-15 10:00:00.0"
+        entered_date="2026-01-15 10:00:00.0"
+        collection_date="2026-01-15 10:00:00.0"
+        lastupdated="2026-01-15 10:00:00" />
+    <sample id="406" accession_number="IT-I04-06" status_id="1"
+        received_date="2026-01-15 10:00:00.0"
+        entered_date="2026-01-15 10:00:00.0"
+        collection_date="2026-01-15 10:00:00.0"
+        lastupdated="2026-01-15 10:00:00" />
+    <sample id="407" accession_number="IT-I04-07" status_id="1"
+        received_date="2026-01-15 10:00:00.0"
+        entered_date="2026-01-15 10:00:00.0"
+        collection_date="2026-01-15 10:00:00.0"
+        lastupdated="2026-01-15 10:00:00" />
+
+    <sample_item id="401" sort_order="1" status_id="1"
+        samp_id="401" typeosamp_id="1" collection_date="2026-01-15 10:00:00"
+        lastupdated="2026-01-15 10:00:00" />
+    <sample_item id="402" sort_order="1" status_id="1"
+        samp_id="402" typeosamp_id="1" collection_date="2026-01-15 10:00:00"
+        lastupdated="2026-01-15 10:00:00" />
+    <sample_item id="403" sort_order="1" status_id="1"
+        samp_id="403" typeosamp_id="1" collection_date="2026-01-15 10:00:00"
+        lastupdated="2026-01-15 10:00:00" />
+    <sample_item id="404" sort_order="1" status_id="1"
+        samp_id="404" typeosamp_id="1" collection_date="2026-01-15 10:00:00"
+        lastupdated="2026-01-15 10:00:00" />
+    <sample_item id="405" sort_order="1" status_id="1"
+        samp_id="405" typeosamp_id="1" collection_date="2026-01-15 10:00:00"
+        lastupdated="2026-01-15 10:00:00" />
+    <sample_item id="406" sort_order="1" status_id="1"
+        samp_id="406" typeosamp_id="1" collection_date="2026-01-15 10:00:00"
+        lastupdated="2026-01-15 10:00:00" />
+    <sample_item id="407" sort_order="1" status_id="1"
+        samp_id="407" typeosamp_id="1" collection_date="2026-01-15 10:00:00"
+        lastupdated="2026-01-15 10:00:00" />
+
+    <analysis id="401" sampitem_id="401" test_id="1"
+        test_sect_id="1" revision="1" status_id="2"
+        started_date="2026-01-15 10:00:00" lastupdated="2026-01-15 10:00:00"
+        analysis_type="MANUAL" is_reportable="Y" />
+    <analysis id="402" sampitem_id="402" test_id="1"
+        test_sect_id="1" revision="1" status_id="2"
+        started_date="2026-01-15 10:00:00" lastupdated="2026-01-15 10:00:00"
+        analysis_type="MANUAL" is_reportable="Y" />
+    <analysis id="403" sampitem_id="403" test_id="1"
+        test_sect_id="1" revision="1" status_id="2"
+        started_date="2026-01-15 10:00:00" lastupdated="2026-01-15 10:00:00"
+        analysis_type="MANUAL" is_reportable="Y" />
+    <analysis id="404" sampitem_id="404" test_id="1"
+        test_sect_id="1" revision="1" status_id="2"
+        started_date="2026-01-15 10:00:00" lastupdated="2026-01-15 10:00:00"
+        analysis_type="MANUAL" is_reportable="Y" />
+    <analysis id="405" sampitem_id="405" test_id="1"
+        test_sect_id="1" revision="1" status_id="2"
+        started_date="2026-01-15 10:00:00" lastupdated="2026-01-15 10:00:00"
+        analysis_type="MANUAL" is_reportable="Y" />
+    <analysis id="406" sampitem_id="406" test_id="2"
+        test_sect_id="1" revision="1" status_id="2"
+        started_date="2026-01-15 10:00:00" lastupdated="2026-01-15 10:00:00"
+        analysis_type="MANUAL" is_reportable="Y" />
+    <analysis id="407" sampitem_id="407" test_id="1"
+        test_sect_id="1" revision="1" status_id="2"
+        started_date="2026-01-15 10:00:00" lastupdated="2026-01-15 10:00:00"
+        analysis_type="MANUAL" is_reportable="Y" />
+
+    <result id="401" analysis_id="401" test_result_id="1"
+        result_type="N" value="15" is_reportable="Y"
+        lastupdated="2026-01-15 10:00:00" />
+    <result id="402" analysis_id="402" test_result_id="1"
+        result_type="N" value="19" is_reportable="Y"
+        lastupdated="2026-01-15 10:00:00" />
+    <result id="403" analysis_id="403" test_result_id="1"
+        result_type="N" value="21" is_reportable="Y"
+        lastupdated="2026-01-15 10:00:00" />
+    <result id="404" analysis_id="404" test_result_id="1"
+        result_type="N" value="101" is_reportable="Y"
+        lastupdated="2026-01-15 10:00:00" />
+    <result id="405" analysis_id="405" test_result_id="1"
+        result_type="N" value="15" is_reportable="Y"
+        lastupdated="2026-01-15 10:00:00" />
+    <result id="406" analysis_id="406" test_result_id="2"
+        result_type="N" value="15" is_reportable="Y"
+        lastupdated="2026-01-15 10:00:00" />
+    <result id="416" analysis_id="406" test_result_id="3"
+        result_type="N" value="19" is_reportable="Y"
+        lastupdated="2026-01-15 10:00:00" />
+    <result id="407" analysis_id="407" test_result_id="1"
+        result_type="N" value="15" is_reportable="Y"
+        lastupdated="2026-01-15 10:00:00" />
+</dataset>
