@@ -105,6 +105,11 @@ public class I04ValidationQueueIntegrationTest extends TeamIntegrationTestBase {
         setQcEvaluation("405", QcEvaluation.FAIL);
         setQcEvaluation("407", QcEvaluation.PASS);
 
+        // DisplayListService keeps test sections in a static cache built when the
+        // context starts, before this fixture exists; the lab-unit filter reads
+        // that cache. Refresh it the way the app does after a lab unit changes.
+        refreshTestSectionLists();
+
         authenticateAs("testUser");
         userService.saveUserLabUnitRoles(systemUserService.get(USER_ID),
                 Map.of("AllLabUnits", Set.of(VALIDATION_ROLE_ID)), USER_ID);
@@ -121,7 +126,18 @@ public class I04ValidationQueueIntegrationTest extends TeamIntegrationTestBase {
         Integer left = jdbcTemplate.queryForObject(
                 "SELECT COUNT(*) FROM clinlims.sample WHERE accession_number LIKE 'IT-I04-%'", Integer.class);
         assertEquals("I04 samples must not survive the rollback", Integer.valueOf(0), left);
-        System.out.println("TEAM_I04_CLEANUP samples_left=" + left);
+        // Drop the fixture's section from the static cache now the rows are gone.
+        refreshTestSectionLists();
+        boolean cached = displayListService.getList(ListType.TEST_SECTION_BY_NAME).stream()
+                .anyMatch(section -> "I04 Chemistry".equals(section.getValue()));
+        assertFalse("the fixture section must not stay in the display-list cache", cached);
+        System.out.println("TEAM_I04_CLEANUP samples_left=" + left + " cached_fixture_section=" + cached);
+    }
+
+    private void refreshTestSectionLists() {
+        displayListService.refreshList(ListType.TEST_SECTION_ACTIVE);
+        displayListService.refreshList(ListType.TEST_SECTION_INACTIVE);
+        displayListService.refreshList(ListType.TEST_SECTION_BY_NAME);
     }
 
     private void setQcEvaluation(String resultId, QcEvaluation evaluation) {
@@ -284,10 +300,9 @@ public class I04ValidationQueueIntegrationTest extends TeamIntegrationTestBase {
 
     /**
      * The controller fills the test-section filter through the real
-     * DisplayListService (AccessionValidationRestController:231). The list is a
-     * static cache built when the context starts, so it is compared with the bean's
-     * own list and not refreshed here: refreshing would leave fixture rows in the
-     * cache after the rollback.
+     * DisplayListService (AccessionValidationRestController:231). The served list
+     * is the bean's cached list, refreshed in setUp, so it carries the fixture
+     * section read from the database.
      */
     @Test
     public void TC_I04_09_testSectionFilterComesFromTheRealDisplayList() throws Exception {
@@ -295,15 +310,17 @@ public class I04ValidationQueueIntegrationTest extends TeamIntegrationTestBase {
         assertTrue("the controller reads the context bean", DisplayListService.getInstance() == displayListService);
         List<IdValuePair> expected = displayListService.getList(ListType.TEST_SECTION_BY_NAME);
         assertNotNull(expected);
-        assertFalse("the real list is read from the migrated test sections", expected.isEmpty());
 
         JsonNode served = queueForm("IT-I04-01").path("testSectionsByName");
 
         assertEquals(expected.size(), served.size());
+        boolean fixtureSection = false;
         for (int i = 0; i < expected.size(); i++) {
             assertEquals(expected.get(i).getId(), served.get(i).path("id").asText());
             assertEquals(expected.get(i).getValue(), served.get(i).path("value").asText());
+            fixtureSection |= "I04 Chemistry".equals(served.get(i).path("value").asText());
         }
+        assertTrue("the list is read from the database, fixture section included", fixtureSection);
         System.out.println("TEAM_I04_TEST_SECTIONS served=" + served.size());
     }
 }
