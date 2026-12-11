@@ -1,0 +1,32 @@
+<testsuites id="" name="" tests="4" failures="0" skipped="0" errors="0" time="22.776013">
+<testsuite name="S03-reception.spec.ts" timestamp="2026-12-10T21:23:54.541Z" hostname="team-system" tests="4" failures="0" skipped="0" time="21.443" errors="0">
+<testcase name="US03 Reception tiếp nhận mẫu @thuy › TC_S03_01 tạo mẫu và mở lại đúng bệnh nhân, xét nghiệm" classname="S03-reception.spec.ts" time="6.405">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S03-reception-US03-Recepti-ae74d-i-đúng-bệnh-nhân-xét-nghiệm-team-system\attachments\persisted-order-reopened-92d519cf3e5a90ab0f275f2356acda1e2d110a59.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="US03 Reception tiếp nhận mẫu @thuy › TC_S03_02 thiếu bệnh nhân bắt buộc không lưu mẫu" classname="S03-reception.spec.ts" time="3.543">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S03-reception-US03-Recepti-3a425-nhân-bắt-buộc-không-lưu-mẫu-team-system\attachments\missing-required-patient-e49ddca71e81a2a6049fa731038c57e141c3be14.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="US03 Reception tiếp nhận mẫu @thuy › TC_S03_03 tìm mã hợp lệ nhưng chưa tồn tại báo không tìm thấy" classname="S03-reception.spec.ts" time="3.346">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S03-reception-US03-Recepti-e9ac7--tồn-tại-báo-không-tìm-thấy-team-system\attachments\unknown-order-a7d51bb4745b1bd62084e6b23031c75a7c6378d0.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="US03 Reception tiếp nhận mẫu @thuy › TC_S03_04 Reports không được mở và ghi chức năng tiếp nhận mẫu" classname="S03-reception.spec.ts" time="8.149">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S03-reception-US03-Recepti-0f659-ghi-chức-năng-tiếp-nhận-mẫu-team-system\attachments\reports-intake-denied-3f2a049eb98114616db637c740ac9f05c5ac659c.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

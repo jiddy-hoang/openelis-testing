@@ -1,0 +1,20 @@
+{
+  "name": "openelis-team-system-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isolated Playwright runner for the team's released-image System Test baseline",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "pw:test": "playwright test",
+    "pw:install": "playwright install --only-shell chromium",
+    "pw:report": "playwright show-report",
+    "format": "prettier --write . --ignore-path .gitignore",
+    "format:check": "prettier --check . --ignore-path .gitignore"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "prettier": "3.4.2"
+  }
+}

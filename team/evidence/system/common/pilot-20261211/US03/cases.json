@@ -1,0 +1,124 @@
+[
+  {
+    "caseId": "TC_S03_01",
+    "title": "TC_S03_01 tạo mẫu và mở lại đúng bệnh nhân, xét nghiệm",
+    "file": "S03-reception.spec.ts",
+    "line": 15,
+    "status": "passed",
+    "durationMs": 6405,
+    "fixture": [
+      {
+        "labNumber": "DEV01260000000000024",
+        "patient": {
+          "nationalId": "STMXI2E69QZKYP",
+          "firstName": "XDDDEGYFCTY",
+          "lastName": "RRWUSBORQYX",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "expectedTest": {
+          "id": "15",
+          "name": "Hemoglobin"
+        },
+        "stage": "before-save"
+      },
+      {
+        "labNumber": "DEV01260000000000024",
+        "patientId": "11",
+        "patient": {
+          "nationalId": "STMXI2E69QZKYP",
+          "firstName": "XDDDEGYFCTY",
+          "lastName": "RRWUSBORQYX",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "stage": "persisted"
+      }
+    ],
+    "evidence": [
+      "TC_S03_01-persisted-order-reopened.png"
+    ]
+  },
+  {
+    "caseId": "TC_S03_02",
+    "title": "TC_S03_02 thiếu bệnh nhân bắt buộc không lưu mẫu",
+    "file": "S03-reception.spec.ts",
+    "line": 42,
+    "status": "passed",
+    "durationMs": 3543,
+    "fixture": [
+      {
+        "labNumber": "DEV01260000000000025",
+        "expected": "no saved order; missing patient"
+      }
+    ],
+    "evidence": [
+      "TC_S03_02-missing-required-patient.png"
+    ]
+  },
+  {
+    "caseId": "TC_S03_03",
+    "title": "TC_S03_03 tìm mã hợp lệ nhưng chưa tồn tại báo không tìm thấy",
+    "file": "S03-reception.spec.ts",
+    "line": 65,
+    "status": "passed",
+    "durationMs": 3346,
+    "fixture": [
+      {
+        "missingNumber": "DEV01260000000000027"
+      }
+    ],
+    "evidence": [
+      "TC_S03_03-unknown-order.png"
+    ]
+  },
+  {
+    "caseId": "TC_S03_04",
+    "title": "TC_S03_04 Reports không được mở và ghi chức năng tiếp nhận mẫu",
+    "file": "S03-reception.spec.ts",
+    "line": 94,
+    "status": "passed",
+    "durationMs": 8149,
+    "fixture": [
+      {
+        "labNumber": "DEV01260000000000028",
+        "patient": {
+          "nationalId": "STMXI2EIA6V730",
+          "firstName": "HVZAYONNRQB",
+          "lastName": "YGYIPFPJJVV",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "expectedTest": {
+          "id": "15",
+          "name": "Hemoglobin"
+        },
+        "stage": "before-save"
+      },
+      {
+        "labNumber": "DEV01260000000000028",
+        "patientId": "12",
+        "patient": {
+          "nationalId": "STMXI2EIA6V730",
+          "firstName": "HVZAYONNRQB",
+          "lastName": "YGYIPFPJJVV",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "stage": "persisted"
+      },
+      {
+        "controlLabNumber": "DEV01260000000000028",
+        "attemptedLabNumber": "DEV01260000000000029",
+        "patientId": "12"
+      },
+      {
+        "status": 401,
+        "attemptedLabNumber": "DEV01260000000000029"
+      }
+    ],
+    "evidence": [
+      "TC_S03_04-reports-intake-denied.png"
+    ]
+  }
+]

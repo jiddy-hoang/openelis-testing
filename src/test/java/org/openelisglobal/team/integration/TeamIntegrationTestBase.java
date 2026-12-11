@@ -8,7 +8,6 @@ import jakarta.persistence.PersistenceContext;
 import java.util.Map;
 import org.junit.Before;
 import org.mockito.Mockito;
-import org.openelisglobal.AppTestConfig;
 import org.openelisglobal.BaseWebContextSensitiveTest;
 import org.springframework.aop.framework.AopProxyUtils;
 import org.springframework.test.annotation.Rollback;
@@ -22,7 +21,8 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Transactional
 @Rollback
-@ContextConfiguration(classes = { TeamIntegrationDatabaseConfig.class, AppTestConfig.class }, inheritLocations = false)
+@ContextConfiguration(classes = { TeamIntegrationDatabaseConfig.class,
+        TeamIntegrationAppTestConfig.class }, inheritLocations = false)
 public abstract class TeamIntegrationTestBase extends BaseWebContextSensitiveTest {
     @PersistenceContext
     protected EntityManager teamEntityManager;
@@ -52,7 +52,12 @@ public abstract class TeamIntegrationTestBase extends BaseWebContextSensitiveTes
                 org.openelisglobal.qc.dao.SampleItemQcProfileDAO.class,
                 org.openelisglobal.resultvalidation.dao.ValidationQcAcknowledgmentDAO.class,
                 org.openelisglobal.systemuser.service.UserService.class,
-                org.openelisglobal.role.service.RoleService.class);
+                org.openelisglobal.role.service.RoleService.class,
+                org.openelisglobal.common.services.DisplayListService.class,
+                org.openelisglobal.notification.service.TestNotificationService.class,
+                org.openelisglobal.notification.service.TestNotificationConfigService.class,
+                org.openelisglobal.notification.service.AnalysisNotificationConfigService.class,
+                org.openelisglobal.notifications.dao.NotificationDAO.class);
     }
 
     protected void flushAndClear() {

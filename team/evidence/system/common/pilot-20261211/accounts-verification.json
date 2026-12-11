@@ -1,0 +1,166 @@
+{
+  "recordedAt": "2026-12-10T21:15:29.296426+00:00",
+  "baseURL": "https://localhost:18443",
+  "tlsVerified": true,
+  "profiles": [
+    {
+      "profile": "admin",
+      "username": "st_admin",
+      "userId": "112",
+      "roles": [
+        "Global Administrator"
+      ],
+      "labRoles": {},
+      "authenticated": true
+    },
+    {
+      "profile": "users",
+      "username": "st_users",
+      "userId": "113",
+      "roles": [
+        "User Account Administrator"
+      ],
+      "labRoles": {},
+      "authenticated": true
+    },
+    {
+      "profile": "reception",
+      "username": "st_reception",
+      "userId": "114",
+      "roles": [
+        "Reception"
+      ],
+      "labRoles": {
+        "Hematology": [
+          "Reception"
+        ]
+      },
+      "authenticated": true
+    },
+    {
+      "profile": "results",
+      "username": "st_results",
+      "userId": "115",
+      "roles": [
+        "Results"
+      ],
+      "labRoles": {
+        "Hematology": [
+          "Results"
+        ]
+      },
+      "authenticated": true
+    },
+    {
+      "profile": "reports",
+      "username": "st_reports",
+      "userId": "116",
+      "roles": [
+        "Reports"
+      ],
+      "labRoles": {
+        "Hematology": [
+          "Reports"
+        ]
+      },
+      "authenticated": true
+    },
+    {
+      "profile": "validation",
+      "username": "st_validation",
+      "userId": "117",
+      "roles": [
+        "Validation"
+      ],
+      "labRoles": {
+        "Hematology": [
+          "Validation"
+        ]
+      },
+      "authenticated": true
+    },
+    {
+      "profile": "audit",
+      "username": "st_audit",
+      "userId": "118",
+      "roles": [
+        "Audit Trail"
+      ],
+      "labRoles": {},
+      "authenticated": true
+    },
+    {
+      "profile": "import",
+      "username": "st_import",
+      "userId": "119",
+      "roles": [
+        "Analyser Import"
+      ],
+      "labRoles": {},
+      "authenticated": true
+    },
+    {
+      "profile": "pathology",
+      "username": "st_pathology",
+      "userId": "120",
+      "roles": [
+        "Pathologist",
+        "Results"
+      ],
+      "labRoles": {
+        "Pathology": [
+          "Results"
+        ]
+      },
+      "authenticated": true
+    },
+    {
+      "profile": "cytology",
+      "username": "st_cytology",
+      "userId": "121",
+      "roles": [
+        "Cytopathologist",
+        "Results"
+      ],
+      "labRoles": {
+        "Cytology": [
+          "Results"
+        ]
+      },
+      "authenticated": true
+    },
+    {
+      "profile": "qa",
+      "username": "st_qa",
+      "userId": "122",
+      "roles": [
+        "QA Officer"
+      ],
+      "labRoles": {},
+      "authenticated": true
+    },
+    {
+      "profile": "validation_other",
+      "username": "st_validation_other",
+      "userId": "123",
+      "roles": [
+        "Validation"
+      ],
+      "labRoles": {
+        "Biochemistry": [
+          "Validation"
+        ]
+      },
+      "authenticated": true
+    },
+    {
+      "profile": "no_business",
+      "username": "st_no_business",
+      "userId": "124",
+      "roles": [],
+      "labRoles": {},
+      "authenticated": true
+    }
+  ],
+  "scope": "Account preparation only; no business User Story verdict implied"
+}
