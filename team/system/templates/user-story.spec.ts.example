@@ -1,0 +1,17 @@
+// Copy to tests/Sxx-your-story.spec.ts, then replace every TODO.
+// This .example file is intentionally not discovered as an executable test.
+import { test, expect } from '@playwright/test';
+import { loginAs, evidence } from '../support/ui';
+
+test.describe('USxx <business goal> @<owner>', () => {
+  test('TC_Sxx_01 <expected business outcome>', async ({ page }, info) => {
+    // TODO choose the exact profile from profiles.json.
+    await loginAs(page, '<profile>');
+    // TODO create private fixture for this case; never depend on another test.
+    // TODO perform the tested business actions through the real UI.
+    // TODO assert the visible final outcome and reopen/read back own record.
+    // TODO save fixture IDs and evidence, including the denied-role outcome.
+    throw new Error('TODO: implement business steps and meaningful assertions');
+  });
+  // Add every remaining TC from the design with independent prerequisites.
+});

@@ -1,0 +1,51 @@
+{
+  "admin": {
+    "login": "st_admin",
+    "global": ["Global Administrator"],
+    "labs": {}
+  },
+  "users": {
+    "login": "st_users",
+    "global": ["User Account Administrator"],
+    "labs": {}
+  },
+  "reception": {
+    "login": "st_reception",
+    "global": [],
+    "labs": { "Hematology": ["Reception"] }
+  },
+  "results": {
+    "login": "st_results",
+    "global": [],
+    "labs": { "Hematology": ["Results"] }
+  },
+  "reports": {
+    "login": "st_reports",
+    "global": [],
+    "labs": { "Hematology": ["Reports"] }
+  },
+  "validation": {
+    "login": "st_validation",
+    "global": [],
+    "labs": { "Hematology": ["Validation"] }
+  },
+  "audit": { "login": "st_audit", "global": ["Audit Trail"], "labs": {} },
+  "import": { "login": "st_import", "global": ["Analyser Import"], "labs": {} },
+  "pathology": {
+    "login": "st_pathology",
+    "global": ["Pathologist"],
+    "labs": { "Pathology": ["Results"] }
+  },
+  "cytology": {
+    "login": "st_cytology",
+    "global": ["Cytopathologist"],
+    "labs": { "Cytology": ["Results"] }
+  },
+  "qa": { "login": "st_qa", "global": ["QA Officer"], "labs": {} },
+  "validation_other": {
+    "login": "st_validation_other",
+    "global": [],
+    "labs": { "Biochemistry": ["Validation"] }
+  },
+  "no_business": { "login": "st_no_business", "global": [], "labs": {} }
+}

@@ -1,0 +1,22 @@
+{
+  "stories": {
+    "US01": { "owner": "thuy", "role": "admin", "cases": 3 },
+    "US02": { "owner": "uyen", "role": "users", "cases": 4 },
+    "US03": { "owner": "thuy", "role": "reception", "cases": 4 },
+    "US04": { "owner": "uyen", "role": "results", "cases": 4 },
+    "US05": { "owner": "van", "role": "validation", "cases": 5 },
+    "US06": { "owner": "van", "role": "reports", "cases": 4 },
+    "US07": { "owner": "tung", "role": "audit", "cases": 3 },
+    "US08": { "owner": "tung", "role": "import", "cases": 3 },
+    "US09": { "owner": "trung", "role": "pathology", "cases": 3 },
+    "US10": { "owner": "trung", "role": "cytology", "cases": 3 },
+    "US11": { "owner": "trung", "role": "qa", "cases": 3 },
+    "US12": { "owner": "van", "role": "reception", "cases": 2 }
+  },
+  "shared": {
+    "owner": "uyen",
+    "file": "S00-auth.spec.ts",
+    "cases": 3,
+    "loginProfiles": 11
+  }
+}
