@@ -8,12 +8,41 @@ import { account, accounts } from "./accounts";
 
 export const API = "/api/OpenELIS-Global";
 
+/**
+ * Fill the login form and prove both fields hold exactly the intended values before
+ * submitting. The login page occasionally re-focuses its first field while it is being
+ * filled and the password ends up appended to the login name; that submits wrong
+ * credentials and looks like a failed login. Only the form fill is retried (never a
+ * rejected login), and a form that cannot be filled correctly fails the test.
+ */
+export async function fillLoginForm(
+  page: Page,
+  username: string,
+  password: string,
+) {
+  const loginName = page.locator("#loginName");
+  const secret = page.locator("#password");
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await page.goto("/login", {
+      waitUntil: "domcontentloaded",
+      timeout: 30_000,
+    });
+    await expect(loginName).toBeVisible();
+    await loginName.fill(username);
+    await secret.fill(password);
+    if (
+      (await loginName.inputValue()) === username &&
+      (await secret.inputValue()) === password
+    )
+      return;
+  }
+  await expect(loginName).toHaveValue(username);
+  await expect(secret).toHaveValue(password);
+}
+
 export async function loginAs(page: Page, key: string) {
   const profile = account(key);
-  await page.goto("/login", { waitUntil: "domcontentloaded", timeout: 30_000 });
-  await expect(page.locator("#loginName")).toBeVisible();
-  await page.locator("#loginName").fill(profile.username);
-  await page.locator("#password").fill(profile.password);
+  await fillLoginForm(page, profile.username, profile.password);
   await page.locator('[data-cy="loginButton"]').click();
   await expect(page).toHaveURL(accounts().baseURL + "/", { timeout: 60_000 });
   await expect(
