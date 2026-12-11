@@ -20,7 +20,9 @@ async function openRegister(page: Page) {
 async function pickStatus(page: Page, label: string) {
   await page.locator("#capa-status-filter").click();
   await page.getByRole("option", { name: label, exact: true }).click();
-  await expect(page.locator("#capa-status-filter")).toContainText(label);
+  await expect(
+    page.locator("#capa-status-filter .cds--list-box__label"),
+  ).toHaveText(label);
 }
 
 test.describe("US11 QA Officer tra cứu sổ CAPA @trung", () => {
