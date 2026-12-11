@@ -1,16 +1,17 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <dataset>
-    <!-- PROVENANCE (I05): copied from testdata/validation-bulk-release.xml (baseline test
-        AccessionValidationBulkReleaseTest); accessions renamed to IT-I05-001 / IT-I05-002.
-        Original comment follows. Fixture for the guarded bulk release (OGC-1029, OGC-1226). Accession
-        IT-I05-001 carries two analyses of the same numeric test awaiting validation
-        (Technical Acceptance): id=100 (value 10.5) sits inside the test's reference
-        range 5.0 - 20.0 with no signals and, like every patient result, no QC evaluation
-        — the Clear lane; id=102 (value 25.0) is above the range — Needs-review.
-        Accession IT-I05-002 carries id=104 (value 12.0), in range but with a recorded
-        QC failure — Needs-review; it has its own accession because a failed QC in
-        a batch also gates that batch's release (S-08). The result limit has no gender
-        and default ages so it applies without a patient. -->
+    <!-- PROVENANCE (I05): copied from testdata/validation-bulk-release.xml
+        (baseline test AccessionValidationBulkReleaseTest); accessions renamed to
+        IT-I05-001 / IT-I05-002. Original comment follows. Fixture for the guarded
+        bulk release (OGC-1029, OGC-1226). Accession IT-I05-001 carries two analyses
+        of the same numeric test awaiting validation (Technical Acceptance): id=100
+        (value 10.5) sits inside the test's reference range 5.0 - 20.0 with no signals
+        and, like every patient result, no QC evaluation — the Clear lane; id=102
+        (value 25.0) is above the range — Needs-review. Accession IT-I05-002 carries
+        id=104 (value 12.0), in range but with a recorded QC failure — Needs-review;
+        it has its own accession because a failed QC in a batch also gates that batch's
+        release (S-08). The result limit has no gender and default ages so it applies
+        without a patient. -->
 
     <!-- Required validation permissions belong to this rollback-owned fixture. -->
     <system_role id="9400" name="Validation"
@@ -54,7 +55,7 @@
         guid="test-lead-001" name_localization_id="1" />
 
     <test_result id="1" test_id="1" result_group="1"
-        tst_rslt_type="N" significant_digits="2"
+        tst_rslt_type="N" significant_digits="1"
         lastupdated="2025-01-01 12:00:00" sort_order="1"
         is_quantifiable="false" is_active="true" is_normal="true" />
 
@@ -101,14 +102,17 @@
         started_date="2025-06-01 11:00:00" lastupdated="2025-06-01 12:00:00"
         analysis_type="MANUAL" is_reportable="Y" />
 
-    <!-- 100 carries no QC evaluation, as a patient result never does (OGC-1226);
-        102 differs from it only in the range verdict; 104 differs only in the recorded
-        QC failure. -->
+    <!-- I05 change: each result is linked to its test_result and carries the
+        test's 1 significant digit, as result entry stores it (the baseline rows
+        had neither, so the queue served 10.5 as "10"). The finding case TC_I05_A05
+        lowers the digits of result 100 on purpose. -->
     <result id="100" analysis_id="100" result_type="N" value="10.5"
-        is_reportable="Y" lastupdated="2025-06-01 12:00:00" />
+        test_result_id="1" significant_digits="1" is_reportable="Y"
+        lastupdated="2025-06-01 12:00:00" />
     <result id="102" analysis_id="102" result_type="N" value="25.0"
-        is_reportable="Y" lastupdated="2025-06-01 12:00:00" />
+        test_result_id="1" significant_digits="1" is_reportable="Y"
+        lastupdated="2025-06-01 12:00:00" />
     <result id="104" analysis_id="104" result_type="N" value="12.0"
-        is_reportable="Y" lastupdated="2025-06-01 12:00:00"
-        qc_evaluation="FAIL" />
+        test_result_id="1" significant_digits="1" is_reportable="Y"
+        lastupdated="2025-06-01 12:00:00" qc_evaluation="FAIL" />
 </dataset>

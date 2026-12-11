@@ -56,14 +56,14 @@ import org.springframework.test.context.transaction.AfterTransaction;
  * isStale, does NOT apply allClear).
  *
  * <p>
- * Fixture: testdata/integration/I05/i05-release.xml (copied from the baseline
- * validation-bulk-release.xml). IT-I05-001: analysis 100 (10.5, Clear) and 102
- * (25.0, abnormal). IT-I05-002: analysis 104 (QC FAIL). All awaiting validation.
+ *  Fixture: testdata/integration/I05/i05-release.xml (copied from the baseline
+ *  validation-bulk-release.xml). IT-I05-001: analysis 100 (10.5, Clear) and 102
+ *  (25.0, abnormal). IT-I05-002: analysis 104 (QC FAIL). All awaiting validation.
  *
- * <p>
- * Real: controller, utility, ResultValidationServiceImpl, Analysis/Result/Note/
- * Sample services and DAOs, PostgreSQL. Test double (AppTestConfig, outside the
- * target): FHIR transform / notification adapters.
+ *  <p>
+ *  Real: controller, utility, ResultValidationServiceImpl, Analysis/Result/Note/
+ *  Sample services and DAOs, PostgreSQL. Test double (AppTestConfig, outside the
+ *  target): FHIR transform / notification adapters.
  */
 public class I05ReleaseIntegrationTest extends TeamIntegrationTestBase {
 
@@ -216,6 +216,27 @@ public class I05ReleaseIntegrationTest extends TeamIntegrationTestBase {
         assertNull(analysisService.get(ABNORMAL_ID).getReleasedDate());
     }
 
+    @Test
+    public void TC_I05_A05_bulk_storedValueMorePreciseThanDisplay_valueUnchanged() throws Exception {
+        // Finding probe: the stored value has more decimals than the result's significant digits
+        // (e.g. an analyzer import, or the digits were lowered after entry). Requirement: releasing
+        // does not change the stored result. releaseAllClear passes the served rows, whose value is
+        // formatted by ResultsValidationUtility:1154, to createUpdateList:622 -> persistdata, so the
+        // formatted value may be written back.
+        jdbcTemplate.update("UPDATE clinlims.result SET significant_digits = 0 WHERE id = 100");
+        flushAndClear();
+        String token = servedToken(ACCESSION, CLEAR_ID);
+
+        mockMvc.perform(post("/rest/AccessionValidation/release-clear").session(session)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(bulkBody(bulkRow(CLEAR_ID, "", "", token))))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.released[0]").value(CLEAR_ID));
+        flushAndClear();
+
+        assertEquals(statusService.getStatusID(AnalysisStatus.Finalized), analysisService.get(CLEAR_ID).getStatusId());
+        assertEquals("release must not rewrite the stored result value", List.of("10.5"), resultValues(CLEAR_ID));
+    }
+
     // ------------------------------------------------------------------ I05-b
 
     @Test
@@ -348,20 +369,7 @@ public class I05ReleaseIntegrationTest extends TeamIntegrationTestBase {
         return count == null ? 0 : count;
     }
 
-    @Test
-    public void DIAG_servedResultAndStoredLink() throws Exception {
-        String body = mockMvc.perform(get("/rest/AccessionValidation").param("accessionNumber", ACCESSION)
-                .param("doRange", "false").session(session)).andReturn().getResponse().getContentAsString();
-        for (JsonNode row : MAPPER.readTree(body).path("resultList")) {
-            String json = row.toString();
-            System.out.println("DIAG served analysisId=" + row.path("analysisId").asText() + " result="
-                    + row.path("result").asText() + " resultType=" + row.path("resultType").asText());
-            System.out.println("DIAG row=" + json.substring(0, Math.min(json.length(), 1500)));
-        }
-        System.out.println("DIAG stored=" + resultValues(CLEAR_ID) + " link="
-                + jdbcTemplate.queryForList("SELECT test_result_id FROM clinlims.result WHERE analysis_id = ?",
-                Integer.valueOf(CLEAR_ID)));
-    }
+
 
     private MockHttpSession validatorSession() {
         UserDetails userDetails = User.withUsername("testUser").password("N/A")
