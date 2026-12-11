@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="35.833">
+<testsuite name="S10-cytology-case.spec.ts" timestamp="2026-12-11T08:23:25.473Z" hostname="team-system" tests="3" failures="0" skipped="0" time="35.833" errors="0">
+<testcase name="US10 Cytopathologist tra cứu ca tế bào học @trung › TC_S10_01 lọc đúng mã ca, mở chi tiết và tải lại vẫn đúng" classname="S10-cytology-case.spec.ts" time="17.012">
+<system-out>
+
+[[ATTACHMENT|test-results/S10-cytology-case-US10-Cyt-e1b4c-hi-tiết-và-tải-lại-vẫn-đúng-team-system/attachments/dashboard-filtered-113477d57c6890d5ec2754a5bb270453e0f3f69e.png]]
+
+[[ATTACHMENT|test-results/S10-cytology-case-US10-Cyt-e1b4c-hi-tiết-và-tải-lại-vẫn-đúng-team-system/attachments/case-reloaded-7ab8f531e1a4b5b8b224bd69e1f41933d4ef3f26.png]]
+
+</system-out>
+</testcase>
+<testcase name="US10 Cytopathologist tra cứu ca tế bào học @trung › TC_S10_02 mã ca và ID không tồn tại không trả ca khác" classname="S10-cytology-case.spec.ts" time="8.927">
+<system-out>
+
+[[ATTACHMENT|test-results/S10-cytology-case-US10-Cyt-8a1ff-g-tồn-tại-không-trả-ca-khác-team-system/attachments/dashboard-no-match-b798ea4608b720d42f12854c06201f660a319b13.png]]
+
+[[ATTACHMENT|test-results/S10-cytology-case-US10-Cyt-8a1ff-g-tồn-tại-không-trả-ca-khác-team-system/attachments/missing-case-view-e0709276f90d25a86d150f6be0aeaf832811d724.png]]
+
+</system-out>
+</testcase>
+<testcase name="US10 Cytopathologist tra cứu ca tế bào học @trung › TC_S10_03 Pathologist không có quyền Cytology không đọc được ca" classname="S10-cytology-case.spec.ts" time="9.894">
+<system-out>
+
+[[ATTACHMENT|test-results/S10-cytology-case-US10-Cyt-cf32b--Cytology-không-đọc-được-ca-team-system/attachments/cytology-case-denied-ui-366643b136fd0ede7b2fc952e0230482f1b41649.png]]
+
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>
