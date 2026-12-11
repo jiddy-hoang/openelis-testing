@@ -1,0 +1,65 @@
+{
+  "TC_S04_01": {
+    "title": "TC_S04_01 lưu kết quả 15 hợp lệ và mở lại đúng mẫu, chưa được duyệt",
+    "line": 29,
+    "status": "passed",
+    "durationMs": 11048,
+    "errors": [],
+    "files": [
+      "TC_S04_01-owned-fixture.json",
+      "TC_S04_01-owned-fixture.json",
+      "TC_S04_01-owned-fixture.json",
+      "TC_S04_01-result-saved.png",
+      "TC_S04_01-owned-fixture.json",
+      "TC_S04_01-result-reopened.png"
+    ]
+  },
+  "TC_S04_02": {
+    "title": "TC_S04_02 nhập abc vào xét nghiệm số bị báo không hợp lệ và không được lưu",
+    "line": 88,
+    "status": "passed",
+    "durationMs": 6798,
+    "errors": [],
+    "files": [
+      "TC_S04_02-owned-fixture.json",
+      "TC_S04_02-owned-fixture.json",
+      "TC_S04_02-owned-fixture.json",
+      "TC_S04_02-invalid-value-refused.png",
+      "TC_S04_02-owned-fixture.json"
+    ]
+  },
+  "TC_S04_03": {
+    "title": "TC_S04_03 Results không sửa được kết quả đã duyệt, giá trị và trạng thái cũ giữ nguyên",
+    "line": 120,
+    "status": "failed",
+    "durationMs": 29875,
+    "errors": [
+      "Error: expect(locator).toContainText(expected) failed"
+    ],
+    "files": [
+      "TC_S04_03-owned-fixture.json",
+      "TC_S04_03-owned-fixture.json",
+      "TC_S04_03-owned-fixture.json",
+      "TC_S04_03-owned-fixture.json",
+      "TC_S04_03-final-result-before-edit.png",
+      "TC_S04_03-edit-attempt.json",
+      "TC_S04_03-edit-attempt-reached-save.txt",
+      "TC_S04_03-final-result-after-edit-attempt.png"
+    ]
+  },
+  "TC_S04_04": {
+    "title": "TC_S04_04 Reception không mở được trang nhập kết quả và không ghi được giá trị",
+    "line": 182,
+    "status": "passed",
+    "durationMs": 11665,
+    "errors": [],
+    "files": [
+      "TC_S04_04-owned-fixture.json",
+      "TC_S04_04-owned-fixture.json",
+      "TC_S04_04-owned-fixture.json",
+      "TC_S04_04-owned-fixture.json",
+      "TC_S04_04-reception-results-denied.png",
+      "TC_S04_04-authorization-check.json"
+    ]
+  }
+}

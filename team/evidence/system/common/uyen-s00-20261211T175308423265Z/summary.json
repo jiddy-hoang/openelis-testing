@@ -1,0 +1,54 @@
+{
+  "recordedAt": "20261211T175308423265Z",
+  "sourceCommit": "19e4fda1c8503a0e18c8729dbf08ba6a92a31cfc",
+  "sourceDirty": false,
+  "selectedStories": [],
+  "sharedAuthentication": true,
+  "registeredTests": 13,
+  "caseIds": [
+    "TC_S00_01",
+    "TC_S00_02",
+    "TC_S00_03"
+  ],
+  "stats": {
+    "startTime": "2026-12-11T17:53:09.723Z",
+    "duration": 20371.405000000002,
+    "expected": 13,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "runtime": "published OpenELIS 3.3.0 images; not a deployment of group Java changes",
+  "imageLockSha256": "81fc3b5fd1763b08ddd9e27ea2fb5c22194649482b2c17c00a0b5c7b618eb1bf",
+  "runtimeImages": [
+    [
+      "openelis-team-330-proxy-1",
+      "itechuw/openelis-global-2-proxy@sha256:1cdb0a5aa8529c6ddb88ff5fe634c3ca206c9599deb7a0a4decb8d1d6d33185a",
+      "running"
+    ],
+    [
+      "openelis-team-330-oe.openelis.org-1",
+      "itechuw/openelis-global-2@sha256:b69b2cb7f75642f6be97896ad368767ac5c6383d718a3189be0580eeb2b5171e",
+      "running"
+    ],
+    [
+      "openelis-team-330-certs-1",
+      "itechuw/certgen@sha256:57a885accba8ed9c550c31545f8483eb5f895fbf0bc79e6af4208a1dc5885761",
+      "exited"
+    ],
+    [
+      "openelis-team-330-db.openelis.org-1",
+      "itechuw/openelis-global-2-database@sha256:4a85cb299cfaa769657b91b7a629f49e9987f65f7ffd702582e28bdcfbdc906e",
+      "running"
+    ],
+    [
+      "openelis-team-330-frontend.openelis.org-1",
+      "itechuw/openelis-global-2-frontend@sha256:2e9a288a493788d7de1437153c760f6321217325dbe44e4fdd49a69b4de48c20",
+      "running"
+    ]
+  ],
+  "node": "v24.21.0",
+  "exitCode": 0,
+  "actualPassedTests": 13,
+  "verdict": "PASS"
+}
