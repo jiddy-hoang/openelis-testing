@@ -84,9 +84,9 @@ public class I01SampleIntegrationTest extends TeamIntegrationTestBase {
     // ---------------------------------------------------------------- I01-a
 
     /**
-     * TC_I01_01: Sample A co Analysis cua Test X; Sample B co Analysis cua Test Y.
-     * Nap A tu DB roi goi sampleContainsTest(A, X) -> true; AnalysisDAO xac nhan X
-     * thuoc A.
+     * [I01-a: sampleContainsTest -> AnalysisService/DAO -> DB] TC_I01_01: Sample A
+     * co Analysis cua Test X; Sample B co Analysis cua Test Y. Nap A tu DB roi goi
+     * sampleContainsTest(A, X) -> true; AnalysisDAO xac nhan X thuoc A.
      */
     @Test
     public void TC_I01_01_sampleHasRequestedTest_returnsTrue() {
@@ -111,9 +111,10 @@ public class I01SampleIntegrationTest extends TeamIntegrationTestBase {
     }
 
     /**
-     * TC_I01_02: Test X chi thuoc Sample A; Sample B chi co Test Y. Goi
-     * sampleContainsTest(B, X) -> false, khong nham Analysis cua A. Doi chung:
-     * sampleContainsTest(B, Y) -> true de chung minh du lieu cua B da duoc doc.
+     * [I01-a: sampleContainsTest -> AnalysisService/DAO -> DB] TC_I01_02: Test X
+     * chi thuoc Sample A; Sample B chi co Test Y. Goi sampleContainsTest(B, X) ->
+     * false, khong nham Analysis cua A. Doi chung: sampleContainsTest(B, Y) -> true
+     * de chung minh du lieu cua B da duoc doc.
      */
     @Test
     public void TC_I01_02_testOnlyBelongsToOtherSample_returnsFalse() {
@@ -140,6 +141,7 @@ public class I01SampleIntegrationTest extends TeamIntegrationTestBase {
     // ---------------------------------------------------------------- I01-b
 
     /**
+     * [I01-b: saveSampleAdditionalField -> SampleAdditionalFieldDAO.insert -> DB]
      * TC_I01_03: Sample A chua co khoa (A, CONTACT_TRACING_INDEX_NAME). Luu
      * field_value "old" voi lastupdated null -> nhanh insert. Sau flush/clear, DAO
      * doc khoa tra "old" va dem theo khoa = 1.
@@ -173,6 +175,7 @@ public class I01SampleIntegrationTest extends TeamIntegrationTestBase {
     }
 
     /**
+     * [I01-b: saveSampleAdditionalField -> SampleAdditionalFieldDAO.update -> DB]
      * TC_I01_04: Ban ghi cung khoa do chinh ca tao. Doc lai, sua "old" thanh "new"
      * roi luu (lastupdated khac null -> nhanh update). Sau flush/clear: gia tri
      * "new", khoa giu nguyen, so ban ghi cua khoa van la 1.
