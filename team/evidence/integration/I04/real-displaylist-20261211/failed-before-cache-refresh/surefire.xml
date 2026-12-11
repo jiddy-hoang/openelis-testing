@@ -65,45 +65,45 @@
   </properties>
   <testcase name="TC_I04_05_normalValueWithRecordedQcFailure_staysNormalButIsNotClear" classname="org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest" time="0.671">
     <failure message="one row for IT-I04-05 expected:&lt;1&gt; but was:&lt;0&gt;" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: one row for IT-I04-05 expected:<1> but was:<0>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:647)
-	at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.onlyRow(I04ValidationQueueIntegrationTest.java:168)
-	at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.TC_I04_05_normalValueWithRecordedQcFailure_staysNormalButIsNotClear(I04ValidationQueueIntegrationTest.java:229)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
-	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
-	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestExecutionCallbacks.evaluate(RunBeforeTestExecutionCallbacks.java:76)
-	at org.springframework.test.context.junit4.statements.RunAfterTestExecutionCallbacks.evaluate(RunAfterTestExecutionCallbacks.java:84)
-	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestMethodCallbacks.evaluate(RunBeforeTestMethodCallbacks.java:75)
-	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
-	at org.springframework.test.context.junit4.statements.RunAfterTestMethodCallbacks.evaluate(RunAfterTestMethodCallbacks.java:86)
-	at org.springframework.test.context.junit4.statements.SpringRepeat.evaluate(SpringRepeat.java:84)
-	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:252)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:97)
-	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestClassCallbacks.evaluate(RunBeforeTestClassCallbacks.java:61)
-	at org.springframework.test.context.junit4.statements.RunAfterTestClassCallbacks.evaluate(RunAfterTestClassCallbacks.java:70)
-	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.run(SpringJUnit4ClassRunner.java:191)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
-	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
-	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
-	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
-	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+    at org.junit.Assert.fail(Assert.java:89)
+    at org.junit.Assert.failNotEquals(Assert.java:835)
+    at org.junit.Assert.assertEquals(Assert.java:647)
+    at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.onlyRow(I04ValidationQueueIntegrationTest.java:168)
+    at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.TC_I04_05_normalValueWithRecordedQcFailure_staysNormalButIsNotClear(I04ValidationQueueIntegrationTest.java:229)
+    at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+    at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+    at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+    at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+    at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+    at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestExecutionCallbacks.evaluate(RunBeforeTestExecutionCallbacks.java:76)
+    at org.springframework.test.context.junit4.statements.RunAfterTestExecutionCallbacks.evaluate(RunAfterTestExecutionCallbacks.java:84)
+    at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestMethodCallbacks.evaluate(RunBeforeTestMethodCallbacks.java:75)
+    at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+    at org.springframework.test.context.junit4.statements.RunAfterTestMethodCallbacks.evaluate(RunAfterTestMethodCallbacks.java:86)
+    at org.springframework.test.context.junit4.statements.SpringRepeat.evaluate(SpringRepeat.java:84)
+    at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:252)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:97)
+    at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+    at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+    at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+    at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+    at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestClassCallbacks.evaluate(RunBeforeTestClassCallbacks.java:61)
+    at org.springframework.test.context.junit4.statements.RunAfterTestClassCallbacks.evaluate(RunAfterTestClassCallbacks.java:70)
+    at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+    at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.run(SpringJUnit4ClassRunner.java:191)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+    at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+    at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+    at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+    at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
 ]]></failure>
     <system-out><![CDATA[Running Changeset: liquibase/upgrade/000-resync-id-sequences.xml::upgrade-000-resync-id-sequences::mozzy11
 Running Changeset: liquibase/2.0.x.x/convert_id_types.xml::1::caleb
@@ -1789,7 +1789,7 @@ INFO: Data deleted from site_information
 thg 12 11, 2026 10:21:39 SA liquibase.changelog
 INFO: ChangeSet liquibase/2.3.x.x/minor_fixes.xml::1::csteele ran successfully in 1ms
 thg 12 11, 2026 10:21:39 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/2.3.x.x/minor_fixes.xml::2::csteele ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/2.3.x.x/minor_fixes.xml::2::csteele ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : Not precondition failed
 
 thg 12 11, 2026 10:21:39 SA liquibase.changelog
@@ -1991,7 +1991,7 @@ INFO: Custom SQL executed
 thg 12 11, 2026 10:21:39 SA liquibase.changelog
 INFO: ChangeSet liquibase/2.3.x.x/new_tests.xml::110::rossumg ran successfully in 2ms
 thg 12 11, 2026 10:21:39 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/2.3.x.x/new_tests.xml::115::rossumg ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/2.3.x.x/new_tests.xml::115::rossumg ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected '0' got '1'
 
 thg 12 11, 2026 10:21:39 SA liquibase.changelog
@@ -2011,7 +2011,7 @@ INFO: Custom SQL executed
 thg 12 11, 2026 10:21:39 SA liquibase.changelog
 INFO: ChangeSet liquibase/2.3.x.x/new_tests.xml::135::rossumg ran successfully in 2ms
 thg 12 11, 2026 10:21:39 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/2.3.x.x/new_tests.xml::140::rossumg ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/2.3.x.x/new_tests.xml::140::rossumg ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected '0' got '1'
 
 thg 12 11, 2026 10:21:39 SA liquibase.changelog
@@ -2103,7 +2103,7 @@ INFO: Custom SQL executed
 thg 12 11, 2026 10:21:39 SA liquibase.changelog
 INFO: ChangeSet liquibase/2.3.x.x/new_tests.xml::275::rossumg ran successfully in 2ms
 thg 12 11, 2026 10:21:39 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/2.3.x.x/new_tests.xml::280::rossumg ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/2.3.x.x/new_tests.xml::280::rossumg ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected '0' got '1'
 
 thg 12 11, 2026 10:21:39 SA liquibase.changelog
@@ -2509,7 +2509,7 @@ INFO: Data updated in system_role
 thg 12 11, 2026 10:21:40 SA liquibase.changelog
 INFO: ChangeSet liquibase/2.6.x.x/update_roles.xml::2::moses_mutesa ran successfully in 2ms
 thg 12 11, 2026 10:21:40 SA liquibase.changelog
-INFO: Continuing past: liquibase/2.6.x.x/update_roles.xml::202303248::CIV Developer Group despite precondition failure due to onFail='CONTINUE': 
+INFO: Continuing past: liquibase/2.6.x.x/update_roles.xml::202303248::CIV Developer Group despite precondition failure due to onFail='CONTINUE':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected '0' got '1'
 
 thg 12 11, 2026 10:21:40 SA liquibase.changelog
@@ -2541,11 +2541,11 @@ INFO: Custom SQL executed
 thg 12 11, 2026 10:21:40 SA liquibase.changelog
 INFO: ChangeSet liquibase/2.6.x.x/add_lab_roles_map_table.xml::2312131::CIV developer Group ran successfully in 2ms
 thg 12 11, 2026 10:21:40 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/2.6.x.x/reporting_range.xml::1::cliff ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/2.6.x.x/reporting_range.xml::1::cliff ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : Not precondition failed
 
 thg 12 11, 2026 10:21:40 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/2.6.x.x/reporting_range.xml::2::cliff ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/2.6.x.x/reporting_range.xml::2::cliff ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : Not precondition failed
 
 thg 12 11, 2026 10:21:40 SA liquibase.changelog
@@ -4253,7 +4253,7 @@ INFO: New row inserted into menu
 thg 12 11, 2026 10:21:40 SA liquibase.changelog
 INFO: ChangeSet liquibase/2.8.x.x/menu.xml::17::reagan-meant ran successfully in 1ms
 thg 12 11, 2026 10:21:40 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/2.8.x.x/panel_item_fix.xml::1::csteele ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/2.8.x.x/panel_item_fix.xml::1::csteele ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : Not precondition failed
 
 thg 12 11, 2026 10:21:40 SA liquibase.changelog
@@ -4283,7 +4283,7 @@ INFO: Data updated in menu
 thg 12 11, 2026 10:21:40 SA liquibase.changelog
 INFO: ChangeSet liquibase/2.8.x.x/update_default_setting.xml::4::mozzymutesa ran successfully in 1ms
 thg 12 11, 2026 10:21:40 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/2.8.x.x/rename_test_for_csv_export.xml::1::csteele ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/2.8.x.x/rename_test_for_csv_export.xml::1::csteele ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected '1' got '0'
 
 thg 12 11, 2026 10:21:40 SA liquibase.changelog
@@ -4661,7 +4661,7 @@ INFO: New row inserted into menu
 thg 12 11, 2026 10:21:41 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.2.x.x/sample-management.xml::sample-mgmt-009-add-menu-entry::dev-team ran successfully in 1ms
 thg 12 11, 2026 10:21:41 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.2.x.x/sample-management.xml::sample-mgmt-010-add-result-entry-menu::dev-team ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.2.x.x/sample-management.xml::sample-mgmt-010-add-result-entry-menu::dev-team ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected '0' got '1'
 
 thg 12 11, 2026 10:21:41 SA liquibase.changelog
@@ -4803,7 +4803,7 @@ INFO: NOT NULL constraint has been added to storage_shelf.short_code
 thg 12 11, 2026 10:21:41 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.3.x.x/008-add-short-code-columns.xml::storage-009a-make-shelf-short-code-required::sample-storage-feature ran successfully in 3ms
 thg 12 11, 2026 10:21:41 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.3.x.x/008-add-short-code-columns.xml::storage-010-add-short-code-to-rack::sample-storage-feature ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.3.x.x/008-add-short-code-columns.xml::storage-010-add-short-code-to-rack::sample-storage-feature ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : Not precondition failed
 
 thg 12 11, 2026 10:21:41 SA liquibase.changelog
@@ -4917,7 +4917,7 @@ INFO: Column storage_location_print_history.short_code renamed to location_code
 thg 12 11, 2026 10:21:41 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.3.x.x/014-rename-print-history-short-code-to-location-code.xml::storage-013-rename-print-history-short-code-to-location-code::sample-storage-feature ran successfully in 2ms
 thg 12 11, 2026 10:21:41 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.3.x.x/015-add-sample-disposed-status.xml::add-sample-disposed-status::ogc-73 ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.3.x.x/015-add-sample-disposed-status.xml::add-sample-disposed-status::ogc-73 ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected '0' got '1'
 
 thg 12 11, 2026 10:21:41 SA liquibase.changelog
@@ -5581,7 +5581,7 @@ INFO: Columns program_name(VARCHAR(255)) added to eqa_lab_program_enrollment
 thg 12 11, 2026 10:21:42 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.3.x.x/eqa-011-add-enrollment-program-name.xml::eqa-011-01-add-program-name-column::mozzy11 ran successfully in 2ms
 thg 12 11, 2026 10:21:42 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.3.x.x/eqa-011-add-enrollment-program-name.xml::eqa-011-02-drop-eqa-program-fk::mozzy11 ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.3.x.x/eqa-011-add-enrollment-program-name.xml::eqa-011-02-drop-eqa-program-fk::mozzy11 ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : Foreign Key clinlims.fk_lab_enroll_eqa_program does not exist
 
 thg 12 11, 2026 10:21:42 SA liquibase.changelog
@@ -5769,7 +5769,7 @@ INFO: Custom SQL executed
 thg 12 11, 2026 10:21:42 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.3.x.x/032-label-preset-is-universal.xml::label-preset-is-universal-002::ogc-285 ran successfully in 3ms
 thg 12 11, 2026 10:21:42 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.3.x.x/031-add-training-installation-config.xml::031-training-installation-1::oe ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.3.x.x/031-add-training-installation-config.xml::031-training-installation-1::oe ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected '0' got '1'
 
 thg 12 11, 2026 10:21:42 SA liquibase.changelog
@@ -5987,15 +5987,15 @@ INFO: New row inserted into menu
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.4.x.x/007-insert-seed-data.xml::011-007-05-add-menu-items-types::madagascar-analyzer-integration ran successfully in 1ms
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.4.x.x/007-insert-seed-data.xml::011-007-04-add-query-timeout-config::madagascar-analyzer-integration ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.4.x.x/007-insert-seed-data.xml::011-007-04-add-query-timeout-config::madagascar-analyzer-integration ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : Table clinlims.system_configuration does not exist
 
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.4.x.x/007-insert-seed-data.xml::011-007-05-add-query-rate-limit-config::madagascar-analyzer-integration ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.4.x.x/007-insert-seed-data.xml::011-007-05-add-query-rate-limit-config::madagascar-analyzer-integration ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : Table clinlims.system_configuration does not exist
 
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.4.x.x/007-insert-seed-data.xml::011-007-06-add-max-fields-config::madagascar-analyzer-integration ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.4.x.x/007-insert-seed-data.xml::011-007-06-add-max-fields-config::madagascar-analyzer-integration ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : Table clinlims.system_configuration does not exist
 
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
@@ -6127,7 +6127,7 @@ INFO: Unique constraint added to uom_type_map(uom_id, uom_type)
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.4.x.x/018-uom-type-mapping-table.xml::3.4.0.0-create-uom-type-map-table::reagan-meant ran successfully in 10ms
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.4.x.x/018-uom-type-mapping-table.xml::3.4.0.0-add-ml-uom::reagan-meant ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.4.x.x/018-uom-type-mapping-table.xml::3.4.0.0-add-ml-uom::reagan-meant ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected '0' got '1'
 
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
@@ -6135,7 +6135,7 @@ INFO: Custom SQL executed
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.4.x.x/018-uom-type-mapping-table.xml::3.4.0.0-map-ml-to-sample-collection::reagan-meant ran successfully in 1ms
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.4.x.x/018-uom-type-mapping-table.xml::3.4.0.0-add-ul-uom::reagan-meant ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.4.x.x/018-uom-type-mapping-table.xml::3.4.0.0-add-ul-uom::reagan-meant ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected '0' got '1'
 
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
@@ -6143,7 +6143,7 @@ INFO: Custom SQL executed
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.4.x.x/018-uom-type-mapping-table.xml::3.4.0.0-map-ul-to-sample-collection::reagan-meant ran successfully in 1ms
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.4.x.x/018-uom-type-mapping-table.xml::3.4.0.0-add-tubes-uom::reagan-meant ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.4.x.x/018-uom-type-mapping-table.xml::3.4.0.0-add-tubes-uom::reagan-meant ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected '0' got '1'
 
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
@@ -6151,7 +6151,7 @@ INFO: Custom SQL executed
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.4.x.x/018-uom-type-mapping-table.xml::3.4.0.0-map-tubes-to-sample-collection::reagan-meant ran successfully in 1ms
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.4.x.x/018-uom-type-mapping-table.xml::3.4.0.0-add-slides-uom::reagan-meant ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.4.x.x/018-uom-type-mapping-table.xml::3.4.0.0-add-slides-uom::reagan-meant ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected '0' got '1'
 
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
@@ -6503,7 +6503,7 @@ INFO: Column analyzer.error_directory dropped
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.4.14.x/012-drop-analyzer-archive-error-directories.xml::012-drop-analyzer-archive-error-directories::pmanko ran successfully in 0ms
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.4.14.x/014-drop-analyzer-default-test-code.xml::014-drop-analyzer-default-test-code::pmanko ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.4.14.x/014-drop-analyzer-default-test-code.xml::014-drop-analyzer-default-test-code::pmanko ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : Column clinlims.analyzer.default_test_code does not exist
 
 thg 12 11, 2026 10:21:43 SA liquibase.changelog
@@ -6823,7 +6823,7 @@ INFO: Columns fhir_uuid(uuid) added to analyzer
 thg 12 11, 2026 10:21:44 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.5.x.x/004-analysis-analyzer-id.xml::3.5.0-003-add-analyzer-fhir-uuid::pmanko ran successfully in 1ms
 thg 12 11, 2026 10:21:44 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.5.x.x/004-analysis-analyzer-id.xml::3.5.0-003-backfill-analyzer-fhir-uuid::pmanko ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.5.x.x/004-analysis-analyzer-id.xml::3.5.0-003-backfill-analyzer-fhir-uuid::pmanko ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : Not precondition failed
 
 thg 12 11, 2026 10:21:44 SA liquibase.changelog
@@ -7193,7 +7193,7 @@ INFO: Columns test_id(numeric(10,0)) added to compliance_threshold
 thg 12 11, 2026 10:21:44 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.5.x.x/023-compliance-threshold-test-fk.xml::023-1-ensure-compliance-threshold-test-id-column::claude ran successfully in 2ms
 thg 12 11, 2026 10:21:44 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.5.x.x/023-compliance-threshold-test-fk.xml::023-1b-migrate-varchar-test-id-to-numeric::claude ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.5.x.x/023-compliance-threshold-test-fk.xml::023-1b-migrate-varchar-test-id-to-numeric::claude ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected 'character varying' got 'numeric'
 
 thg 12 11, 2026 10:21:44 SA liquibase.changelog
@@ -7345,15 +7345,15 @@ INFO: New row inserted into reference_tables
 thg 12 11, 2026 10:21:45 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.5.x.x/026-register-audit-ref-tables-for-p0-services.xml::026-register-audit-ref-tables-4::oe ran successfully in 1ms
 thg 12 11, 2026 10:21:45 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.5.x.x/030-fix-urine-pregnancy-test-typo.xml::fix-urine-pregnancy-test-name::openelis ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.5.x.x/030-fix-urine-pregnancy-test-typo.xml::fix-urine-pregnancy-test-name::openelis ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected '1' got '0'
 
 thg 12 11, 2026 10:21:45 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.5.x.x/030-fix-urine-pregnancy-test-typo.xml::fix-urine-pregnancy-test-description::openelis ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.5.x.x/030-fix-urine-pregnancy-test-typo.xml::fix-urine-pregnancy-test-description::openelis ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected '1' got '0'
 
 thg 12 11, 2026 10:21:45 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.5.x.x/030-fix-urine-pregnancy-test-typo.xml::fix-urine-pregnancy-localization-value::openelis ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.5.x.x/030-fix-urine-pregnancy-test-typo.xml::fix-urine-pregnancy-localization-value::openelis ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected '1' got '2'
 
 thg 12 11, 2026 10:21:45 SA liquibase.changelog
@@ -7407,11 +7407,11 @@ INFO: Columns vector_pool_id(NUMERIC(10,0)) added to analysis
 thg 12 11, 2026 10:21:45 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.5.x.x/028-vector-pool-fanout.xml::3.5.0-028-add-analysis-vector-pool-id::mherman22 ran successfully in 4ms
 thg 12 11, 2026 10:21:45 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.5.x.x/028-vector-pool-fanout.xml::3.5.0-028-relax-analysis-sampitem-not-null::mherman22 ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.5.x.x/028-vector-pool-fanout.xml::3.5.0-028-relax-analysis-sampitem-not-null::mherman22 ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected 'NO' got 'YES'
 
 thg 12 11, 2026 10:21:45 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.5.x.x/028-vector-pool-fanout.xml::3.5.0-028-add-analysis-pool-or-item-check-legacy-rows::mozzy11 ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.5.x.x/028-vector-pool-fanout.xml::3.5.0-028-add-analysis-pool-or-item-check-legacy-rows::mozzy11 ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : Not precondition failed
 
 thg 12 11, 2026 10:21:45 SA liquibase.changelog
@@ -7899,7 +7899,7 @@ INFO: Table compliance_report_archive created
 thg 12 11, 2026 10:21:46 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.5.x.x/052-compliance-report-archive.xml::3.5.0.0-create-compliance-report-archive::reagan-meant ran successfully in 9ms
 thg 12 11, 2026 10:21:46 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.5.x.x/052-compliance-report-archive.xml::3.5.0.0-compliance-report-archive-add-last-updated::reagan-meant ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.5.x.x/052-compliance-report-archive.xml::3.5.0.0-compliance-report-archive-add-last-updated::reagan-meant ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : Not precondition failed
 
 thg 12 11, 2026 10:21:46 SA liquibase.changelog
@@ -8169,7 +8169,7 @@ INFO: Custom SQL executed
 thg 12 11, 2026 10:21:46 SA liquibase.changelog
 INFO: ChangeSet inventory/generalize-storage-assignment-occupant.xml::OGC-657-add-occupant-columns-to-storage-movement::OGC ran successfully in 3ms
 thg 12 11, 2026 10:21:46 SA liquibase.changelog
-INFO: Marking ChangeSet: inventory/generalize-storage-assignment-occupant.xml::OGC-657-migrate-inventory-storage-locations::OGC ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: inventory/generalize-storage-assignment-occupant.xml::OGC-657-migrate-inventory-storage-locations::OGC ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected 't' got 'f'
 
 thg 12 11, 2026 10:21:46 SA liquibase.changelog
@@ -8199,7 +8199,7 @@ INFO: Custom SQL executed
 thg 12 11, 2026 10:21:46 SA liquibase.changelog
 INFO: ChangeSet inventory/generalize-storage-assignment-occupant.xml::OGC-657-allow-room-in-location-type-checks::OGC ran successfully in 3ms
 thg 12 11, 2026 10:21:46 SA liquibase.changelog
-INFO: Marking ChangeSet: inventory/null-blank-lot-barcodes.xml::OGC-657-null-blank-lot-barcodes::OGC ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: inventory/null-blank-lot-barcodes.xml::OGC-657-null-blank-lot-barcodes::OGC ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected '1' got '0'
 
 thg 12 11, 2026 10:21:46 SA liquibase.changelog
@@ -8309,7 +8309,7 @@ INFO: Foreign key constraint added to test_sample_handling_history (test_sample_
 thg 12 11, 2026 10:21:46 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.5.x.x/050-tsh-history-fk-cascade.xml::OGC-766-tsh-history-fk-cascade::OGC ran successfully in 2ms
 thg 12 11, 2026 10:21:46 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.5.x.x/051-uom-code-ucum.xml::uom-add-code-ucum::openelis ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.5.x.x/051-uom-code-ucum.xml::uom-add-code-ucum::openelis ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : Not precondition failed
 
 thg 12 11, 2026 10:21:46 SA liquibase.changelog
@@ -8429,7 +8429,7 @@ INFO: Foreign key constraint added to sample_type_terminology_mapping (sample_ty
 thg 12 11, 2026 10:21:46 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.5.x.x/065-sample-type-terminology-mapping.xml::sample-type-terminology-mapping-table::OGC ran successfully in 11ms
 thg 12 11, 2026 10:21:46 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.5.x.x/066-sample-type-domain-enum-migration.xml::sample-type-domain-enum-migration::OGC ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.5.x.x/066-sample-type-domain-enum-migration.xml::sample-type-domain-enum-migration::OGC ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected '0' got '1'
 
 thg 12 11, 2026 10:21:46 SA liquibase.changelog
@@ -9423,7 +9423,7 @@ INFO: Columns acknowledgment_notes(TEXT) added to alert
 thg 12 11, 2026 10:21:47 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.5.x.x/090-alert-acknowledgment-notes.xml::3.5.0-090-alert-acknowledgment-notes::mherman22 ran successfully in 2ms
 thg 12 11, 2026 10:21:47 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.5.x.x/091-freezer-monitoring-enabled-value-type.xml::3.5.0-091-freezer-monitoring-enabled-value-type::mherman22 ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.5.x.x/091-freezer-monitoring-enabled-value-type.xml::3.5.0-091-freezer-monitoring-enabled-value-type::mherman22 ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected '1' got '0'
 
 thg 12 11, 2026 10:21:47 SA liquibase.changelog
@@ -9523,11 +9523,11 @@ INFO: Columns tea(NUMERIC(10,4)) added to test
 thg 12 11, 2026 10:21:47 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.5.x.x/085-add-test-tea-column.xml::qc-sigma-001-add-test-tea::samuelmale ran successfully in 3ms
 thg 12 11, 2026 10:21:47 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.5.x.x/076-nce-trigger-source.xml::nce-trigger-001-add-nc-event-trigger-source::samuelmale ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.5.x.x/076-nce-trigger-source.xml::nce-trigger-001-add-nc-event-trigger-source::samuelmale ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : Not precondition failed
 
 thg 12 11, 2026 10:21:47 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.5.x.x/076-nce-trigger-source.xml::nce-trigger-002-unique-trigger-source::samuelmale ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.5.x.x/076-nce-trigger-source.xml::nce-trigger-002-unique-trigger-source::samuelmale ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : Not precondition failed
 
 thg 12 11, 2026 10:21:47 SA liquibase.changelog
@@ -9593,7 +9593,7 @@ INFO: Custom SQL executed
 thg 12 11, 2026 10:21:47 SA liquibase.changelog
 INFO: ChangeSet liquibase/3.5.x.x/107-program-lab-unit-junction.xml::programs-v2-lab-unit-junction-backfill::herbert ran successfully in 2ms
 thg 12 11, 2026 10:21:47 SA liquibase.changelog
-INFO: Marking ChangeSet: liquibase/3.5.x.x/108-program-domain-shipped-classification.xml::programs-v2-classify-vector-field-survey::mozzy11 ran despite precondition failure due to onFail='MARK_RAN': 
+INFO: Marking ChangeSet: liquibase/3.5.x.x/108-program-domain-shipped-classification.xml::programs-v2-classify-vector-field-survey::mozzy11 ran despite precondition failure due to onFail='MARK_RAN':
           liquibase/base-changelog.xml : SQL Precondition failed.  Expected '1' got '0'
 
 thg 12 11, 2026 10:21:47 SA liquibase.changelog
@@ -11266,45 +11266,45 @@ INFO: Successfully released change log lock
   </testcase>
   <testcase name="TC_I04_03_aboveCriticalInsideValid_isCriticalAndNotClear" classname="org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest" time="0.41">
     <failure message="one row for IT-I04-03 expected:&lt;1&gt; but was:&lt;0&gt;" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: one row for IT-I04-03 expected:<1> but was:<0>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:647)
-	at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.onlyRow(I04ValidationQueueIntegrationTest.java:168)
-	at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.TC_I04_03_aboveCriticalInsideValid_isCriticalAndNotClear(I04ValidationQueueIntegrationTest.java:205)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
-	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
-	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestExecutionCallbacks.evaluate(RunBeforeTestExecutionCallbacks.java:76)
-	at org.springframework.test.context.junit4.statements.RunAfterTestExecutionCallbacks.evaluate(RunAfterTestExecutionCallbacks.java:84)
-	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestMethodCallbacks.evaluate(RunBeforeTestMethodCallbacks.java:75)
-	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
-	at org.springframework.test.context.junit4.statements.RunAfterTestMethodCallbacks.evaluate(RunAfterTestMethodCallbacks.java:86)
-	at org.springframework.test.context.junit4.statements.SpringRepeat.evaluate(SpringRepeat.java:84)
-	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:252)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:97)
-	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestClassCallbacks.evaluate(RunBeforeTestClassCallbacks.java:61)
-	at org.springframework.test.context.junit4.statements.RunAfterTestClassCallbacks.evaluate(RunAfterTestClassCallbacks.java:70)
-	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.run(SpringJUnit4ClassRunner.java:191)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
-	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
-	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
-	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
-	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+    at org.junit.Assert.fail(Assert.java:89)
+    at org.junit.Assert.failNotEquals(Assert.java:835)
+    at org.junit.Assert.assertEquals(Assert.java:647)
+    at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.onlyRow(I04ValidationQueueIntegrationTest.java:168)
+    at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.TC_I04_03_aboveCriticalInsideValid_isCriticalAndNotClear(I04ValidationQueueIntegrationTest.java:205)
+    at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+    at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+    at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+    at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+    at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+    at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestExecutionCallbacks.evaluate(RunBeforeTestExecutionCallbacks.java:76)
+    at org.springframework.test.context.junit4.statements.RunAfterTestExecutionCallbacks.evaluate(RunAfterTestExecutionCallbacks.java:84)
+    at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestMethodCallbacks.evaluate(RunBeforeTestMethodCallbacks.java:75)
+    at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+    at org.springframework.test.context.junit4.statements.RunAfterTestMethodCallbacks.evaluate(RunAfterTestMethodCallbacks.java:86)
+    at org.springframework.test.context.junit4.statements.SpringRepeat.evaluate(SpringRepeat.java:84)
+    at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:252)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:97)
+    at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+    at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+    at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+    at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+    at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestClassCallbacks.evaluate(RunBeforeTestClassCallbacks.java:61)
+    at org.springframework.test.context.junit4.statements.RunAfterTestClassCallbacks.evaluate(RunAfterTestClassCallbacks.java:70)
+    at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+    at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.run(SpringJUnit4ClassRunner.java:191)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+    at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+    at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+    at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+    at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
 ]]></failure>
     <system-out><![CDATA[TEAM_REAL_BEAN org.openelisglobal.sample.service.SampleService -> org.openelisglobal.sample.service.SampleServiceImpl
 TEAM_REAL_BEAN org.openelisglobal.analysis.service.AnalysisService -> org.openelisglobal.analysis.service.AnalysisServiceImpl
@@ -11343,44 +11343,44 @@ TEAM_I04_CLEANUP samples_left=0
   </testcase>
   <testcase name="TC_I04_06_oneAbnormalComponentKeepsTheWholeAnalysisOutOfClear" classname="org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest" time="0.444">
     <failure message="one row per component expected:&lt;2&gt; but was:&lt;0&gt;" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: one row per component expected:<2> but was:<0>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:647)
-	at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.TC_I04_06_oneAbnormalComponentKeepsTheWholeAnalysisOutOfClear(I04ValidationQueueIntegrationTest.java:242)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
-	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
-	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestExecutionCallbacks.evaluate(RunBeforeTestExecutionCallbacks.java:76)
-	at org.springframework.test.context.junit4.statements.RunAfterTestExecutionCallbacks.evaluate(RunAfterTestExecutionCallbacks.java:84)
-	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestMethodCallbacks.evaluate(RunBeforeTestMethodCallbacks.java:75)
-	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
-	at org.springframework.test.context.junit4.statements.RunAfterTestMethodCallbacks.evaluate(RunAfterTestMethodCallbacks.java:86)
-	at org.springframework.test.context.junit4.statements.SpringRepeat.evaluate(SpringRepeat.java:84)
-	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:252)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:97)
-	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestClassCallbacks.evaluate(RunBeforeTestClassCallbacks.java:61)
-	at org.springframework.test.context.junit4.statements.RunAfterTestClassCallbacks.evaluate(RunAfterTestClassCallbacks.java:70)
-	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.run(SpringJUnit4ClassRunner.java:191)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
-	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
-	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
-	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
-	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+    at org.junit.Assert.fail(Assert.java:89)
+    at org.junit.Assert.failNotEquals(Assert.java:835)
+    at org.junit.Assert.assertEquals(Assert.java:647)
+    at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.TC_I04_06_oneAbnormalComponentKeepsTheWholeAnalysisOutOfClear(I04ValidationQueueIntegrationTest.java:242)
+    at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+    at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+    at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+    at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+    at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+    at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestExecutionCallbacks.evaluate(RunBeforeTestExecutionCallbacks.java:76)
+    at org.springframework.test.context.junit4.statements.RunAfterTestExecutionCallbacks.evaluate(RunAfterTestExecutionCallbacks.java:84)
+    at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestMethodCallbacks.evaluate(RunBeforeTestMethodCallbacks.java:75)
+    at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+    at org.springframework.test.context.junit4.statements.RunAfterTestMethodCallbacks.evaluate(RunAfterTestMethodCallbacks.java:86)
+    at org.springframework.test.context.junit4.statements.SpringRepeat.evaluate(SpringRepeat.java:84)
+    at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:252)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:97)
+    at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+    at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+    at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+    at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+    at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestClassCallbacks.evaluate(RunBeforeTestClassCallbacks.java:61)
+    at org.springframework.test.context.junit4.statements.RunAfterTestClassCallbacks.evaluate(RunAfterTestClassCallbacks.java:70)
+    at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+    at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.run(SpringJUnit4ClassRunner.java:191)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+    at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+    at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+    at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+    at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
 ]]></failure>
     <system-out><![CDATA[TEAM_REAL_BEAN org.openelisglobal.sample.service.SampleService -> org.openelisglobal.sample.service.SampleServiceImpl
 TEAM_REAL_BEAN org.openelisglobal.analysis.service.AnalysisService -> org.openelisglobal.analysis.service.AnalysisServiceImpl
@@ -11419,45 +11419,45 @@ TEAM_I04_CLEANUP samples_left=0
   </testcase>
   <testcase name="TC_I04_02_aboveNormalBelowCritical_isAbnormalAndNotClear" classname="org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest" time="0.4">
     <failure message="one row for IT-I04-02 expected:&lt;1&gt; but was:&lt;0&gt;" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: one row for IT-I04-02 expected:<1> but was:<0>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:647)
-	at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.onlyRow(I04ValidationQueueIntegrationTest.java:168)
-	at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.TC_I04_02_aboveNormalBelowCritical_isAbnormalAndNotClear(I04ValidationQueueIntegrationTest.java:195)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
-	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
-	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestExecutionCallbacks.evaluate(RunBeforeTestExecutionCallbacks.java:76)
-	at org.springframework.test.context.junit4.statements.RunAfterTestExecutionCallbacks.evaluate(RunAfterTestExecutionCallbacks.java:84)
-	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestMethodCallbacks.evaluate(RunBeforeTestMethodCallbacks.java:75)
-	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
-	at org.springframework.test.context.junit4.statements.RunAfterTestMethodCallbacks.evaluate(RunAfterTestMethodCallbacks.java:86)
-	at org.springframework.test.context.junit4.statements.SpringRepeat.evaluate(SpringRepeat.java:84)
-	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:252)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:97)
-	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestClassCallbacks.evaluate(RunBeforeTestClassCallbacks.java:61)
-	at org.springframework.test.context.junit4.statements.RunAfterTestClassCallbacks.evaluate(RunAfterTestClassCallbacks.java:70)
-	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.run(SpringJUnit4ClassRunner.java:191)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
-	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
-	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
-	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
-	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+    at org.junit.Assert.fail(Assert.java:89)
+    at org.junit.Assert.failNotEquals(Assert.java:835)
+    at org.junit.Assert.assertEquals(Assert.java:647)
+    at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.onlyRow(I04ValidationQueueIntegrationTest.java:168)
+    at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.TC_I04_02_aboveNormalBelowCritical_isAbnormalAndNotClear(I04ValidationQueueIntegrationTest.java:195)
+    at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+    at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+    at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+    at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+    at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+    at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestExecutionCallbacks.evaluate(RunBeforeTestExecutionCallbacks.java:76)
+    at org.springframework.test.context.junit4.statements.RunAfterTestExecutionCallbacks.evaluate(RunAfterTestExecutionCallbacks.java:84)
+    at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestMethodCallbacks.evaluate(RunBeforeTestMethodCallbacks.java:75)
+    at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+    at org.springframework.test.context.junit4.statements.RunAfterTestMethodCallbacks.evaluate(RunAfterTestMethodCallbacks.java:86)
+    at org.springframework.test.context.junit4.statements.SpringRepeat.evaluate(SpringRepeat.java:84)
+    at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:252)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:97)
+    at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+    at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+    at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+    at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+    at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestClassCallbacks.evaluate(RunBeforeTestClassCallbacks.java:61)
+    at org.springframework.test.context.junit4.statements.RunAfterTestClassCallbacks.evaluate(RunAfterTestClassCallbacks.java:70)
+    at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+    at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.run(SpringJUnit4ClassRunner.java:191)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+    at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+    at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+    at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+    at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
 ]]></failure>
     <system-out><![CDATA[TEAM_REAL_BEAN org.openelisglobal.sample.service.SampleService -> org.openelisglobal.sample.service.SampleServiceImpl
 TEAM_REAL_BEAN org.openelisglobal.analysis.service.AnalysisService -> org.openelisglobal.analysis.service.AnalysisServiceImpl
@@ -11532,45 +11532,45 @@ TEAM_I04_CLEANUP samples_left=0
   </testcase>
   <testcase name="TC_I04_07_normalValueWithQcPass_isClear" classname="org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest" time="0.411">
     <failure message="one row for IT-I04-07 expected:&lt;1&gt; but was:&lt;0&gt;" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: one row for IT-I04-07 expected:<1> but was:<0>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:647)
-	at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.onlyRow(I04ValidationQueueIntegrationTest.java:168)
-	at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.TC_I04_07_normalValueWithQcPass_isClear(I04ValidationQueueIntegrationTest.java:271)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
-	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
-	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestExecutionCallbacks.evaluate(RunBeforeTestExecutionCallbacks.java:76)
-	at org.springframework.test.context.junit4.statements.RunAfterTestExecutionCallbacks.evaluate(RunAfterTestExecutionCallbacks.java:84)
-	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestMethodCallbacks.evaluate(RunBeforeTestMethodCallbacks.java:75)
-	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
-	at org.springframework.test.context.junit4.statements.RunAfterTestMethodCallbacks.evaluate(RunAfterTestMethodCallbacks.java:86)
-	at org.springframework.test.context.junit4.statements.SpringRepeat.evaluate(SpringRepeat.java:84)
-	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:252)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:97)
-	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestClassCallbacks.evaluate(RunBeforeTestClassCallbacks.java:61)
-	at org.springframework.test.context.junit4.statements.RunAfterTestClassCallbacks.evaluate(RunAfterTestClassCallbacks.java:70)
-	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.run(SpringJUnit4ClassRunner.java:191)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
-	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
-	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
-	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
-	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+    at org.junit.Assert.fail(Assert.java:89)
+    at org.junit.Assert.failNotEquals(Assert.java:835)
+    at org.junit.Assert.assertEquals(Assert.java:647)
+    at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.onlyRow(I04ValidationQueueIntegrationTest.java:168)
+    at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.TC_I04_07_normalValueWithQcPass_isClear(I04ValidationQueueIntegrationTest.java:271)
+    at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+    at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+    at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+    at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+    at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+    at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestExecutionCallbacks.evaluate(RunBeforeTestExecutionCallbacks.java:76)
+    at org.springframework.test.context.junit4.statements.RunAfterTestExecutionCallbacks.evaluate(RunAfterTestExecutionCallbacks.java:84)
+    at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestMethodCallbacks.evaluate(RunBeforeTestMethodCallbacks.java:75)
+    at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+    at org.springframework.test.context.junit4.statements.RunAfterTestMethodCallbacks.evaluate(RunAfterTestMethodCallbacks.java:86)
+    at org.springframework.test.context.junit4.statements.SpringRepeat.evaluate(SpringRepeat.java:84)
+    at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:252)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:97)
+    at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+    at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+    at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+    at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+    at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestClassCallbacks.evaluate(RunBeforeTestClassCallbacks.java:61)
+    at org.springframework.test.context.junit4.statements.RunAfterTestClassCallbacks.evaluate(RunAfterTestClassCallbacks.java:70)
+    at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+    at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.run(SpringJUnit4ClassRunner.java:191)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+    at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+    at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+    at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+    at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
 ]]></failure>
     <system-out><![CDATA[TEAM_REAL_BEAN org.openelisglobal.sample.service.SampleService -> org.openelisglobal.sample.service.SampleServiceImpl
 TEAM_REAL_BEAN org.openelisglobal.analysis.service.AnalysisService -> org.openelisglobal.analysis.service.AnalysisServiceImpl
@@ -11609,45 +11609,45 @@ TEAM_I04_CLEANUP samples_left=0
   </testcase>
   <testcase name="TC_I04_01_normalValueWithNoQcEvaluation_isNormalAndClear" classname="org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest" time="0.467">
     <failure message="one row for IT-I04-01 expected:&lt;1&gt; but was:&lt;0&gt;" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: one row for IT-I04-01 expected:<1> but was:<0>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:647)
-	at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.onlyRow(I04ValidationQueueIntegrationTest.java:168)
-	at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.TC_I04_01_normalValueWithNoQcEvaluation_isNormalAndClear(I04ValidationQueueIntegrationTest.java:181)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
-	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
-	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestExecutionCallbacks.evaluate(RunBeforeTestExecutionCallbacks.java:76)
-	at org.springframework.test.context.junit4.statements.RunAfterTestExecutionCallbacks.evaluate(RunAfterTestExecutionCallbacks.java:84)
-	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestMethodCallbacks.evaluate(RunBeforeTestMethodCallbacks.java:75)
-	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
-	at org.springframework.test.context.junit4.statements.RunAfterTestMethodCallbacks.evaluate(RunAfterTestMethodCallbacks.java:86)
-	at org.springframework.test.context.junit4.statements.SpringRepeat.evaluate(SpringRepeat.java:84)
-	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:252)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:97)
-	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestClassCallbacks.evaluate(RunBeforeTestClassCallbacks.java:61)
-	at org.springframework.test.context.junit4.statements.RunAfterTestClassCallbacks.evaluate(RunAfterTestClassCallbacks.java:70)
-	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.run(SpringJUnit4ClassRunner.java:191)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
-	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
-	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
-	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
-	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+    at org.junit.Assert.fail(Assert.java:89)
+    at org.junit.Assert.failNotEquals(Assert.java:835)
+    at org.junit.Assert.assertEquals(Assert.java:647)
+    at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.onlyRow(I04ValidationQueueIntegrationTest.java:168)
+    at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.TC_I04_01_normalValueWithNoQcEvaluation_isNormalAndClear(I04ValidationQueueIntegrationTest.java:181)
+    at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+    at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+    at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+    at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+    at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+    at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestExecutionCallbacks.evaluate(RunBeforeTestExecutionCallbacks.java:76)
+    at org.springframework.test.context.junit4.statements.RunAfterTestExecutionCallbacks.evaluate(RunAfterTestExecutionCallbacks.java:84)
+    at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestMethodCallbacks.evaluate(RunBeforeTestMethodCallbacks.java:75)
+    at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+    at org.springframework.test.context.junit4.statements.RunAfterTestMethodCallbacks.evaluate(RunAfterTestMethodCallbacks.java:86)
+    at org.springframework.test.context.junit4.statements.SpringRepeat.evaluate(SpringRepeat.java:84)
+    at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:252)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:97)
+    at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+    at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+    at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+    at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+    at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestClassCallbacks.evaluate(RunBeforeTestClassCallbacks.java:61)
+    at org.springframework.test.context.junit4.statements.RunAfterTestClassCallbacks.evaluate(RunAfterTestClassCallbacks.java:70)
+    at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+    at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.run(SpringJUnit4ClassRunner.java:191)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+    at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+    at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+    at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+    at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
 ]]></failure>
     <system-out><![CDATA[TEAM_REAL_BEAN org.openelisglobal.sample.service.SampleService -> org.openelisglobal.sample.service.SampleServiceImpl
 TEAM_REAL_BEAN org.openelisglobal.analysis.service.AnalysisService -> org.openelisglobal.analysis.service.AnalysisServiceImpl
@@ -11723,45 +11723,45 @@ TEAM_I04_CLEANUP samples_left=0
   </testcase>
   <testcase name="TC_I04_04_aboveValidRange_isInvalidAndNotClear" classname="org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest" time="0.493">
     <failure message="one row for IT-I04-04 expected:&lt;1&gt; but was:&lt;0&gt;" type="java.lang.AssertionError"><![CDATA[java.lang.AssertionError: one row for IT-I04-04 expected:<1> but was:<0>
-	at org.junit.Assert.fail(Assert.java:89)
-	at org.junit.Assert.failNotEquals(Assert.java:835)
-	at org.junit.Assert.assertEquals(Assert.java:647)
-	at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.onlyRow(I04ValidationQueueIntegrationTest.java:168)
-	at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.TC_I04_04_aboveValidRange_isInvalidAndNotClear(I04ValidationQueueIntegrationTest.java:214)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
-	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
-	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
-	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestExecutionCallbacks.evaluate(RunBeforeTestExecutionCallbacks.java:76)
-	at org.springframework.test.context.junit4.statements.RunAfterTestExecutionCallbacks.evaluate(RunAfterTestExecutionCallbacks.java:84)
-	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestMethodCallbacks.evaluate(RunBeforeTestMethodCallbacks.java:75)
-	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
-	at org.springframework.test.context.junit4.statements.RunAfterTestMethodCallbacks.evaluate(RunAfterTestMethodCallbacks.java:86)
-	at org.springframework.test.context.junit4.statements.SpringRepeat.evaluate(SpringRepeat.java:84)
-	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:252)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:97)
-	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-	at org.springframework.test.context.junit4.statements.RunBeforeTestClassCallbacks.evaluate(RunBeforeTestClassCallbacks.java:61)
-	at org.springframework.test.context.junit4.statements.RunAfterTestClassCallbacks.evaluate(RunAfterTestClassCallbacks.java:70)
-	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-	at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.run(SpringJUnit4ClassRunner.java:191)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
-	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
-	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
-	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
-	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
-	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+    at org.junit.Assert.fail(Assert.java:89)
+    at org.junit.Assert.failNotEquals(Assert.java:835)
+    at org.junit.Assert.assertEquals(Assert.java:647)
+    at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.onlyRow(I04ValidationQueueIntegrationTest.java:168)
+    at org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest.TC_I04_04_aboveValidRange_isInvalidAndNotClear(I04ValidationQueueIntegrationTest.java:214)
+    at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+    at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+    at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+    at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+    at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+    at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestExecutionCallbacks.evaluate(RunBeforeTestExecutionCallbacks.java:76)
+    at org.springframework.test.context.junit4.statements.RunAfterTestExecutionCallbacks.evaluate(RunAfterTestExecutionCallbacks.java:84)
+    at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestMethodCallbacks.evaluate(RunBeforeTestMethodCallbacks.java:75)
+    at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+    at org.springframework.test.context.junit4.statements.RunAfterTestMethodCallbacks.evaluate(RunAfterTestMethodCallbacks.java:86)
+    at org.springframework.test.context.junit4.statements.SpringRepeat.evaluate(SpringRepeat.java:84)
+    at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:252)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.runChild(SpringJUnit4ClassRunner.java:97)
+    at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+    at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+    at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+    at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+    at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+    at org.springframework.test.context.junit4.statements.RunBeforeTestClassCallbacks.evaluate(RunBeforeTestClassCallbacks.java:61)
+    at org.springframework.test.context.junit4.statements.RunAfterTestClassCallbacks.evaluate(RunAfterTestClassCallbacks.java:70)
+    at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+    at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+    at org.springframework.test.context.junit4.SpringJUnit4ClassRunner.run(SpringJUnit4ClassRunner.java:191)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+    at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+    at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+    at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+    at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+    at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
 ]]></failure>
     <system-out><![CDATA[TEAM_REAL_BEAN org.openelisglobal.sample.service.SampleService -> org.openelisglobal.sample.service.SampleServiceImpl
 TEAM_REAL_BEAN org.openelisglobal.analysis.service.AnalysisService -> org.openelisglobal.analysis.service.AnalysisServiceImpl
