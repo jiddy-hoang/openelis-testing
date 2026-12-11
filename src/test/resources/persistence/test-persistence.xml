@@ -128,6 +128,8 @@
         <class>org.openelisglobal.coldstorage.valueholder.CorrectiveAction</class>
 
         <!-- Notification entities -->
+        <class>org.openelisglobal.notification.valueholder.TestNotificationConfig</class>
+        <class>org.openelisglobal.notification.valueholder.AnalysisNotificationConfig</class>
         <class>org.openelisglobal.notification.valueholder.NotificationConfigOption</class>
         <class>org.openelisglobal.notification.valueholder.NotificationPayloadTemplate</class>
         <class>org.openelisglobal.notification.valueholder.NotificationTriggerConfig</class>
@@ -257,6 +259,7 @@
         <class>org.openelisglobal.reportqueue.valueholder.ReportPrintEvent</class>
         <class>org.openelisglobal.reportqueue.valueholder.ReportQueuePreference</class>
         <class>org.openelisglobal.sample.valueholder.SampleComplianceStandard</class>
+        <class>org.openelisglobal.sample.valueholder.SampleAdditionalField</class>
         <!-- Vector Surveillance entities -->
         <class>org.openelisglobal.vector.valueholder.VectorOrganismGroup</class>
         <class>org.openelisglobal.vector.valueholder.VectorTrapType</class>

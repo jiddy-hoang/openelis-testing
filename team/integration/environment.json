@@ -12,7 +12,7 @@
   ],
   "test_context": [
     "TeamIntegrationDatabaseConfig",
-    "AppTestConfig",
+    "TeamIntegrationAppTestConfig",
     "profile=test"
   ],
   "transaction": "TeamIntegrationTestBase overrides NOT_SUPPORTED with @Transactional + @Rollback",
@@ -22,5 +22,11 @@
     "I03": "I03ValidationSignalIntegrationTest",
     "I04": "I04ValidationQueueIntegrationTest",
     "I05": "I05ReleaseIntegrationTest"
-  }
+  },
+  "real_bean_guard_types": 29,
+  "shared_mapping_additions": [
+    "SampleAdditionalField",
+    "TestNotificationConfig",
+    "AnalysisNotificationConfig"
+  ]
 }

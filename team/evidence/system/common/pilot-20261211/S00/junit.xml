@@ -1,0 +1,95 @@
+<testsuites id="" name="" tests="13" failures="0" skipped="0" errors="0" time="38.82397">
+<testsuite name="S00-auth.spec.ts" timestamp="2026-12-10T21:23:12.195Z" hostname="team-system" tests="13" failures="0" skipped="0" time="37.435" errors="0">
+<testcase name="S00 phiên và quyền thực tế @uyen › TC_S00_01 admin: đăng nhập đúng Role" classname="S00-auth.spec.ts" time="2.953">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S00-auth-S00-phiên-và-quyề-2f0c5-1-admin-đăng-nhập-đúng-Role-team-system\attachments\authenticated-admin-d6fe80c59ab5d2cfffaa33de7fa83d4316225317.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="S00 phiên và quyền thực tế @uyen › TC_S00_01 users: đăng nhập đúng Role" classname="S00-auth.spec.ts" time="2.739">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S00-auth-S00-phiên-và-quyề-00899-1-users-đăng-nhập-đúng-Role-team-system\attachments\authenticated-users-b8697d1512acd567200b83e7c333ca4be2439eb7.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="S00 phiên và quyền thực tế @uyen › TC_S00_01 reception: đăng nhập đúng Role" classname="S00-auth.spec.ts" time="2.81">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S00-auth-S00-phiên-và-quyề-8063a-ception-đăng-nhập-đúng-Role-team-system\attachments\authenticated-reception-03b5c2d777f874fd7d0d21eadb8f6f99bc96c023.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="S00 phiên và quyền thực tế @uyen › TC_S00_01 results: đăng nhập đúng Role" classname="S00-auth.spec.ts" time="2.771">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S00-auth-S00-phiên-và-quyề-eab20-results-đăng-nhập-đúng-Role-team-system\attachments\authenticated-results-7c725db47fa20bbc95397e7e860d5c66155175df.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="S00 phiên và quyền thực tế @uyen › TC_S00_01 reports: đăng nhập đúng Role" classname="S00-auth.spec.ts" time="2.711">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S00-auth-S00-phiên-và-quyề-88e5b-reports-đăng-nhập-đúng-Role-team-system\attachments\authenticated-reports-c090c5ec1ee809f7ffe23f417dc8b6e111168112.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="S00 phiên và quyền thực tế @uyen › TC_S00_01 validation: đăng nhập đúng Role" classname="S00-auth.spec.ts" time="2.754">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S00-auth-S00-phiên-và-quyề-fa7a1-idation-đăng-nhập-đúng-Role-team-system\attachments\authenticated-validation-8c74667659dcffb3db5e4da63de3e00955042e30.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="S00 phiên và quyền thực tế @uyen › TC_S00_01 audit: đăng nhập đúng Role" classname="S00-auth.spec.ts" time="2.79">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S00-auth-S00-phiên-và-quyề-55d32-1-audit-đăng-nhập-đúng-Role-team-system\attachments\authenticated-audit-124a5e24eb292fccb00e23565c360ead637f5f02.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="S00 phiên và quyền thực tế @uyen › TC_S00_01 import: đăng nhập đúng Role" classname="S00-auth.spec.ts" time="2.77">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S00-auth-S00-phiên-và-quyề-2c47e--import-đăng-nhập-đúng-Role-team-system\attachments\authenticated-import-a0b0d879665d6a746ed71470be7394854e63696a.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="S00 phiên và quyền thực tế @uyen › TC_S00_01 pathology: đăng nhập đúng Role" classname="S00-auth.spec.ts" time="2.842">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S00-auth-S00-phiên-và-quyề-e12c3-thology-đăng-nhập-đúng-Role-team-system\attachments\authenticated-pathology-7ceb2b15cf5ec2b1eddef843af5cf5323793ff1e.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="S00 phiên và quyền thực tế @uyen › TC_S00_01 cytology: đăng nhập đúng Role" classname="S00-auth.spec.ts" time="2.761">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S00-auth-S00-phiên-và-quyề-2a5e9-ytology-đăng-nhập-đúng-Role-team-system\attachments\authenticated-cytology-b06f02883f2be75459bc3773a4ad434e705aad2a.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="S00 phiên và quyền thực tế @uyen › TC_S00_01 qa: đăng nhập đúng Role" classname="S00-auth.spec.ts" time="2.719">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S00-auth-S00-phiên-và-quyề-2fad4-0-01-qa-đăng-nhập-đúng-Role-team-system\attachments\authenticated-qa-37316ff1af40a8ecffc20fe2650d1196a9269f5c.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="S00 phiên và quyền thực tế @uyen › TC_S00_02 sai mật khẩu không tạo phiên" classname="S00-auth.spec.ts" time="2.306">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S00-auth-S00-phiên-và-quyề-db8b2-ai-mật-khẩu-không-tạo-phiên-team-system\attachments\invalid-login-6d3338c3ed824fa93da2ff6aad1c4789ffcc343c.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="S00 phiên và quyền thực tế @uyen › TC_S00_03 đăng xuất làm mất phiên" classname="S00-auth.spec.ts" time="4.509">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S00-auth-S00-phiên-và-quyề-51d11--03-đăng-xuất-làm-mất-phiên-team-system\attachments\logout-protected-route-e48b88687270031385bb08032beff83d95f87b0a.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

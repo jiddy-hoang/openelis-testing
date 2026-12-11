@@ -1,0 +1,7 @@
+.local/
+.runs/
+node_modules/
+playwright-report/
+test-results/
+*.log
+__pycache__/
