@@ -1,0 +1,34 @@
+{
+  "source_commit": "81654eff582bc12ddba3e3ebc0cf89b1adbb45a5",
+  "source_dirty": false,
+  "suite": "I04",
+  "expected_classes": [
+    "I04ValidationQueueIntegrationTest"
+  ],
+  "iteration": 2,
+  "java": "openjdk version \"21.0.12.1\" 2026-08-18 LTS",
+  "docker_server": "29.8.2",
+  "recorded_at_utc": "2026-12-11T03:25:38.766895+00:00",
+  "status": "PASS",
+  "reports": [
+    {
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "class": "org.openelisglobal.team.integration.I04ValidationQueueIntegrationTest"
+    }
+  ],
+  "command_arguments": [
+    "-B",
+    "-s",
+    "team/integration/settings.xml",
+    "-Dtest=I04ValidationQueueIntegrationTest",
+    "-DfailIfNoTests=true",
+    "-Dsurefire.failIfNoSpecifiedTests=true",
+    "-DskipTests=false",
+    "-Dmaven.test.skip=false",
+    "test"
+  ],
+  "maven_exit_code": 0
+}
