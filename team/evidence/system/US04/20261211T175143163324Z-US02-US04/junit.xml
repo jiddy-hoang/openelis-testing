@@ -1,6 +1,6 @@
-<testsuites id="" name="" tests="8" failures="4" skipped="0" errors="0" time="82.622935">
-<testsuite name="S02-user-accounts.spec.ts" timestamp="2026-12-11T17:46:16.206Z" hostname="team-system" tests="4" failures="3" skipped="0" time="20.292" errors="0">
-<testcase name="US02 quản lý tài khoản thử @uyen › TC_S02_01 tạo tài khoản có Results ở Hematology rồi tìm lại" classname="S02-user-accounts.spec.ts" time="5">
+<testsuites id="" name="" tests="8" failures="4" skipped="0" errors="0" time="83.854779">
+<testsuite name="S02-user-accounts.spec.ts" timestamp="2026-12-11T17:51:44.433Z" hostname="team-system" tests="4" failures="3" skipped="0" time="20.237" errors="0">
+<testcase name="US02 quản lý tài khoản thử @uyen › TC_S02_01 tạo tài khoản có Results ở Hematology rồi tìm lại" classname="S02-user-accounts.spec.ts" time="5.033">
 <failure message="S02-user-accounts.spec.ts:97:7 TC_S02_01 tạo tài khoản có Results ở Hematology rồi tìm lại" type="FAILURE">
 <![CDATA[  [team-system] › S02-user-accounts.spec.ts:97:7 › US02 quản lý tài khoản thử @uyen › TC_S02_01 tạo tài khoản có Results ở Hematology rồi tìm lại 
 
@@ -22,23 +22,23 @@
         at /Users/macbook/testfinal/openelis-testing/team/system/tests/S02-user-accounts.spec.ts:114:20
 
     attachment #2: add-user-page (image/png) ───────────────────────────────────────────────────────
-    ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S02-user-accounts-US02-quả-bde42-ts-ở-Hematology-rồi-tìm-lại-team-system/attachments/add-user-page-283e1a5b717f13a0327b7e9bde2137691d671f20.png
+    ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S02-user-accounts-US02-quả-bde42-ts-ở-Hematology-rồi-tìm-lại-team-system/attachments/add-user-page-52d6f9abebec2e5867c56c2106ad70b2fa0c96fd.png
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
     attachment #4: screenshot (image/png) ──────────────────────────────────────────────────────────
-    ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S02-user-accounts-US02-quả-bde42-ts-ở-Hematology-rồi-tìm-lại-team-system/test-failed-1.png
+    ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S02-user-accounts-US02-quả-bde42-ts-ở-Hematology-rồi-tìm-lại-team-system/test-failed-1.png
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
     attachment #5: screenshot (image/png) ──────────────────────────────────────────────────────────
-    ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S02-user-accounts-US02-quả-bde42-ts-ở-Hematology-rồi-tìm-lại-team-system/test-failed-2.png
+    ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S02-user-accounts-US02-quả-bde42-ts-ở-Hematology-rồi-tìm-lại-team-system/test-failed-2.png
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-    Error Context: ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S02-user-accounts-US02-quả-bde42-ts-ở-Hematology-rồi-tìm-lại-team-system/error-context.md
+    Error Context: ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S02-user-accounts-US02-quả-bde42-ts-ở-Hematology-rồi-tìm-lại-team-system/error-context.md
 ]]>
 </failure>
 <system-out>
 <![CDATA[
-[[ATTACHMENT|test-results/S02-user-accounts-US02-quả-bde42-ts-ở-Hematology-rồi-tìm-lại-team-system/attachments/add-user-page-283e1a5b717f13a0327b7e9bde2137691d671f20.png]]
+[[ATTACHMENT|test-results/S02-user-accounts-US02-quả-bde42-ts-ở-Hematology-rồi-tìm-lại-team-system/attachments/add-user-page-52d6f9abebec2e5867c56c2106ad70b2fa0c96fd.png]]
 
 [[ATTACHMENT|test-results/S02-user-accounts-US02-quả-bde42-ts-ở-Hematology-rồi-tìm-lại-team-system/test-failed-1.png]]
 
@@ -48,11 +48,11 @@
 ]]>
 </system-out>
 </testcase>
-<testcase name="US02 quản lý tài khoản thử @uyen › TC_S02_02 tắt hoạt động tài khoản thì không đăng nhập mới được" classname="S02-user-accounts.spec.ts" time="5.983">
+<testcase name="US02 quản lý tài khoản thử @uyen › TC_S02_02 tắt hoạt động tài khoản thì không đăng nhập mới được" classname="S02-user-accounts.spec.ts" time="5.668">
 <failure message="S02-user-accounts.spec.ts:160:7 TC_S02_02 tắt hoạt động tài khoản thì không đăng nhập mới được" type="FAILURE">
 <![CDATA[  [team-system] › S02-user-accounts.spec.ts:160:7 › US02 quản lý tài khoản thử @uyen › TC_S02_02 tắt hoạt động tài khoản thì không đăng nhập mới được 
 
-    Error: User Account Administrator must be able to open /MasterListsPage/userEdit?ID=138-30&startingRecNo=1; the page answered "Access Denied"
+    Error: User Account Administrator must be able to open /MasterListsPage/userEdit?ID=142-34&startingRecNo=1; the page answered "Access Denied"
 
     expect(received).toBe(expected) // Object.is equality
 
@@ -70,33 +70,33 @@
         at /Users/macbook/testfinal/openelis-testing/team/system/tests/S02-user-accounts.spec.ts:174:20
 
     attachment #2: edit-user-page (image/png) ──────────────────────────────────────────────────────
-    ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S02-user-accounts-US02-quả-cede9-hì-không-đăng-nhập-mới-được-team-system/attachments/edit-user-page-5e5e2b98f392e8e5b71d81e17442fedb16f951ce.png
+    ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S02-user-accounts-US02-quả-cede9-hì-không-đăng-nhập-mới-được-team-system/attachments/edit-user-page-8948921a7e3fa3399fd66322db8dfdf2af48adc4.png
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
     attachment #4: disabled-account-sign-in-refused (image/png) ────────────────────────────────────
-    ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S02-user-accounts-US02-quả-cede9-hì-không-đăng-nhập-mới-được-team-system/attachments/disabled-account-sign-in-refused-97e913292325c8ba393a982e607d139c48e6a4ab.png
+    ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S02-user-accounts-US02-quả-cede9-hì-không-đăng-nhập-mới-được-team-system/attachments/disabled-account-sign-in-refused-1a4ea7300fb2382e8a5cde2d43a1eea142ddaaed.png
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
     attachment #5: screenshot (image/png) ──────────────────────────────────────────────────────────
-    ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S02-user-accounts-US02-quả-cede9-hì-không-đăng-nhập-mới-được-team-system/test-failed-1.png
+    ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S02-user-accounts-US02-quả-cede9-hì-không-đăng-nhập-mới-được-team-system/test-failed-1.png
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
     attachment #6: screenshot (image/png) ──────────────────────────────────────────────────────────
-    ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S02-user-accounts-US02-quả-cede9-hì-không-đăng-nhập-mới-được-team-system/test-failed-2.png
+    ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S02-user-accounts-US02-quả-cede9-hì-không-đăng-nhập-mới-được-team-system/test-failed-2.png
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
     attachment #7: screenshot (image/png) ──────────────────────────────────────────────────────────
-    ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S02-user-accounts-US02-quả-cede9-hì-không-đăng-nhập-mới-được-team-system/test-failed-3.png
+    ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S02-user-accounts-US02-quả-cede9-hì-không-đăng-nhập-mới-được-team-system/test-failed-3.png
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-    Error Context: ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S02-user-accounts-US02-quả-cede9-hì-không-đăng-nhập-mới-được-team-system/error-context.md
+    Error Context: ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S02-user-accounts-US02-quả-cede9-hì-không-đăng-nhập-mới-được-team-system/error-context.md
 ]]>
 </failure>
 <system-out>
 <![CDATA[
-[[ATTACHMENT|test-results/S02-user-accounts-US02-quả-cede9-hì-không-đăng-nhập-mới-được-team-system/attachments/edit-user-page-5e5e2b98f392e8e5b71d81e17442fedb16f951ce.png]]
+[[ATTACHMENT|test-results/S02-user-accounts-US02-quả-cede9-hì-không-đăng-nhập-mới-được-team-system/attachments/edit-user-page-8948921a7e3fa3399fd66322db8dfdf2af48adc4.png]]
 
-[[ATTACHMENT|test-results/S02-user-accounts-US02-quả-cede9-hì-không-đăng-nhập-mới-được-team-system/attachments/disabled-account-sign-in-refused-97e913292325c8ba393a982e607d139c48e6a4ab.png]]
+[[ATTACHMENT|test-results/S02-user-accounts-US02-quả-cede9-hì-không-đăng-nhập-mới-được-team-system/attachments/disabled-account-sign-in-refused-1a4ea7300fb2382e8a5cde2d43a1eea142ddaaed.png]]
 
 [[ATTACHMENT|test-results/S02-user-accounts-US02-quả-cede9-hì-không-đăng-nhập-mới-được-team-system/test-failed-1.png]]
 
@@ -108,7 +108,7 @@
 ]]>
 </system-out>
 </testcase>
-<testcase name="US02 quản lý tài khoản thử @uyen › TC_S02_03 tên đăng nhập trùng bị từ chối, tài khoản cũ giữ nguyên" classname="S02-user-accounts.spec.ts" time="3.96">
+<testcase name="US02 quản lý tài khoản thử @uyen › TC_S02_03 tên đăng nhập trùng bị từ chối, tài khoản cũ giữ nguyên" classname="S02-user-accounts.spec.ts" time="4.255">
 <failure message="S02-user-accounts.spec.ts:211:7 TC_S02_03 tên đăng nhập trùng bị từ chối, tài khoản cũ giữ nguyên" type="FAILURE">
 <![CDATA[  [team-system] › S02-user-accounts.spec.ts:211:7 › US02 quản lý tài khoản thử @uyen › TC_S02_03 tên đăng nhập trùng bị từ chối, tài khoản cũ giữ nguyên 
 
@@ -130,23 +130,23 @@
         at /Users/macbook/testfinal/openelis-testing/team/system/tests/S02-user-accounts.spec.ts:230:20
 
     attachment #3: add-user-page-duplicate (image/png) ─────────────────────────────────────────────
-    ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S02-user-accounts-US02-quả-6533a-hối-tài-khoản-cũ-giữ-nguyên-team-system/attachments/add-user-page-duplicate-f3f8782e945804b3522034ddf28321acf7c61e96.png
+    ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S02-user-accounts-US02-quả-6533a-hối-tài-khoản-cũ-giữ-nguyên-team-system/attachments/add-user-page-duplicate-aa0476b31eea1555189f79f0217db966549d1539.png
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
     attachment #5: screenshot (image/png) ──────────────────────────────────────────────────────────
-    ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S02-user-accounts-US02-quả-6533a-hối-tài-khoản-cũ-giữ-nguyên-team-system/test-failed-1.png
+    ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S02-user-accounts-US02-quả-6533a-hối-tài-khoản-cũ-giữ-nguyên-team-system/test-failed-1.png
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
     attachment #6: screenshot (image/png) ──────────────────────────────────────────────────────────
-    ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S02-user-accounts-US02-quả-6533a-hối-tài-khoản-cũ-giữ-nguyên-team-system/test-failed-2.png
+    ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S02-user-accounts-US02-quả-6533a-hối-tài-khoản-cũ-giữ-nguyên-team-system/test-failed-2.png
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-    Error Context: ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S02-user-accounts-US02-quả-6533a-hối-tài-khoản-cũ-giữ-nguyên-team-system/error-context.md
+    Error Context: ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S02-user-accounts-US02-quả-6533a-hối-tài-khoản-cũ-giữ-nguyên-team-system/error-context.md
 ]]>
 </failure>
 <system-out>
 <![CDATA[
-[[ATTACHMENT|test-results/S02-user-accounts-US02-quả-6533a-hối-tài-khoản-cũ-giữ-nguyên-team-system/attachments/add-user-page-duplicate-f3f8782e945804b3522034ddf28321acf7c61e96.png]]
+[[ATTACHMENT|test-results/S02-user-accounts-US02-quả-6533a-hối-tài-khoản-cũ-giữ-nguyên-team-system/attachments/add-user-page-duplicate-aa0476b31eea1555189f79f0217db966549d1539.png]]
 
 [[ATTACHMENT|test-results/S02-user-accounts-US02-quả-6533a-hối-tài-khoản-cũ-giữ-nguyên-team-system/test-failed-1.png]]
 
@@ -156,47 +156,47 @@
 ]]>
 </system-out>
 </testcase>
-<testcase name="US02 quản lý tài khoản thử @uyen › TC_S02_04 Results không được quản lý tài khoản hay cấp Role" classname="S02-user-accounts.spec.ts" time="5.349">
+<testcase name="US02 quản lý tài khoản thử @uyen › TC_S02_04 Results không được quản lý tài khoản hay cấp Role" classname="S02-user-accounts.spec.ts" time="5.281">
 <system-out>
 <![CDATA[
-[[ATTACHMENT|test-results/S02-user-accounts-US02-quả-62e02-n-lý-tài-khoản-hay-cấp-Role-team-system/attachments/results-add-user-denied-1ff5a239f23fbc6b43c2d4486f05e9379135b6b7.png]]
+[[ATTACHMENT|test-results/S02-user-accounts-US02-quả-62e02-n-lý-tài-khoản-hay-cấp-Role-team-system/attachments/results-add-user-denied-3e0bbcf4fd455d737990233ec9edd28a8e50fe4e.png]]
 ]]>
 </system-out>
 </testcase>
 </testsuite>
-<testsuite name="S04-results-entry.spec.ts" timestamp="2026-12-11T17:46:16.206Z" hostname="team-system" tests="4" failures="1" skipped="0" time="58.14" errors="0">
-<testcase name="US04 nhập và lưu kết quả @uyen › TC_S04_01 lưu kết quả 15 hợp lệ và mở lại đúng mẫu, chưa được duyệt" classname="S04-results-entry.spec.ts" time="8.984">
+<testsuite name="S04-results-entry.spec.ts" timestamp="2026-12-11T17:51:44.433Z" hostname="team-system" tests="4" failures="1" skipped="0" time="59.386" errors="0">
+<testcase name="US04 nhập và lưu kết quả @uyen › TC_S04_01 lưu kết quả 15 hợp lệ và mở lại đúng mẫu, chưa được duyệt" classname="S04-results-entry.spec.ts" time="11.048">
 <system-out>
 <![CDATA[
-[[ATTACHMENT|test-results/S04-results-entry-US04-nhậ-d2608-ại-đúng-mẫu-chưa-được-duyệt-team-system/attachments/result-saved-7712a988d37be500c13e2d0622c03e2a7877dba3.png]]
+[[ATTACHMENT|test-results/S04-results-entry-US04-nhậ-d2608-ại-đúng-mẫu-chưa-được-duyệt-team-system/attachments/result-saved-a07b18e7daa1b91972451bd70406fd53585dc136.png]]
 
-[[ATTACHMENT|test-results/S04-results-entry-US04-nhậ-d2608-ại-đúng-mẫu-chưa-được-duyệt-team-system/attachments/result-reopened-90a89555a6dae35db572b82775a180053d56401b.png]]
+[[ATTACHMENT|test-results/S04-results-entry-US04-nhậ-d2608-ại-đúng-mẫu-chưa-được-duyệt-team-system/attachments/result-reopened-80ce78cc381da336f23af36aef2fa80689328e92.png]]
 ]]>
 </system-out>
 </testcase>
-<testcase name="US04 nhập và lưu kết quả @uyen › TC_S04_02 nhập abc vào xét nghiệm số bị báo không hợp lệ và không được lưu" classname="S04-results-entry.spec.ts" time="9.08">
+<testcase name="US04 nhập và lưu kết quả @uyen › TC_S04_02 nhập abc vào xét nghiệm số bị báo không hợp lệ và không được lưu" classname="S04-results-entry.spec.ts" time="6.798">
 <system-out>
 <![CDATA[
-[[ATTACHMENT|test-results/S04-results-entry-US04-nhậ-30620-ng-hợp-lệ-và-không-được-lưu-team-system/attachments/invalid-value-refused-b77e6328ecc660a06994e352699378eda517da43.png]]
+[[ATTACHMENT|test-results/S04-results-entry-US04-nhậ-30620-ng-hợp-lệ-và-không-được-lưu-team-system/attachments/invalid-value-refused-b83930ef9d2c0dff8a95ba822a5a4f0fea455bb7.png]]
 ]]>
 </system-out>
 </testcase>
-<testcase name="US04 nhập và lưu kết quả @uyen › TC_S04_03 Results không sửa được kết quả đã duyệt, giá trị và trạng thái cũ giữ nguyên" classname="S04-results-entry.spec.ts" time="30.691">
+<testcase name="US04 nhập và lưu kết quả @uyen › TC_S04_03 Results không sửa được kết quả đã duyệt, giá trị và trạng thái cũ giữ nguyên" classname="S04-results-entry.spec.ts" time="29.875">
 <failure message="S04-results-entry.spec.ts:120:7 TC_S04_03 Results không sửa được kết quả đã duyệt, giá trị và trạng thái cũ giữ nguyên" type="FAILURE">
 <![CDATA[  [team-system] › S04-results-entry.spec.ts:120:7 › US04 nhập và lưu kết quả @uyen › TC_S04_03 Results không sửa được kết quả đã duyệt, giá trị và trạng thái cũ giữ nguyên 
 
     Error: expect(locator).toContainText(expected) failed
 
-    Locator: getByRole('row').filter({ hasText: 'DEV01260000000000191' })
+    Locator: getByRole('row').filter({ hasText: 'DEV01260000000000199' })
     Expected substring: "15.00"
-    Received string:    "▶YZDEV01260000000000191YJTZTEHUZGK, ZONOWNRFDGP · STMXJA2YU24H9MR, F, 05/05/1985Hemoglobin(Whole Blood)——Whole Blood12.00 - 16.00 g/dl20.00Accepted by technicianAbnormalEdit"
+    Received string:    "▶SVDEV01260000000000199SMWECRIZYHG, VRXPDMJOQSX · STMXJA9ZWH0PBVR, F, 05/05/1985Hemoglobin(Whole Blood)——Whole Blood12.00 - 16.00 g/dl20.00Accepted by technicianAbnormalEdit"
     Timeout: 20000ms
 
     Call log:
       - Expect "toContainText" with timeout 20000ms
-      - waiting for getByRole('row').filter({ hasText: 'DEV01260000000000191' })
+      - waiting for getByRole('row').filter({ hasText: 'DEV01260000000000199' })
         24 × locator resolved to <tr>…</tr>
-           - unexpected value "▶YZDEV01260000000000191YJTZTEHUZGK, ZONOWNRFDGP · STMXJA2YU24H9MR, F, 05/05/1985Hemoglobin(Whole Blood)——Whole Blood12.00 - 16.00 g/dl20.00Accepted by technicianAbnormalEdit"
+           - unexpected value "▶SVDEV01260000000000199SMWECRIZYHG, VRXPDMJOQSX · STMXJA9ZWH0PBVR, F, 05/05/1985Hemoglobin(Whole Blood)——Whole Blood12.00 - 16.00 g/dl20.00Accepted by technicianAbnormalEdit"
 
 
       173 |     const reopened = await openResultRow(page, fx.labNumber);
@@ -209,7 +209,7 @@
         at /Users/macbook/testfinal/openelis-testing/team/system/tests/S04-results-entry.spec.ts:175:28
 
     attachment #5: final-result-before-edit (image/png) ────────────────────────────────────────────
-    ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S04-results-entry-US04-nhậ-b5a70-và-trạng-thái-cũ-giữ-nguyên-team-system/attachments/final-result-before-edit-bbf49a6b7f91ca83ad36cfd1951a36225f748ab8.png
+    ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S04-results-entry-US04-nhậ-b5a70-và-trạng-thái-cũ-giữ-nguyên-team-system/attachments/final-result-before-edit-b4648ba29144c80604a24ef7a757ec6729115091.png
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
     attachment #7: edit-attempt-reached-save.txt (text/plain) ──────────────────────────────────────
@@ -217,29 +217,29 @@
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
     attachment #8: final-result-after-edit-attempt (image/png) ─────────────────────────────────────
-    ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S04-results-entry-US04-nhậ-b5a70-và-trạng-thái-cũ-giữ-nguyên-team-system/attachments/final-result-after-edit-attempt-0585f2b492898ce5bc5057d53a516056f4ce8d28.png
+    ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S04-results-entry-US04-nhậ-b5a70-và-trạng-thái-cũ-giữ-nguyên-team-system/attachments/final-result-after-edit-attempt-15fe046b93fd16d1c762402ed7efb21f73733f8d.png
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
     attachment #9: screenshot (image/png) ──────────────────────────────────────────────────────────
-    ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S04-results-entry-US04-nhậ-b5a70-và-trạng-thái-cũ-giữ-nguyên-team-system/test-failed-1.png
+    ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S04-results-entry-US04-nhậ-b5a70-và-trạng-thái-cũ-giữ-nguyên-team-system/test-failed-1.png
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
     attachment #10: screenshot (image/png) ─────────────────────────────────────────────────────────
-    ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S04-results-entry-US04-nhậ-b5a70-và-trạng-thái-cũ-giữ-nguyên-team-system/test-failed-3.png
+    ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S04-results-entry-US04-nhậ-b5a70-và-trạng-thái-cũ-giữ-nguyên-team-system/test-failed-3.png
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
     attachment #11: screenshot (image/png) ─────────────────────────────────────────────────────────
-    ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S04-results-entry-US04-nhậ-b5a70-và-trạng-thái-cũ-giữ-nguyên-team-system/test-failed-2.png
+    ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S04-results-entry-US04-nhậ-b5a70-và-trạng-thái-cũ-giữ-nguyên-team-system/test-failed-2.png
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-    Error Context: ../.local/cache/artifacts/20261211T174614637295Z-US02-US04/test-results/S04-results-entry-US04-nhậ-b5a70-và-trạng-thái-cũ-giữ-nguyên-team-system/error-context.md
+    Error Context: ../.local/cache/artifacts/20261211T175143163324Z-US02-US04/test-results/S04-results-entry-US04-nhậ-b5a70-và-trạng-thái-cũ-giữ-nguyên-team-system/error-context.md
 ]]>
 </failure>
 <system-out>
 <![CDATA[
-[[ATTACHMENT|test-results/S04-results-entry-US04-nhậ-b5a70-và-trạng-thái-cũ-giữ-nguyên-team-system/attachments/final-result-before-edit-bbf49a6b7f91ca83ad36cfd1951a36225f748ab8.png]]
+[[ATTACHMENT|test-results/S04-results-entry-US04-nhậ-b5a70-và-trạng-thái-cũ-giữ-nguyên-team-system/attachments/final-result-before-edit-b4648ba29144c80604a24ef7a757ec6729115091.png]]
 
-[[ATTACHMENT|test-results/S04-results-entry-US04-nhậ-b5a70-và-trạng-thái-cũ-giữ-nguyên-team-system/attachments/final-result-after-edit-attempt-0585f2b492898ce5bc5057d53a516056f4ce8d28.png]]
+[[ATTACHMENT|test-results/S04-results-entry-US04-nhậ-b5a70-và-trạng-thái-cũ-giữ-nguyên-team-system/attachments/final-result-after-edit-attempt-15fe046b93fd16d1c762402ed7efb21f73733f8d.png]]
 
 [[ATTACHMENT|test-results/S04-results-entry-US04-nhậ-b5a70-và-trạng-thái-cũ-giữ-nguyên-team-system/test-failed-1.png]]
 
@@ -251,10 +251,10 @@
 ]]>
 </system-out>
 </testcase>
-<testcase name="US04 nhập và lưu kết quả @uyen › TC_S04_04 Reception không mở được trang nhập kết quả và không ghi được giá trị" classname="S04-results-entry.spec.ts" time="9.385">
+<testcase name="US04 nhập và lưu kết quả @uyen › TC_S04_04 Reception không mở được trang nhập kết quả và không ghi được giá trị" classname="S04-results-entry.spec.ts" time="11.665">
 <system-out>
 <![CDATA[
-[[ATTACHMENT|test-results/S04-results-entry-US04-nhậ-6f17d-ả-và-không-ghi-được-giá-trị-team-system/attachments/reception-results-denied-28b03510f00f201f820d69d608a67ae4407f7b65.png]]
+[[ATTACHMENT|test-results/S04-results-entry-US04-nhậ-6f17d-ả-và-không-ghi-được-giá-trị-team-system/attachments/reception-results-denied-118854c165c32862a3cc6dd851f3e27446a074e9.png]]
 ]]>
 </system-out>
 </testcase>

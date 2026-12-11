@@ -1,7 +1,7 @@
 {
-  "recordedAt": "20261211T174614637295Z",
-  "sourceCommit": "fa4e3e3ff8d230e840af6aa44db82b9572d6ba32",
-  "sourceDirty": true,
+  "recordedAt": "20261211T175143163324Z",
+  "sourceCommit": "19e4fda1c8503a0e18c8729dbf08ba6a92a31cfc",
+  "sourceDirty": false,
   "selectedStories": [
     "US02",
     "US04"
@@ -19,8 +19,8 @@
     "TC_S04_04"
   ],
   "stats": {
-    "startTime": "2026-12-11T17:46:16.190Z",
-    "duration": 82622.935,
+    "startTime": "2026-12-11T17:51:44.419Z",
+    "duration": 83854.779,
     "expected": 4,
     "skipped": 0,
     "unexpected": 4,
@@ -60,6 +60,6 @@
   "actualPassedTests": 4,
   "verdict": "FAIL",
   "storyTests": 4,
-  "storyPassed": 3,
-  "note": "US04 trích từ lượt chạy chung --member uyen (20261211T174614637295Z-US02-US04); stats là của cả lượt (8 test)."
+  "storyPassed": 1,
+  "note": "US02 trích từ lượt chạy chung --member uyen (20261211T175143163324Z-US02-US04); stats là của cả lượt (8 test)."
 }

@@ -3,7 +3,7 @@
     "title": "TC_S04_01 lưu kết quả 15 hợp lệ và mở lại đúng mẫu, chưa được duyệt",
     "line": 29,
     "status": "passed",
-    "durationMs": 8984,
+    "durationMs": 11048,
     "errors": [],
     "files": [
       "TC_S04_01-owned-fixture.json",
@@ -18,7 +18,7 @@
     "title": "TC_S04_02 nhập abc vào xét nghiệm số bị báo không hợp lệ và không được lưu",
     "line": 88,
     "status": "passed",
-    "durationMs": 9080,
+    "durationMs": 6798,
     "errors": [],
     "files": [
       "TC_S04_02-owned-fixture.json",
@@ -32,7 +32,7 @@
     "title": "TC_S04_03 Results không sửa được kết quả đã duyệt, giá trị và trạng thái cũ giữ nguyên",
     "line": 120,
     "status": "failed",
-    "durationMs": 30691,
+    "durationMs": 29875,
     "errors": [
       "Error: expect(locator).toContainText(expected) failed"
     ],
@@ -51,7 +51,7 @@
     "title": "TC_S04_04 Reception không mở được trang nhập kết quả và không ghi được giá trị",
     "line": 182,
     "status": "passed",
-    "durationMs": 9385,
+    "durationMs": 11665,
     "errors": [],
     "files": [
       "TC_S04_04-owned-fixture.json",

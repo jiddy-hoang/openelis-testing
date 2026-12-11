@@ -1,8 +1,7 @@
 # US04 Nhập và lưu kết quả — lượt chạy 11/12/2026
 
 Lượt chạy `--member uyen` (US02 + US04) trên OpenELIS 3.3.0 (image đã khóa), 1 worker, retry=0.
-Commit gốc `fa4e3e3ff8d230e840af6aa44db82b9572d6ba32`, **working tree chưa commit** (`sourceDirty: true`).
-Cần chạy lại trên commit sạch sau khi commit script. Kết quả US04: **3 Pass, 1 Fail** (4 ca).
+Commit script `19e4fda1c8503a0e18c8729dbf08ba6a92a31cfc` (script tại `10e59fbf8`), **working tree sạch** (`sourceDirty: false`). Kết quả US04: **3 Pass, 1 Fail** (4 ca).
 
 Fixture: mỗi ca tự tạo một đơn Hematology (Whole Blood + Hemoglobin, khoảng 12.00–16.00 g/dl) bằng
 `st_reception` với sample item đã thu, bệnh nhân giả lập mới (national ID bắt đầu `ST`). Hành động được
@@ -10,10 +9,10 @@ kiểm thử (nhập, lưu, sửa, ghi) đi qua UI Results.
 
 | Ca        | Role                    | Fixture (lab / analysis)          | Kết quả  |
 | --------- | ----------------------- | --------------------------------- | -------- |
-| TC_S04_01 | st_results              | DEV01260000000000187 / 89         | Pass     |
-| TC_S04_02 | st_results              | DEV01260000000000189 / 90         | Pass     |
-| TC_S04_03 | st_results (+ st_validation chuẩn bị) | DEV01260000000000191 / 91 | **Fail** |
-| TC_S04_04 | st_reception (+ st_results chuẩn bị) | DEV01260000000000193 / 92  | Pass     |
+| TC_S04_01 | st_results              | DEV01260000000000195 / 93         | Pass     |
+| TC_S04_02 | st_results              | DEV01260000000000197 / 94         | Pass     |
+| TC_S04_03 | st_results (+ st_validation chuẩn bị) | DEV01260000000000199 / 95 | **Fail** |
+| TC_S04_04 | st_reception (+ st_results chuẩn bị) | DEV01260000000000201 / 96  | Pass     |
 
 - TC_S04_01: trước khi lưu hàng ở trạng thái "Not started", không có giá trị; nhập 15, báo "Successfully saved",
   trạng thái "Accepted by technician"; mở lại từ đầu vẫn 15.00 đúng mẫu/xét nghiệm, không phải "Results final";

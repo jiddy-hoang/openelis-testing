@@ -1,29 +1,21 @@
 {
-  "recordedAt": "20261211T174614637295Z",
-  "sourceCommit": "fa4e3e3ff8d230e840af6aa44db82b9572d6ba32",
-  "sourceDirty": true,
-  "selectedStories": [
-    "US02",
-    "US04"
-  ],
-  "sharedAuthentication": false,
-  "registeredTests": 8,
+  "recordedAt": "20261211T175308423265Z",
+  "sourceCommit": "19e4fda1c8503a0e18c8729dbf08ba6a92a31cfc",
+  "sourceDirty": false,
+  "selectedStories": [],
+  "sharedAuthentication": true,
+  "registeredTests": 13,
   "caseIds": [
-    "TC_S02_01",
-    "TC_S02_02",
-    "TC_S02_03",
-    "TC_S02_04",
-    "TC_S04_01",
-    "TC_S04_02",
-    "TC_S04_03",
-    "TC_S04_04"
+    "TC_S00_01",
+    "TC_S00_02",
+    "TC_S00_03"
   ],
   "stats": {
-    "startTime": "2026-12-11T17:46:16.190Z",
-    "duration": 82622.935,
-    "expected": 4,
+    "startTime": "2026-12-11T17:53:09.723Z",
+    "duration": 20371.405000000002,
+    "expected": 13,
     "skipped": 0,
-    "unexpected": 4,
+    "unexpected": 0,
     "flaky": 0
   },
   "runtime": "published OpenELIS 3.3.0 images; not a deployment of group Java changes",
@@ -56,10 +48,7 @@
     ]
   ],
   "node": "v24.21.0",
-  "exitCode": 1,
-  "actualPassedTests": 4,
-  "verdict": "FAIL",
-  "storyTests": 4,
-  "storyPassed": 1,
-  "note": "US02 trích từ lượt chạy chung --member uyen (20261211T174614637295Z-US02-US04); stats là của cả lượt (8 test)."
+  "exitCode": 0,
+  "actualPassedTests": 13,
+  "verdict": "PASS"
 }

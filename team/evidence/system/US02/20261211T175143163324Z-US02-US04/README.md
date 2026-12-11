@@ -1,17 +1,16 @@
 # US02 Quản lý tài khoản thử — lượt chạy 11/12/2026
 
 Lượt chạy `--member uyen` (US02 + US04) trên OpenELIS 3.3.0 (image đã khóa), 1 worker, retry=0.
-Commit gốc `fa4e3e3ff8d230e840af6aa44db82b9572d6ba32`, **working tree chưa commit** (`sourceDirty: true`:
-script mới và thay đổi `support/ui.ts`). Cần chạy lại trên commit sạch sau khi commit script.
+Commit script `19e4fda1c8503a0e18c8729dbf08ba6a92a31cfc` (script tại `10e59fbf8`), **working tree sạch** (`sourceDirty: false`).
 Kết quả US02: **1 Pass, 3 Fail** (4 ca). Tài khoản dùng: `st_users` (User Account Administrator);
 ca sai quyền dùng thêm `st_results`. Không dùng `st_admin` trong bất kỳ ca nào.
 
 | Ca        | Role                | Fixture (tài khoản thử, tiền tố `stuyen`)              | Kết quả  |
 | --------- | ------------------- | ------------------------------------------------------ | -------- |
-| TC_S02_01 | st_users            | `stuyenjlbytvsm` (Hematology: Results)                 | **Fail** |
-| TC_S02_02 | st_users            | `stuyenubgvqnjk`, combinedId 138-30                    | **Fail** |
-| TC_S02_03 | st_users            | gốc `stuyenpvpkjbza`… thử trùng loginName              | **Fail** |
-| TC_S02_04 | st_results, st_users | đối chứng `stuyenpktxxrea`, combinedId 140-32          | Pass     |
+| TC_S02_01 | st_users            | `stuyennaeapsfv` (Hematology: Results)                 | **Fail** |
+| TC_S02_02 | st_users            | `stuyennofcfbxf`, combinedId 142-34                    | **Fail** |
+| TC_S02_03 | st_users            | thử trùng loginName `stuyenepzmgdzn` (đã tạo ở bước chuẩn bị)              | **Fail** |
+| TC_S02_04 | st_results, st_users | đối chứng `stuyenobrlrjot`, combinedId 144-36          | Pass     |
 
 ## Lỗi tìm thấy (D1) — User Account Administrator bị chặn ở giao diện quản lý tài khoản
 
