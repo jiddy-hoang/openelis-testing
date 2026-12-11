@@ -16,7 +16,11 @@ import java.util.Map;
 import java.util.Set;
 import org.junit.Before;
 import org.junit.Test;
+import org.mockito.Mockito;
 import org.openelisglobal.common.action.IActionConstants;
+import org.openelisglobal.common.services.DisplayListService;
+import org.openelisglobal.common.services.DisplayListService.ListType;
+import org.openelisglobal.common.util.IdValuePair;
 import org.openelisglobal.login.valueholder.UserSessionData;
 import org.openelisglobal.result.service.ResultService;
 import org.openelisglobal.result.valueholder.QcEvaluation;
@@ -76,6 +80,9 @@ public class I04ValidationQueueIntegrationTest extends TeamIntegrationTestBase {
 
     @Autowired
     private SystemUserService systemUserService;
+
+    @Autowired
+    private DisplayListService displayListService;
 
     private final ObjectMapper json = new ObjectMapper();
     private MockHttpSession session;
@@ -137,13 +144,18 @@ public class I04ValidationQueueIntegrationTest extends TeamIntegrationTestBase {
         return httpSession;
     }
 
-    /** The rows the queue serves for one accession, read from the HTTP response. */
-    private List<JsonNode> queueRows(String accession) throws Exception {
+    /** The whole form the queue serves for one accession. */
+    private JsonNode queueForm(String accession) throws Exception {
         String body = mockMvc.perform(get("/rest/AccessionValidation").param("accessionNumber", accession)
                 .param("doRange", "false").session(session)).andExpect(status().isOk()).andReturn().getResponse()
                 .getContentAsString();
+        return json.readTree(body);
+    }
+
+    /** The rows the queue serves for one accession, read from the HTTP response. */
+    private List<JsonNode> queueRows(String accession) throws Exception {
         List<JsonNode> rows = new ArrayList<>();
-        for (JsonNode row : json.readTree(body).path("resultList")) {
+        for (JsonNode row : queueForm(accession).path("resultList")) {
             assertEquals("the queue serves only the requested accession", accession,
                     row.path("accessionNumber").asText());
             rows.add(row);
@@ -268,5 +280,30 @@ public class I04ValidationQueueIntegrationTest extends TeamIntegrationTestBase {
         assertNull("precondition: no sample with this accession",
                 sampleService.getSampleByAccessionNumber("IT-I04-99"));
         assertTrue(queueRows("IT-I04-99").isEmpty());
+    }
+
+    /**
+     * The controller fills the test-section filter through the real
+     * DisplayListService (AccessionValidationRestController:231). The list is a
+     * static cache built when the context starts, so it is compared with the bean's
+     * own list and not refreshed here: refreshing would leave fixture rows in the
+     * cache after the rollback.
+     */
+    @Test
+    public void TC_I04_09_testSectionFilterComesFromTheRealDisplayList() throws Exception {
+        assertFalse("DisplayListService must be the real bean", Mockito.mockingDetails(displayListService).isMock());
+        assertTrue("the controller reads the context bean", DisplayListService.getInstance() == displayListService);
+        List<IdValuePair> expected = displayListService.getList(ListType.TEST_SECTION_BY_NAME);
+        assertNotNull(expected);
+        assertFalse("the real list is read from the migrated test sections", expected.isEmpty());
+
+        JsonNode served = queueForm("IT-I04-01").path("testSectionsByName");
+
+        assertEquals(expected.size(), served.size());
+        for (int i = 0; i < expected.size(); i++) {
+            assertEquals(expected.get(i).getId(), served.get(i).path("id").asText());
+            assertEquals(expected.get(i).getValue(), served.get(i).path("value").asText());
+        }
+        System.out.println("TEAM_I04_TEST_SECTIONS served=" + served.size());
     }
 }
