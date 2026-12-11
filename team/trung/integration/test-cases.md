@@ -3,6 +3,18 @@
 Tiếp nối U07 (`resultFlag`) và U08 (`isClear` 8 tham số). Người review đề xuất:
 Vân.
 
+Chiến lược: Path-based (kiểm thử theo luồng tương tác) trong phạm vi cụm I04,
+theo tài liệu nhóm cập nhật ngày 11/12/2026. Mỗi ca chuẩn bị dữ liệu, gọi điểm
+vào thật và đối chiếu kết quả trả về; mục "Đường tương tác → mã test →
+assertion" bên dưới liên hệ từng đoạn đường với method test và assertion.
+
+Trạng thái: PR #9 vào `team-main` đang mở, chưa merge. Kết quả dưới đây là của
+commit `526d773a9` và được giữ nguyên, vì lần cập nhật này chỉ sửa tài liệu,
+không đổi code, mock, fixture hay assertion. Việc thay `DisplayListService` mock
+bằng cấu hình thật (mục M04 của TASK INTEGRATION) chờ Lead tích hợp cấu hình
+chung; sau đó I04 sẽ chạy lại và kết quả mới được ghi riêng, không ghi đè kết quả
+cũ.
+
 - Lớp test:
   `src/test/java/org/openelisglobal/team/integration/I04ValidationQueueIntegrationTest.java`
 - Fixture:
@@ -58,12 +70,28 @@ Chuỗi chạy thật:
 | Controller, Utility, Analysis/Result/Sample/ResultLimit/TestResultComponent service và DAO | Thật      | `requireRealBeans` in `TEAM_REAL_BEAN` trong `maven.log`                       |
 | Alert, NCEvent, NceSpecimen, QC profile, User/Role/SystemUser service và DAO               | Thật      | Như trên                                                                       |
 | PostgreSQL 14.4 (Testcontainers), Liquibase context `test`                                 | Thật      | Theo `TeamIntegrationDatabaseConfig`                                           |
-| `DisplayListService`                                                                       | Mock      | Có sẵn trong `AppTestConfig`; chỉ điền danh sách dropdown, không được assert   |
+| `DisplayListService`                                                                       | Mock      | Xem ghi chú mock bên dưới                                                      |
 | Spring Security filter chain                                                               | Không gắn | MockMvc của baseline không gắn filter; I04 không tuyên bố kiểm RBAC tại filter |
 
 Quyền: user `testUser` (id 1) có role Validation 9400 cho mọi lab unit, ghi bằng
 `UserService.saveUserLabUnitRoles` thật. Session mang `UserSessionData` và
 principal của cùng user.
+
+**Ghi chú mock `DisplayListService`.** Bean này là mock có sẵn trong
+`AppTestConfig` (dòng 291) của cấu hình chung; I04 không tự thêm mock nào. Spring
+vẫn gọi `@PostConstruct` trên bean mock nên `DisplayListService.getInstance()`
+trả về chính mock, và `getList(TEST_SECTION_BY_NAME)` ở
+`AccessionValidationRestController.java:231` trả về danh sách rỗng. Giá trị này
+chỉ điền dropdown `testSectionsByName` của form, không tham gia nhãn hay Clear và
+không có assertion nào dựa vào nó. Tương tác chưa được xác minh: Controller đọc
+danh mục test section thật qua `DisplayListService`. Trở ngại: cấu hình test
+chung chưa có `DisplayListService` thật; probe của Lead (11/12/2026) đã khởi tạo
+được bean thật và đọc 10 test section, nhưng cấu hình này chưa được tích hợp vào
+`team-main`. Khi có, I04 sẽ dùng bean thật và chạy lại (mục M04).
+
+Log `TEAM_REAL_BEAN` chỉ xác nhận loại bean được inject là bean thật, không tự
+chứng minh mọi đường gọi đã chạy; việc đường gọi đã chạy được chứng minh bằng
+assertion trong mục dưới.
 
 ## Dữ liệu
 
@@ -103,6 +131,38 @@ TC_I04_07 và 08 là ca bổ sung.
   khỏi Clear vì vừa ngoài khoảng bình thường vừa nguy cấp.
 - TC_I04_06: dòng của thành phần nằm trong khoảng vẫn bị giữ ngoài Clear, đúng
   quy tắc cả Analysis chỉ Clear khi mọi dòng Clear.
+
+## Đường tương tác → mã test → assertion
+
+Đường I04 (điểm vào `GET /rest/AccessionValidation`, `doRange=false`). Method
+test nằm trong `I04ValidationQueueIntegrationTest`; mọi ca đi qua helper
+`queueRows`, vốn assert HTTP 200 và mỗi dòng trả về đúng accession của ca.
+
+| Đoạn đường                                                                                                     | Source                                                                                                 | Method test                                   | Assertion chứng minh đoạn đã chạy                                                                |
+| -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Controller tìm mẫu theo accession → `getValidationAnalysisBySample`                                            | `AccessionValidationRestController.java:265`; `ResultsValidationUtility.java:1243`                     | TC_I04_01–07                                  | `onlyRow`/`queueRows`: đúng số dòng, đúng `analysisId`, `resultId`                               |
+| Không có mẫu → hàng chờ rỗng                                                                                   | `AccessionValidationRestController.java:261`                                                           | TC_I04_08                                     | mẫu `IT-I04-99` không có trong DB; `queueRows` rỗng                                              |
+| Chọn ngưỡng thật → `resultFlag`                                                                                | `ResultsValidationUtility.java:696`, `:721`                                                            | TC_I04_01, 02, 03, 04, 06                     | `resultFlag` lần lượt NORMAL, ABNORMAL, CRITICAL, INVALID; hai dòng 406/416 khác nhãn            |
+| Tín hiệu nguy cấp tính độc lập với nhãn                                                                        | `ResultsValidationUtility.java:708`, `:913`                                                            | TC_I04_02, 03, 04                             | `critical` false ở 19, true ở 21 và 101                                                          |
+| `Result.qcEvaluation` trong DB → `qcStatusFor`                                                                 | `ResultsValidationUtility.java:922`, `:973`                                                            | TC_I04_01, 04, 05, 07                         | đọc lại QC qua `ResultService`; `qcStatus` UNKNOWN / FAIL / PASS                                  |
+| `markClearLane` → `allClear` → `isClear(AnalysisItem)` → `isClear` 8 tham số                                   | `ResultsValidationUtility.java:872`, `:881`; `ValidationSignals.java:302`, `:261`, `:266`, `:250`      | TC_I04_01, 02, 03, 04, 05, 06, 07             | `clear` true ở 01, 07; false ở 02–06; nhãn NORMAL nhưng `clear` false ở 05                        |
+| `allClear` trên Analysis nhiều dòng                                                                            | `ResultsValidationUtility.java:881–890`                                                                | TC_I04_06                                     | dòng 406 NORMAL vẫn `clear` false cùng dòng 416                                                   |
+| Lọc theo quyền lab unit                                                                                        | `AccessionValidationRestController.java:270`                                                           | TC_I04_01–07 (gián tiếp)                      | dòng vẫn trả về với user có role Validation; chưa có ca user thiếu quyền                          |
+
+## Đường và tình huống chưa kiểm tra
+
+- Nguồn NCE mở và alert nguy cấp chờ xác nhận: service/DAO chạy thật nhưng chưa
+  có ca tạo NCE hay alert để chặn Clear qua đường đó.
+- Revision > 1 (`modified = true`) chặn Clear: chưa có ca; I03 kiểm tín hiệu này.
+- `rangeNotApplied` và limit không có ID (`rangeKnown = false`): chưa có ca.
+- User không có role Validation cho lab unit: chưa có ca kiểm lọc quyền loại bỏ
+  dòng.
+- `markQcHolds` (`AccessionValidationRestController.java:272`) chạy trên mọi ca
+  nhưng chưa có assertion riêng.
+- `doRange=true` (`getResultValidationList`): ngoài điểm vào đã chốt của I04.
+- Danh mục test section thật qua `DisplayListService`: đang mock, xem ghi chú
+  mock.
+- Spring Security filter chain: không gắn trong MockMvc của baseline.
 
 ## Sơ đồ và cạnh source
 
