@@ -1,0 +1,49 @@
+[
+  {
+    "id": "TC_S12_01",
+    "title": "TC_S12_01 một mẫu đi hết Reception, Results, Validation, Reports",
+    "script": "S12-journey.spec.ts:21",
+    "status": "passed",
+    "durationMs": 25274,
+    "fixture": {
+      "labNumber": [
+        "DEV01260000000000058"
+      ],
+      "patientId": [
+        "51"
+      ]
+    },
+    "images": [
+      "TC_S12_01.png"
+    ],
+    "files": [
+      "TC_S12_01-journey-ReportPrint_pdf.pdf"
+    ],
+    "error": ""
+  },
+  {
+    "id": "TC_S12_02",
+    "title": "TC_S12_02 chuyển giao sai quyền bị chặn, hành trình đúng quyền vẫn xong",
+    "script": "S12-journey.spec.ts:83",
+    "status": "failed",
+    "durationMs": 15922,
+    "fixture": {
+      "labNumber": [
+        "DEV01260000000000059"
+      ],
+      "patientId": [
+        "52"
+      ],
+      "analysisId": [
+        "40"
+      ]
+    },
+    "images": [
+      "TC_S12_02.png"
+    ],
+    "files": [
+      "TC_S12_02-authorization-check.json"
+    ],
+    "error": "Error: Results must not be able to release a result expect(received).toContain(expected) // indexOf Expected value: 200 Received array: [401, 403]"
+  }
+]

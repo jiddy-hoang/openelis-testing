@@ -1,0 +1,9 @@
+{
+  "queueStatus": 200,
+  "status": 200,
+  "url": "/api/OpenELIS-Global/rest/AccessionValidation/analysis/35/release",
+  "contentType": "application/json;charset=UTF-8",
+  "body": "{\"analysisId\":\"35\",\"outcome\":\"released\"}",
+  "analysisId": "35",
+  "awaitingValidationAfterAttempt": 0
+}

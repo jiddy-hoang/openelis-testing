@@ -1,0 +1,247 @@
+<testsuites id="" name="" tests="5" failures="2" skipped="0" errors="0" time="107.984719">
+<testsuite name="S05-validation.spec.ts" timestamp="2026-12-12T19:42:56.050Z" hostname="team-system" tests="5" failures="2" skipped="0" time="105.994" errors="0">
+<testcase name="US05 Validation duyệt và từ chối kết quả @van › TC_S05_01 duyệt riêng một kết quả hợp lệ" classname="S05-validation.spec.ts" time="27.239">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-1cfb4-ệt-riêng-một-kết-quả-hợp-lệ-team-system\attachments\prepared-order-json-f9fb88eabfa99597e4db5e9b350b7a66948725a6.json]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-1cfb4-ệt-riêng-một-kết-quả-hợp-lệ-team-system\attachments\samples-prepared-2ca6b631bbb2619c8b40b50d68ea4eabee36ce99.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-1cfb4-ệt-riêng-một-kết-quả-hợp-lệ-team-system\attachments\prepared-order-json-f9fb88eabfa99597e4db5e9b350b7a66948725a6.json]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-1cfb4-ệt-riêng-một-kết-quả-hợp-lệ-team-system\attachments\samples-prepared-2ca6b631bbb2619c8b40b50d68ea4eabee36ce99.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-1cfb4-ệt-riêng-một-kết-quả-hợp-lệ-team-system\attachments\before-release-1a1daf00379860038f6e6a3f1b82e8ba20373ab0.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-1cfb4-ệt-riêng-một-kết-quả-hợp-lệ-team-system\attachments\release-response-json-a0beda56c3c3a96541bc31f90f6a611342e96511.json]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-1cfb4-ệt-riêng-một-kết-quả-hợp-lệ-team-system\attachments\after-release-fdb67fcc352c6c8b6f7bc73e07562605e84724c7.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="US05 Validation duyệt và từ chối kết quả @van › TC_S05_02 duyệt hàng loạt chỉ nhóm Clear, nhóm bị chặn vẫn chờ" classname="S05-validation.spec.ts" time="25.256">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-ff920--Clear-nhóm-bị-chặn-vẫn-chờ-team-system\attachments\prepared-order-json-720c7eb5882be82dc099e0a8266ee360039427f0.json]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-ff920--Clear-nhóm-bị-chặn-vẫn-chờ-team-system\attachments\samples-prepared-e3e8e2a7139c9e728b42a3fd572cae0328c33670.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-ff920--Clear-nhóm-bị-chặn-vẫn-chờ-team-system\attachments\prepared-order-json-720c7eb5882be82dc099e0a8266ee360039427f0.json]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-ff920--Clear-nhóm-bị-chặn-vẫn-chờ-team-system\attachments\samples-prepared-e3e8e2a7139c9e728b42a3fd572cae0328c33670.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-ff920--Clear-nhóm-bị-chặn-vẫn-chờ-team-system\attachments\bulk-before-d8e7d0219b0859dbb01a655c1ae5cb323977be6d.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-ff920--Clear-nhóm-bị-chặn-vẫn-chờ-team-system\attachments\bulk-modal-0f046e2bc276321e1e767e2be1cf31fb5d1e03f3.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-ff920--Clear-nhóm-bị-chặn-vẫn-chờ-team-system\attachments\release-clear-response-json-0dcb307386bb1edb429d56d778f5c757f8909a4d.json]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-ff920--Clear-nhóm-bị-chặn-vẫn-chờ-team-system\attachments\bulk-after-bc6a003b23439a8faaaf539fdfa34c436f6a76ef.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="US05 Validation duyệt và từ chối kết quả @van › TC_S05_03 dữ liệu đã đổi sau khi tải trang bị từ chối (stale)" classname="S05-validation.spec.ts" time="18.642">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-e8c97-tải-trang-bị-từ-chối-stale--team-system\attachments\prepared-order-json-c4a9c390b1c8e6cb987db22f71baeb94ded13381.json]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-e8c97-tải-trang-bị-từ-chối-stale--team-system\attachments\samples-prepared-f81a4140d86efcad47e8b5e9cd4f866029f6c430.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-e8c97-tải-trang-bị-từ-chối-stale--team-system\attachments\other-session-changed-result-eb14065b1422d1be974a3859e922daffe14d3036.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-e8c97-tải-trang-bị-từ-chối-stale--team-system\attachments\version-tokens-json-33c5f9a565ae745185c31031406377c340d60557.json]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-e8c97-tải-trang-bị-từ-chối-stale--team-system\attachments\stale-response-json-25cf6b60979d4db65b00387ad1eb5402b453cae0.json]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-e8c97-tải-trang-bị-từ-chối-stale--team-system\attachments\stale-rejected-93ab8cde5bac59873c1de9c3e6c46fc8bbfbb1de.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="US05 Validation duyệt và từ chối kết quả @van › TC_S05_04 Results không được duyệt kết quả" classname="S05-validation.spec.ts" time="17.192">
+<failure message="S05-validation.spec.ts:204:7 TC_S05_04 Results không được duyệt kết quả" type="FAILURE">
+<![CDATA[  [team-system] › S05-validation.spec.ts:204:7 › US05 Validation duyệt và từ chối kết quả @van › TC_S05_04 Results không được duyệt kết quả 
+
+    Error: A valid release by a Results account must be refused
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: 200
+    Received array: [401, 403]
+
+      240 |           "A valid release by a Results account must be refused",
+      241 |         )
+    > 242 |         .toContain(denied.status());
+          |          ^
+      243 |       expect
+      244 |         .soft(awaitingAfter, "the analysis is unchanged after the refusal")
+      245 |         .toBe(1);
+        at D:\Kiem thu\Bài cúi\oe\team\system\tests\S05-validation.spec.ts:242:10
+
+    Error: the analysis is unchanged after the refusal
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      243 |       expect
+      244 |         .soft(awaitingAfter, "the analysis is unchanged after the refusal")
+    > 245 |         .toBe(1);
+          |          ^
+      246 |
+      247 |       // Independent control: the same payload is accepted for Validation
+      248 |       // (only meaningful while the analysis is still awaiting validation).
+        at D:\Kiem thu\Bài cúi\oe\team\system\tests\S05-validation.spec.ts:245:10
+
+    attachment #3: prepared-order.json (application/json) ──────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194253016466Z-US05\test-results\S05-validation-US05-Valida-a469f-ts-không-được-duyệt-kết-quả-team-system\attachments\prepared-order-json-f761c2986e2fc59a089ddcf902ded478136ddc6e.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: samples-prepared (image/png) ────────────────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194253016466Z-US05\test-results\S05-validation-US05-Valida-a469f-ts-không-được-duyệt-kết-quả-team-system\attachments\samples-prepared-3898898747673e5d5efdddf74d0896c841c1dcb5.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #6: results-opens-validation-url (image/png) ────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194253016466Z-US05\test-results\S05-validation-US05-Valida-a469f-ts-không-được-duyệt-kết-quả-team-system\attachments\results-opens-validation-url-1ad5ff1be807decebde364c3ac12653175cac4ec.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #7: authorization-check.json (application/json) ─────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194253016466Z-US05\test-results\S05-validation-US05-Valida-a469f-ts-không-được-duyệt-kết-quả-team-system\attachments\authorization-check-json-831d4c001b3debd3bf15b959eb80f8398966d2b1.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #8: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194253016466Z-US05\test-results\S05-validation-US05-Valida-a469f-ts-không-được-duyệt-kết-quả-team-system\test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #9: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194253016466Z-US05\test-results\S05-validation-US05-Valida-a469f-ts-không-được-duyệt-kết-quả-team-system\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #10: screenshot (image/png) ─────────────────────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194253016466Z-US05\test-results\S05-validation-US05-Valida-a469f-ts-không-được-duyệt-kết-quả-team-system\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #11: screenshot (image/png) ─────────────────────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194253016466Z-US05\test-results\S05-validation-US05-Valida-a469f-ts-không-được-duyệt-kết-quả-team-system\test-failed-4.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\.local\cache\artifacts\20261212T194253016466Z-US05\test-results\S05-validation-US05-Valida-a469f-ts-không-được-duyệt-kết-quả-team-system\error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-a469f-ts-không-được-duyệt-kết-quả-team-system\attachments\prepared-order-json-f761c2986e2fc59a089ddcf902ded478136ddc6e.json]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-a469f-ts-không-được-duyệt-kết-quả-team-system\attachments\samples-prepared-3898898747673e5d5efdddf74d0896c841c1dcb5.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-a469f-ts-không-được-duyệt-kết-quả-team-system\attachments\results-opens-validation-url-1ad5ff1be807decebde364c3ac12653175cac4ec.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-a469f-ts-không-được-duyệt-kết-quả-team-system\attachments\authorization-check-json-831d4c001b3debd3bf15b959eb80f8398966d2b1.json]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-a469f-ts-không-được-duyệt-kết-quả-team-system\test-failed-3.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-a469f-ts-không-được-duyệt-kết-quả-team-system\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-a469f-ts-không-được-duyệt-kết-quả-team-system\test-failed-2.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-a469f-ts-không-được-duyệt-kết-quả-team-system\test-failed-4.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-a469f-ts-không-được-duyệt-kết-quả-team-system\error-context.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="US05 Validation duyệt và từ chối kết quả @van › TC_S05_05 Validation của lab unit khác không thấy và không duyệt được" classname="S05-validation.spec.ts" time="17.665">
+<failure message="S05-validation.spec.ts:268:7 TC_S05_05 Validation của lab unit khác không thấy và không duyệt được" type="FAILURE">
+<![CDATA[  [team-system] › S05-validation.spec.ts:268:7 › US05 Validation duyệt và từ chối kết quả @van › TC_S05_05 Validation của lab unit khác không thấy và không duyệt được 
+
+    Error: A release from another lab unit must be refused
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: 200
+    Received array: [401, 403, 404]
+
+      307 |           "A release from another lab unit must be refused",
+      308 |         )
+    > 309 |         .toContain(denied.status());
+          |          ^
+      310 |       expect
+      311 |         .soft(awaitingAfter, "the analysis is unchanged after the refusal")
+      312 |         .toBe(1);
+        at D:\Kiem thu\Bài cúi\oe\team\system\tests\S05-validation.spec.ts:309:10
+
+    Error: the analysis is unchanged after the refusal
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      310 |       expect
+      311 |         .soft(awaitingAfter, "the analysis is unchanged after the refusal")
+    > 312 |         .toBe(1);
+          |          ^
+      313 |
+      314 |       if (awaitingAfter === 1) {
+      315 |         const control = await postRelease(
+        at D:\Kiem thu\Bài cúi\oe\team\system\tests\S05-validation.spec.ts:312:10
+
+    attachment #3: prepared-order.json (application/json) ──────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194253016466Z-US05\test-results\S05-validation-US05-Valida-30e81-ng-thấy-và-không-duyệt-được-team-system\attachments\prepared-order-json-e200c4b636411d3fd509490f2924c19e160de85e.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: samples-prepared (image/png) ────────────────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194253016466Z-US05\test-results\S05-validation-US05-Valida-30e81-ng-thấy-và-không-duyệt-được-team-system\attachments\samples-prepared-70849613ac7411444834e718a9838d84917c9ee6.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #6: other-lab-unit-search (image/png) ───────────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194253016466Z-US05\test-results\S05-validation-US05-Valida-30e81-ng-thấy-và-không-duyệt-được-team-system\attachments\other-lab-unit-search-a916f740e50d450e86228d249fe19de34b2b9afa.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #7: authorization-check.json (application/json) ─────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194253016466Z-US05\test-results\S05-validation-US05-Valida-30e81-ng-thấy-và-không-duyệt-được-team-system\attachments\authorization-check-json-90c435182f8688392f06c7e0171c6f12031db6a8.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #8: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194253016466Z-US05\test-results\S05-validation-US05-Valida-30e81-ng-thấy-và-không-duyệt-được-team-system\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #9: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194253016466Z-US05\test-results\S05-validation-US05-Valida-30e81-ng-thấy-và-không-duyệt-được-team-system\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #10: screenshot (image/png) ─────────────────────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194253016466Z-US05\test-results\S05-validation-US05-Valida-30e81-ng-thấy-và-không-duyệt-được-team-system\test-failed-4.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #11: screenshot (image/png) ─────────────────────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194253016466Z-US05\test-results\S05-validation-US05-Valida-30e81-ng-thấy-và-không-duyệt-được-team-system\test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\.local\cache\artifacts\20261212T194253016466Z-US05\test-results\S05-validation-US05-Valida-30e81-ng-thấy-và-không-duyệt-được-team-system\error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-30e81-ng-thấy-và-không-duyệt-được-team-system\attachments\prepared-order-json-e200c4b636411d3fd509490f2924c19e160de85e.json]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-30e81-ng-thấy-và-không-duyệt-được-team-system\attachments\samples-prepared-70849613ac7411444834e718a9838d84917c9ee6.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-30e81-ng-thấy-và-không-duyệt-được-team-system\attachments\other-lab-unit-search-a916f740e50d450e86228d249fe19de34b2b9afa.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-30e81-ng-thấy-và-không-duyệt-được-team-system\attachments\authorization-check-json-90c435182f8688392f06c7e0171c6f12031db6a8.json]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-30e81-ng-thấy-và-không-duyệt-được-team-system\test-failed-2.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-30e81-ng-thấy-và-không-duyệt-được-team-system\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-30e81-ng-thấy-và-không-duyệt-được-team-system\test-failed-4.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-30e81-ng-thấy-và-không-duyệt-được-team-system\test-failed-3.png]]
+
+[[ATTACHMENT|test-results\S05-validation-US05-Valida-30e81-ng-thấy-và-không-duyệt-được-team-system\error-context.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

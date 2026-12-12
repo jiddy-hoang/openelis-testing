@@ -1,0 +1,108 @@
+<testsuites id="" name="" tests="2" failures="1" skipped="0" errors="0" time="42.083777999999995">
+<testsuite name="S12-journey.spec.ts" timestamp="2026-12-12T19:46:39.296Z" hostname="team-system" tests="2" failures="1" skipped="0" time="41.196" errors="0">
+<testcase name="US12 hành trình Reception đến Reports @van › TC_S12_01 một mẫu đi hết Reception, Results, Validation, Reports" classname="S12-journey.spec.ts" time="25.274">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S12-journey-US12-hành-trìn-56f73--Results-Validation-Reports-team-system\attachments\prepared-order-json-97d31ad96d4efbad0e4b877fa0652cc6cf74f186.json]]
+
+[[ATTACHMENT|test-results\S12-journey-US12-hành-trìn-56f73--Results-Validation-Reports-team-system\attachments\samples-prepared-9e189d36986e2c7eddcc427020ef120467ecb576.png]]
+
+[[ATTACHMENT|test-results\S12-journey-US12-hành-trìn-56f73--Results-Validation-Reports-team-system\attachments\results-saved-8562f586554ac77ca1e7a1a4f722c4e66d27de8a.png]]
+
+[[ATTACHMENT|test-results\S12-journey-US12-hành-trìn-56f73--Results-Validation-Reports-team-system\attachments\validation-released-0935192e13c71bba56be1839d495a1d4128cb451.png]]
+
+[[ATTACHMENT|test-results\S12-journey-US12-hành-trìn-56f73--Results-Validation-Reports-team-system\attachments\journey-ReportPrint-pdf-c038c12858db19de0e1403d01c35686149393dd1.pdf]]
+
+[[ATTACHMENT|test-results\S12-journey-US12-hành-trìn-56f73--Results-Validation-Reports-team-system\attachments\journey-report-f4a5649a515b091ae3ae400a09ee387613d381f3.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="US12 hành trình Reception đến Reports @van › TC_S12_02 chuyển giao sai quyền bị chặn, hành trình đúng quyền vẫn xong" classname="S12-journey.spec.ts" time="15.922">
+<failure message="S12-journey.spec.ts:83:7 TC_S12_02 chuyển giao sai quyền bị chặn, hành trình đúng quyền vẫn xong" type="FAILURE">
+<![CDATA[  [team-system] › S12-journey.spec.ts:83:7 › US12 hành trình Reception đến Reports @van › TC_S12_02 chuyển giao sai quyền bị chặn, hành trình đúng quyền vẫn xong 
+
+    Error: Results must not be able to release a result
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: 200
+    Received array: [401, 403]
+
+      119 |       expect
+      120 |         .soft([401, 403], "Results must not be able to release a result")
+    > 121 |         .toContain(denied.status());
+          |          ^
+      122 |       expect
+      123 |         .soft(
+      124 |           awaitingAfter,
+        at D:\Kiem thu\Bài cúi\oe\team\system\tests\S12-journey.spec.ts:121:10
+
+    Error: the refused attempt leaves the analysis awaiting validation
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      125 |           "the refused attempt leaves the analysis awaiting validation",
+      126 |         )
+    > 127 |         .toBe(1);
+          |          ^
+      128 |       // If the unauthorised request released the analysis, the rest of the
+      129 |       // journey no longer tests the intended hand-over; the failure above
+      130 |       // already records the finding.
+        at D:\Kiem thu\Bài cúi\oe\team\system\tests\S12-journey.spec.ts:127:10
+
+    attachment #3: prepared-order.json (application/json) ──────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194636738386Z-US12\test-results\S12-journey-US12-hành-trìn-2da91-h-trình-đúng-quyền-vẫn-xong-team-system\attachments\prepared-order-json-0f83bcba97fa72a72b2fb21ccbe1d5fe2e6e8154.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: samples-prepared (image/png) ────────────────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194636738386Z-US12\test-results\S12-journey-US12-hành-trìn-2da91-h-trình-đúng-quyền-vẫn-xong-team-system\attachments\samples-prepared-fbddda59707577c2f4da7b3a47a5b5d4dcc845c0.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #6: authorization-check.json (application/json) ─────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194636738386Z-US12\test-results\S12-journey-US12-hành-trìn-2da91-h-trình-đúng-quyền-vẫn-xong-team-system\attachments\authorization-check-json-939a967fd09caa8205dac61672880b3708a58e3e.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #7: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194636738386Z-US12\test-results\S12-journey-US12-hành-trìn-2da91-h-trình-đúng-quyền-vẫn-xong-team-system\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #8: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194636738386Z-US12\test-results\S12-journey-US12-hành-trìn-2da91-h-trình-đúng-quyền-vẫn-xong-team-system\test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #9: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194636738386Z-US12\test-results\S12-journey-US12-hành-trìn-2da91-h-trình-đúng-quyền-vẫn-xong-team-system\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #10: screenshot (image/png) ─────────────────────────────────────────────────────────
+    ..\.local\cache\artifacts\20261212T194636738386Z-US12\test-results\S12-journey-US12-hành-trìn-2da91-h-trình-đúng-quyền-vẫn-xong-team-system\test-failed-4.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\.local\cache\artifacts\20261212T194636738386Z-US12\test-results\S12-journey-US12-hành-trìn-2da91-h-trình-đúng-quyền-vẫn-xong-team-system\error-context.md
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S12-journey-US12-hành-trìn-2da91-h-trình-đúng-quyền-vẫn-xong-team-system\attachments\prepared-order-json-0f83bcba97fa72a72b2fb21ccbe1d5fe2e6e8154.json]]
+
+[[ATTACHMENT|test-results\S12-journey-US12-hành-trìn-2da91-h-trình-đúng-quyền-vẫn-xong-team-system\attachments\samples-prepared-fbddda59707577c2f4da7b3a47a5b5d4dcc845c0.png]]
+
+[[ATTACHMENT|test-results\S12-journey-US12-hành-trìn-2da91-h-trình-đúng-quyền-vẫn-xong-team-system\attachments\authorization-check-json-939a967fd09caa8205dac61672880b3708a58e3e.json]]
+
+[[ATTACHMENT|test-results\S12-journey-US12-hành-trìn-2da91-h-trình-đúng-quyền-vẫn-xong-team-system\test-failed-2.png]]
+
+[[ATTACHMENT|test-results\S12-journey-US12-hành-trìn-2da91-h-trình-đúng-quyền-vẫn-xong-team-system\test-failed-3.png]]
+
+[[ATTACHMENT|test-results\S12-journey-US12-hành-trìn-2da91-h-trình-đúng-quyền-vẫn-xong-team-system\test-failed-1.png]]
+
+[[ATTACHMENT|test-results\S12-journey-US12-hành-trìn-2da91-h-trình-đúng-quyền-vẫn-xong-team-system\test-failed-4.png]]
+
+[[ATTACHMENT|test-results\S12-journey-US12-hành-trìn-2da91-h-trình-đúng-quyền-vẫn-xong-team-system\error-context.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>
