@@ -1,0 +1,37 @@
+{
+  "TC_S08_01": {
+    "test": "TC_S08_01 Analyser Import finds the requested Hemoglobin result",
+    "status": "passed",
+    "durationMs": 12223,
+    "images": [
+      "TC_S08_01.png"
+    ],
+    "observations": [
+      "S08_LINK {\"id\":\"11\",\"lab\":\"DEV01260000000000068\",\"analysis\":\"11\",\"code\":\"HGB\",\"result\":\"14.20\",\"state\":\"RESOLVED\"}"
+    ]
+  },
+  "TC_S08_02": {
+    "test": "TC_S08_02 Unknown lab number preserves the current page and result",
+    "status": "passed",
+    "durationMs": 11396,
+    "images": [
+      "TC_S08_02-before.png",
+      "TC_S08_02.png"
+    ],
+    "observations": [
+      "S08_LINK {\"id\":\"12\",\"lab\":\"DEV01260000000000070\",\"analysis\":\"12\",\"code\":\"HGB\",\"result\":\"14.20\",\"state\":\"RESOLVED\"}",
+      "S08_MISSING {\"missing\":\"DEV01260000000000071\",\"displayed\":\"DEV01260000000000070\",\"requestedPages\":[],\"result\":\"14.20\",\"state\":\"Matched\"}"
+    ]
+  },
+  "TC_S08_03": {
+    "test": "TC_S08_03 Reports cannot read an imported result or change its state",
+    "status": "passed",
+    "durationMs": 10348,
+    "images": [
+      "TC_S08_03.png"
+    ],
+    "observations": [
+      "S08_REPORTS {\"status\":401,\"leak\":false}"
+    ]
+  }
+}
