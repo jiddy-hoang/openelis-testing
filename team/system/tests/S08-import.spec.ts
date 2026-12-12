@@ -5,7 +5,7 @@ import {
   type Page,
   type TestInfo,
 } from "@playwright/test";
-import { execFileSync } from "node:child_process";
+import { query } from "../support/tung-fixtures";
 import { API, rolePage, evidence } from "../support/ui";
 import {
   createOrderThroughUI,
@@ -15,31 +15,6 @@ import {
 } from "../support/orders";
 
 const endpoint = API + "/rest/AnalyzerResults";
-function query(input: string) {
-  return execFileSync(
-    "docker",
-    [
-      "exec",
-      "-i",
-      "openelis-team-330-db.openelis.org-1",
-      "psql",
-      "-X",
-      "-qAt",
-      "-v",
-      "ON_ERROR_STOP=1",
-      "-U",
-      "clinlims",
-      "-d",
-      "clinlims",
-    ],
-    {
-      input: "SET search_path TO clinlims;\n" + input,
-      encoding: "utf8",
-      timeout: 15000,
-    },
-  ).trim();
-}
-
 // One private analyzer per case. Never connect a device or alter an existing result.
 async function fixture(browser: Browser, info: TestInfo) {
   const reception = await rolePage(browser, "reception");

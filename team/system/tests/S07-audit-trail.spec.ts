@@ -5,6 +5,7 @@ import {
   type Page,
   type TestInfo,
 } from "@playwright/test";
+import { query } from "../support/tung-fixtures";
 import { account } from "../support/accounts";
 import { API, evidence, rolePage } from "../support/ui";
 import {
@@ -39,8 +40,27 @@ async function createOwnedOrder(browser: Browser, info: TestInfo) {
   const reception = await rolePage(browser, "reception");
   try {
     const order = await createOrderThroughUI(reception.page, info);
-    console.log("OWNED_ORDER", order.labNumber, order.patient.nationalId);
-    return order;
+    // The report uses SystemUser.getDisplayName(), not the login name.
+    // Verify the insertion separately even if the report itself denies access.
+    expect(order.labNumber).toMatch(/^[A-Za-z0-9-]+$/);
+    const userId = account("reception").systemUserId;
+    expect(String(userId)).toMatch(/^\d+$/);
+    const event =
+      query(`SELECT u.last_name||','||u.first_name,h.activity,h.timestamp
+      FROM sample s JOIN history h ON h.reference_id::text=s.id::text
+      JOIN reference_tables r ON h.reference_table=r.id
+      JOIN system_user u ON u.id=h.sys_user_id
+      WHERE s.accession_number='${order.labNumber}' AND r.name='SAMPLE'
+      AND h.activity='I' AND u.id=${userId};`);
+    const [actor, activity, time] = event.split("|");
+    expect(actor).toBe("Test Reception,System");
+    expect(activity).toBe("I");
+    expect(time).toBeTruthy();
+    console.log(
+      "S07_FIXTURE",
+      JSON.stringify({ lab: order.labNumber, actor, activity, time }),
+    );
+    return { ...order, actor };
   } finally {
     await reception.context.close();
   }
@@ -167,7 +187,7 @@ test.describe("US07 Audit Trail tra cuu lich su @tung", () => {
     });
 
     const control = await controlLog(browser, a.labNumber, info);
-    const receptionUser = account("reception").username;
+    const receptionUser = a.actor;
     if (control.log) {
       expect(
         control.log.length,
@@ -260,11 +280,7 @@ test.describe("US07 Audit Trail tra cuu lich su @tung", () => {
       } finally {
         await evidence(audit.page, info, "audit-page-as-audit-role");
       }
-      await verifyHistory(
-        audit.page,
-        a.labNumber,
-        account("reception").username,
-      );
+      await verifyHistory(audit.page, a.labNumber, a.actor);
       const empty = await searchAudit(audit.page, missing);
       if (empty == null)
         await expect(
@@ -277,7 +293,7 @@ test.describe("US07 Audit Trail tra cuu lich su @tung", () => {
       const area = resultArea(audit.page);
       await expect(area).not.toContainText(a.labNumber);
       await expect(area).not.toContainText(a.patient.nationalId);
-      await expect(area).not.toContainText(account("reception").username);
+      await expect(area).not.toContainText(a.actor);
       await evidence(audit.page, info, "audit-no-history");
     } finally {
       await audit.context.close();
