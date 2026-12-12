@@ -25,7 +25,7 @@ const AUDIT_API = API + "/rest/AuditTrailReport";
 
 // Locator theo giao dien that cua trang Audit Trail (man hinh st_admin):
 // o nhap "Lab No", nut "View Report", bang Time/Item/Action/Identifier/User/
-// Old Value/New Value. Neu getByRole khong khop, thu page.locator("input").first().
+// Old Value/New Value.
 const searchInput = (page: Page) =>
   page.getByRole("textbox", { name: "Lab No" });
 const searchButton = (page: Page) =>
@@ -84,7 +84,73 @@ const ms = (v: unknown) =>
 
 async function searchAudit(page: Page, labNumber: string) {
   await searchInput(page).fill(labNumber);
-  await searchButton(page).click();
+  const [response] = await Promise.all([
+    page.waitForResponse((r) => {
+      const u = new URL(r.url());
+      return (
+        u.pathname === AUDIT_API &&
+        u.searchParams.get("accessionNumber") === labNumber &&
+        r.request().method() === "GET"
+      );
+    }),
+    searchButton(page).click(),
+  ]);
+  expect(response.status(), "Audit Trail query").toBe(200);
+  const report = await response.json();
+  if (report.accessionNumber != null)
+    expect(report.accessionNumber).toBe(labNumber);
+  return report.log as Row[] | null;
+}
+
+async function verifyHistory(page: Page, labNumber: string, actor: string) {
+  const log = await searchAudit(page, labNumber);
+  if (!Array.isArray(log) || !log.length)
+    throw new Error("Expected an audit event for the order");
+  const times = log.map((r) => ms(r.timeStamp));
+  expect(times.every(Number.isFinite)).toBe(true);
+  expect(
+    times.every((t, i) => !i || times[i - 1] <= t) ||
+      times.every((t, i) => !i || times[i - 1] >= t),
+    "Chronological event order",
+  ).toBe(true);
+  const rows = page.getByRole("table").locator("tbody tr");
+  await expect(rows).toHaveCount(log.length);
+  const labels = await page.evaluate(
+    (stamps) =>
+      stamps.map((t) =>
+        new Date(t).toLocaleString(navigator.language, {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }),
+      ),
+    times,
+  );
+  for (const [i, entry] of log.entries()) {
+    const cells = rows.nth(i).getByRole("cell");
+    await expect(cells.nth(0)).toHaveText(labels[i]);
+    for (const [j, key] of [
+      "item",
+      "attribute",
+      "identifier",
+      "user",
+      "oldValue",
+      "newValue",
+    ].entries()) {
+      if (entry[key] != null)
+        await expect(cells.nth(j + 1)).toHaveText(String(entry[key]));
+    }
+  }
+  await expect(page.getByRole("table")).toContainText(actor);
+  expect(
+    log.some(
+      (r) => String(r.user ?? "").includes(actor) && (r.attribute || r.item),
+    ),
+    "Event by the fixture creator",
+  ).toBe(true);
 }
 
 test.describe("US07 Audit Trail tra cuu lich su @tung", () => {
@@ -146,12 +212,11 @@ test.describe("US07 Audit Trail tra cuu lich su @tung", () => {
       } finally {
         await evidence(audit.page, info, "audit-page-as-audit-role");
       }
-      await searchAudit(audit.page, a.labNumber);
+      await verifyHistory(audit.page, a.labNumber, receptionUser);
       const area = resultArea(audit.page);
       await expect(area).toContainText(receptionUser);
       await expect(area).not.toContainText(b.labNumber);
       await expect(area).not.toContainText(b.patient.nationalId);
-      // TODO(Tung): doi chieu thu tu hang tren UI voi thu tu thoi gian.
       await evidence(audit.page, info, "audit-history-sample-a");
     } finally {
       await audit.context.close();
@@ -195,15 +260,24 @@ test.describe("US07 Audit Trail tra cuu lich su @tung", () => {
       } finally {
         await evidence(audit.page, info, "audit-page-as-audit-role");
       }
-      await searchAudit(audit.page, a.labNumber);
-      await expect(resultArea(audit.page)).toContainText(
+      await verifyHistory(
+        audit.page,
+        a.labNumber,
         account("reception").username,
       );
-      await searchAudit(audit.page, missing);
+      const empty = await searchAudit(audit.page, missing);
+      if (empty == null)
+        await expect(
+          audit.page.getByText("Invalid Accession Number", { exact: true }),
+        ).toBeVisible();
+      else expect(empty).toEqual([]);
+      await expect(
+        audit.page.getByRole("table").locator("tbody tr"),
+      ).toHaveCount(0);
       const area = resultArea(audit.page);
       await expect(area).not.toContainText(a.labNumber);
       await expect(area).not.toContainText(a.patient.nationalId);
-      // TODO(Tung): assert thong bao rong/khong tim thay thuc te cua UI.
+      await expect(area).not.toContainText(account("reception").username);
       await evidence(audit.page, info, "audit-no-history");
     } finally {
       await audit.context.close();
