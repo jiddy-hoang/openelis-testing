@@ -1,0 +1,85 @@
+{
+  "TC_S07_01": {
+    "status": "passed",
+    "durationMs": 14898,
+    "test": "TC_S07_01 admin reads only the selected order history",
+    "source": "S07-audit-trail.spec.ts",
+    "line": 186,
+    "observations": [
+      "S07_FIXTURE {\"lab\":\"DEV01260000000000063\",\"actor\":\"Test Reception,System\",\"activity\":\"I\",\"time\":\"2026-12-13 01:33:38.4\"}",
+      "S07_FIXTURE {\"lab\":\"DEV01260000000000064\",\"actor\":\"Test Reception,System\",\"activity\":\"I\",\"time\":\"2026-12-13 01:33:43.794\"}"
+    ],
+    "fixtures": [
+      {
+        "labNumber": "DEV01260000000000063",
+        "stage": "persisted"
+      },
+      {
+        "labNumber": "DEV01260000000000064",
+        "stage": "persisted"
+      },
+      {
+        "sampleA": "DEV01260000000000063",
+        "controlSampleB": "DEV01260000000000064"
+      }
+    ],
+    "image": "TC_S07_01.png",
+    "errors": []
+  },
+  "TC_S07_02": {
+    "status": "passed",
+    "durationMs": 12556,
+    "test": "TC_S07_02 admin searches unsaved number after a valid order",
+    "source": "S07-audit-trail.spec.ts",
+    "line": 202,
+    "observations": [
+      "S07_FIXTURE {\"lab\":\"DEV01260000000000065\",\"actor\":\"Test Reception,System\",\"activity\":\"I\",\"time\":\"2026-12-13 01:33:53.342\"}"
+    ],
+    "fixtures": [
+      {
+        "labNumber": "DEV01260000000000065",
+        "stage": "persisted"
+      },
+      {
+        "existing": "DEV01260000000000065",
+        "missing": "DEV01260000000000066"
+      }
+    ],
+    "image": "TC_S07_02.png",
+    "errors": []
+  },
+  "TC_S07_03": {
+    "status": "failed",
+    "durationMs": 11128,
+    "test": "TC_S07_03 Audit Trail alone can read order history",
+    "source": "S07-audit-trail.spec.ts",
+    "line": 230,
+    "observations": [
+      "S07_FIXTURE {\"lab\":\"DEV01260000000000067\",\"actor\":\"Test Reception,System\",\"activity\":\"I\",\"time\":\"2026-12-13 01:34:05.405\"}"
+    ],
+    "fixtures": [
+      {
+        "labNumber": "DEV01260000000000067",
+        "stage": "persisted"
+      },
+      {
+        "sampleA": "DEV01260000000000067"
+      }
+    ],
+    "image": "TC_S07_03.png",
+    "errors": [
+      "Error: Order Events should allow this role to search"
+    ]
+  },
+  "TC_S07_04": {
+    "status": "passed",
+    "durationMs": 3110,
+    "test": "TC_S07_04 Results has no Audit Trail menu",
+    "source": "S07-audit-trail.spec.ts",
+    "line": 244,
+    "observations": [],
+    "fixtures": [],
+    "image": "TC_S07_04.png",
+    "errors": []
+  }
+}
