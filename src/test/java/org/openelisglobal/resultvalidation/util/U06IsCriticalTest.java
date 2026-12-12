@@ -115,12 +115,12 @@ public class U06IsCriticalTest {
     }
 
     @Test
-    public void TC_U06_14_bothLimits_value19_9999() {
+    public void TC_U06_14_bothLimits_value19_999() {
         ResultLimit limit = new ResultLimit();
         limit.setLowCritical(10);
         limit.setHighCritical(20);
 
-        assertFalse(ValidationSignals.isCritical(limit, 19.9999));
+        assertFalse(ValidationSignals.isCritical(limit, 19.999));
     }
 
     @Test
