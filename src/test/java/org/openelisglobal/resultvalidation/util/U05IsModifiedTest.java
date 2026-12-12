@@ -1,10 +1,10 @@
 
 package org.openelisglobal.resultvalidation.util;
 
-import org.junit.Test;
-
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+
+import org.junit.Test;
 
 public class U05IsModifiedTest {
 
@@ -66,5 +66,15 @@ public class U05IsModifiedTest {
     @Test
     public void testRevisionIntegerOverflow() {
         assertFalse(ValidationSignals.isModified("2147483648"));
+    }
+
+    @Test
+    public void TC_U05_11_negativeRevision() {
+        assertFalse(ValidationSignals.isModified("-1"));
+    }
+
+    @Test
+    public void TC_U05_12_largestIntegerRevision() {
+        assertTrue(ValidationSignals.isModified("2147483647"));
     }
 }
