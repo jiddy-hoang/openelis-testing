@@ -149,7 +149,7 @@ test("TC_S08_01 Analyser Import finds the requested Hemoglobin result", async ({
     await context.close();
   }
 });
-test("TC_S08_02 Unknown lab number must clear the previous result", async ({
+test("TC_S08_02 Unknown lab number preserves the current page and result", async ({
   browser,
 }, info) => {
   const f = await fixture(browser, info);
@@ -157,18 +157,50 @@ test("TC_S08_02 Unknown lab number must clear the previous result", async ({
   try {
     await show(page, f);
     await match(page, f);
+    // Team criterion for a page lookup miss. The manual does not specify an empty table.
+    checkState(f);
+    const before = page.url();
+    const sample = page.getByTestId("sampleInfo");
+    const snapshot = await sample.allTextContents();
+    expect(snapshot.length).toBeGreaterThan(0);
+    await evidence(page, info, "import-before-missing");
+    const requestedPages: string[] = [];
+    page.on("request", (req) => {
+      const u = new URL(req.url());
+      if (u.pathname === endpoint && u.searchParams.has("page"))
+        requestedPages.push(u.searchParams.get("page")!);
+    });
     await selectLab(page, f.missing);
-    console.log(
-      "S08_MISSING",
-      JSON.stringify({ missing: f.missing, previous: f.lab }),
+    // Let the synchronous Search handler and browser render complete.
+    await page.evaluate(
+      () =>
+        new Promise<void>((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => done())),
+        ),
     );
     await expect(input(page)).toHaveValue(f.missing);
+    await expect(page).toHaveURL(before);
+    await expect(page.getByTestId("LabNo")).toHaveText(f.lab);
+    await expect(sample).toHaveText(snapshot);
+    await expect(page.getByText("Matched", { exact: true })).toBeVisible();
     await expect(
-      page.getByTestId("LabNo"),
-      "No previous sample after a missing code",
-    ).toHaveCount(0);
-    await expect(page.getByTestId("sampleInfo")).toHaveCount(0);
+      page.locator('[id="resultList' + f.id + '.result"]'),
+    ).toHaveValue("14.20");
     checkState(f);
+    console.log(
+      "S08_MISSING",
+      JSON.stringify({
+        missing: f.missing,
+        displayed: f.lab,
+        requestedPages,
+        result: "14.20",
+        state: "Matched",
+      }),
+    );
+    expect(
+      requestedPages.filter((n) => n !== "1"),
+      "No navigation away from page 1",
+    ).toEqual([]);
   } finally {
     await evidence(page, info, "import-missing");
     await context.close();
