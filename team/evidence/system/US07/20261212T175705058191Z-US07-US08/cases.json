@@ -1,0 +1,82 @@
+{
+  "TC_S07_01": {
+    "status": "failed",
+    "durationMs": 34045,
+    "test": "TC_S07_01 lich su dung mau, dung nguoi sua, khong lan mau doi chung",
+    "source": "S07-audit-trail.spec.ts",
+    "line": 177,
+    "observations": [
+      "S07_FIXTURE {\"lab\":\"DEV01260000000000047\",\"actor\":\"Test Reception,System\",\"activity\":\"I\",\"time\":\"2026-12-13 00:57:15.959\"}",
+      "S07_FIXTURE {\"lab\":\"DEV01260000000000048\",\"actor\":\"Test Reception,System\",\"activity\":\"I\",\"time\":\"2026-12-13 00:57:21.9\"}",
+      "AUDIT_ROLE_API_STATUS 403"
+    ],
+    "fixtures": [
+      {
+        "labNumber": "DEV01260000000000047",
+        "stage": "persisted"
+      },
+      {
+        "labNumber": "DEV01260000000000048",
+        "stage": "persisted"
+      },
+      {
+        "sampleA": "DEV01260000000000047",
+        "controlSampleB": "DEV01260000000000048",
+        "patientA": "23",
+        "patientB": "24"
+      }
+    ],
+    "image": "TC_S07_01.png",
+    "errors": [
+      "Error: st_audit API read",
+      "Error: Audit Trail page must open for st_audit (Access Denied otherwise)"
+    ]
+  },
+  "TC_S07_02": {
+    "status": "failed",
+    "durationMs": 33114,
+    "test": "TC_S07_02 ma khong co lich su, khong hien lai ket qua lan truoc",
+    "source": "S07-audit-trail.spec.ts",
+    "line": 246,
+    "observations": [
+      "S07_FIXTURE {\"lab\":\"DEV01260000000000049\",\"actor\":\"Test Reception,System\",\"activity\":\"I\",\"time\":\"2026-12-13 00:57:50.489\"}"
+    ],
+    "fixtures": [
+      {
+        "labNumber": "DEV01260000000000049",
+        "stage": "persisted"
+      },
+      {
+        "existing": "DEV01260000000000049",
+        "missing": "DEV01260000000000050"
+      }
+    ],
+    "image": "TC_S07_02.png",
+    "errors": [
+      "Error: Audit Trail page must open for st_audit (Access Denied otherwise)"
+    ]
+  },
+  "TC_S07_03": {
+    "status": "passed",
+    "durationMs": 12362,
+    "test": "TC_S07_03 Results khong doc/xuat duoc lich su",
+    "source": "S07-audit-trail.spec.ts",
+    "line": 303,
+    "observations": [
+      "S07_FIXTURE {\"lab\":\"DEV01260000000000051\",\"actor\":\"Test Reception,System\",\"activity\":\"I\",\"time\":\"2026-12-13 00:58:25.102\"}",
+      "RESULTS_ROLE_CHECKS {\"/view\":401,\"/exportCsv\":403,\"/exportPdf\":403}"
+    ],
+    "fixtures": [
+      {
+        "labNumber": "DEV01260000000000051",
+        "stage": "persisted"
+      },
+      {
+        "sampleA": "DEV01260000000000051",
+        "patientA": "26"
+      }
+    ],
+    "image": "TC_S07_03.png",
+    "errors": []
+  }
+}

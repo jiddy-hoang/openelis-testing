@@ -1,0 +1,80 @@
+{
+  "TC_S08_01": {
+    "status": "passed",
+    "durationMs": 9704,
+    "test": "TC_S08_01 Analyser Import finds the requested Hemoglobin result",
+    "source": "S08-import.spec.ts",
+    "line": 137,
+    "observations": [
+      "S08_LINK {\"id\":\"8\",\"lab\":\"DEV01260000000000052\",\"analysis\":\"8\",\"code\":\"HGB\",\"result\":\"14.20\",\"state\":\"RESOLVED\"}"
+    ],
+    "fixtures": [
+      {
+        "labNumber": "DEV01260000000000052",
+        "stage": "persisted"
+      },
+      {
+        "instrument": "8",
+        "id": "8",
+        "analysis": "8",
+        "lab": "DEV01260000000000052",
+        "missing": "DEV01260000000000053"
+      }
+    ],
+    "image": "TC_S08_01.png",
+    "errors": []
+  },
+  "TC_S08_02": {
+    "status": "failed",
+    "durationMs": 30023,
+    "test": "TC_S08_02 Unknown lab number must clear the previous result",
+    "source": "S08-import.spec.ts",
+    "line": 152,
+    "observations": [
+      "S08_LINK {\"id\":\"9\",\"lab\":\"DEV01260000000000054\",\"analysis\":\"9\",\"code\":\"HGB\",\"result\":\"14.20\",\"state\":\"RESOLVED\"}",
+      "S08_MISSING {\"missing\":\"DEV01260000000000055\",\"previous\":\"DEV01260000000000054\"}"
+    ],
+    "fixtures": [
+      {
+        "labNumber": "DEV01260000000000054",
+        "stage": "persisted"
+      },
+      {
+        "instrument": "9",
+        "id": "9",
+        "analysis": "9",
+        "lab": "DEV01260000000000054",
+        "missing": "DEV01260000000000055"
+      }
+    ],
+    "image": "TC_S08_02.png",
+    "errors": [
+      "Error: No previous sample after a missing code"
+    ]
+  },
+  "TC_S08_03": {
+    "status": "passed",
+    "durationMs": 9939,
+    "test": "TC_S08_03 Reports cannot read an imported result or change its state",
+    "source": "S08-import.spec.ts",
+    "line": 177,
+    "observations": [
+      "S08_REPORTS {\"status\":401,\"leak\":false}"
+    ],
+    "fixtures": [
+      {
+        "labNumber": "DEV01260000000000056",
+        "stage": "persisted"
+      },
+      {
+        "instrument": "10",
+        "id": "10",
+        "analysis": "10",
+        "lab": "DEV01260000000000056",
+        "missing": "DEV01260000000000057"
+      }
+    ],
+    "image": "TC_S08_03.png",
+    "errors": []
+  }
+}
