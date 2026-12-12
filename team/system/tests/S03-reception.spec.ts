@@ -119,8 +119,21 @@ test.describe("US03 Reception tiếp nhận mẫu @thuy", () => {
       await expect(
         reports.page.getByText("Access Denied", { exact: true }),
       ).toBeVisible();
+      await expect(
+        reports.page.getByRole("button", { name: "OK", exact: true }),
+      ).toBeVisible();
       await expect(reports.page.locator("#labNumber")).toHaveCount(0);
-      await evidence(reports.page, info, "reports-intake-denied");
+      // Overlay react-confirm-alert fade-in từ opacity 0; toBeVisible không xét
+      // opacity. Chụp khung nhìn với animation tắt để ảnh có hộp thoại từ chối.
+      const deniedShot = info.outputPath("reports-intake-denied.png");
+      await reports.page.screenshot({
+        path: deniedShot,
+        animations: "disabled",
+      });
+      await info.attach("reports-intake-denied", {
+        path: deniedShot,
+        contentType: "image/png",
+      });
       const response = await reports.page.request.post(SAVE_ORDER, {
         headers: { "X-CSRF-Token": await csrf(reports.page) },
         data: payload,

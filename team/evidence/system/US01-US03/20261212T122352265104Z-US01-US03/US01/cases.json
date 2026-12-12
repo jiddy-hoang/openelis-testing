@@ -1,0 +1,112 @@
+[
+  {
+    "caseId": "TC_S01_01",
+    "title": "TC_S01_01 thêm và sửa panel hợp lệ, dữ liệu giữ sau tải lại, đối chứng không đổi",
+    "file": "S01-test-catalog.spec.ts",
+    "line": 75,
+    "status": "passed",
+    "attempts": 1,
+    "durationMs": 9333,
+    "fixture": [
+      {
+        "run": "DZKDWTEU",
+        "controlId": "15",
+        "controlName": "ST-DZKDWTEU-CT",
+        "plannedName": "ST-DZKDWTEU-01",
+        "stage": "before-ui-create"
+      },
+      {
+        "run": "DZKDWTEU",
+        "panelId": "16",
+        "name": "ST-DZKDWTEU-01",
+        "controlId": "15",
+        "controlName": "ST-DZKDWTEU-CT",
+        "stage": "created"
+      },
+      {
+        "run": "DZKDWTEU",
+        "panelId": "16",
+        "after": {
+          "id": "16",
+          "name": "ST-DZKDWTEU-01",
+          "description": "ST DZKDWTEU mo ta da sua",
+          "active": false,
+          "domain": "CLINICAL",
+          "testCount": 0
+        },
+        "controlId": "15",
+        "control": {
+          "id": "15",
+          "name": "ST-DZKDWTEU-CT",
+          "description": "ST-DZKDWTEU-CT",
+          "active": false,
+          "domain": "CLINICAL",
+          "testCount": 0
+        },
+        "stage": "verified"
+      }
+    ],
+    "checks": {},
+    "evidence": [
+      "TC_S01_01-panel-found-in-list.png",
+      "TC_S01_01-panel-edited-after-reload.png"
+    ]
+  },
+  {
+    "caseId": "TC_S01_02",
+    "title": "TC_S01_02 thiếu tên bắt buộc thì báo lỗi và không tạo panel",
+    "file": "S01-test-catalog.spec.ts",
+    "line": 176,
+    "status": "passed",
+    "attempts": 1,
+    "durationMs": 5424,
+    "fixture": [
+      {
+        "run": "DZQT9WR9",
+        "description": "ST DZQT9WR9 khong ten",
+        "expected": "no panel created; name required"
+      }
+    ],
+    "checks": {
+      "blank-name-check.json": {
+        "status": 422
+      }
+    },
+    "evidence": [
+      "TC_S01_02-missing-panel-name.png"
+    ]
+  },
+  {
+    "caseId": "TC_S01_03",
+    "title": "TC_S01_03 Reception không đọc, sửa hay thêm được danh mục quản trị",
+    "file": "S01-test-catalog.spec.ts",
+    "line": 235,
+    "status": "passed",
+    "attempts": 1,
+    "durationMs": 9742,
+    "fixture": [
+      {
+        "run": "DZY737A4",
+        "controlId": "17",
+        "controlName": "ST-DZY737A4-CT",
+        "attemptedName": "ST-DZY737A4-03"
+      }
+    ],
+    "checks": {
+      "ui-observation.json": {
+        "deniedDialogVisible": true,
+        "adminMenuVisible": true
+      },
+      "authorization-check.json": {
+        "controlId": "17",
+        "read": 403,
+        "edit": 403,
+        "create": 403,
+        "attemptedName": "ST-DZY737A4-03"
+      }
+    },
+    "evidence": [
+      "TC_S01_03-reception-admin-url-denied.png"
+    ]
+  }
+]
