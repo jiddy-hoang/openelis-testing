@@ -1,0 +1,52 @@
+{
+  "commit": "554329c75d1b199dd44fa019cc2b77a782a3624e",
+  "command": "mvn -Dtest=U05IsModifiedTest,U06IsCriticalTest -Djacoco.append=false -DskipTests=false -Dmaven.test.skip=false test jacoco:report",
+  "cases": {
+    "org.openelisglobal.resultvalidation.util.U05IsModifiedTest": 12,
+    "org.openelisglobal.resultvalidation.util.U06IsCriticalTest": 15
+  },
+  "isModified": {
+    "INSTRUCTION": [
+      17,
+      0
+    ],
+    "BRANCH": [
+      4,
+      0
+    ],
+    "LINE": [
+      5,
+      0
+    ],
+    "COMPLEXITY": [
+      3,
+      0
+    ],
+    "METHOD": [
+      1,
+      0
+    ]
+  },
+  "isCritical": {
+    "INSTRUCTION": [
+      38,
+      0
+    ],
+    "BRANCH": [
+      14,
+      0
+    ],
+    "LINE": [
+      5,
+      0
+    ],
+    "COMPLEXITY": [
+      8,
+      0
+    ],
+    "METHOD": [
+      1,
+      0
+    ]
+  }
+}
