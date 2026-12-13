@@ -155,4 +155,8 @@ thành một lượt chạy chung.
 
 ### US02 – Quản lý tài khoản
 
-Chạy `python team/system/run.py --story US02` sau khi khai báo ST_ADMIN_USER và ST_ADMIN_PASSWORD của quản trị viên mặc định trên bản thử local. Không lưu mật khẩu vào Git. Ba ca nghiệp vụ dùng quản trị viên, hai ca phân quyền dùng phiên riêng của Results và User Account Administrator. API chỉ chuẩn bị dữ liệu thử hoặc đối chiếu kết quả. Không cấp quyền bổ sung cho tài khoản hạn chế.
+Chạy `python team/system/run.py --story US02` sau khi khai báo ST_ADMIN_USER và
+ST_ADMIN_PASSWORD của quản trị viên mặc định trên bản thử local. Không lưu mật
+khẩu vào Git. Ba ca nghiệp vụ dùng quản trị viên, hai ca phân quyền dùng phiên
+riêng của Results và User Account Administrator. API chỉ chuẩn bị dữ liệu thử
+hoặc đối chiếu kết quả. Không cấp quyền bổ sung cho tài khoản hạn chế.
