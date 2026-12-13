@@ -1,3 +1,8 @@
+import {
+  generatePatientReport,
+  openValidation,
+  releaseOneThroughUI,
+} from "../support/revalidation";
 import { test, expect, type Page } from "@playwright/test";
 import { evidence, loginAs, rolePage } from "../support/ui";
 import { recordFixture } from "../support/orders";
@@ -117,7 +122,7 @@ test.describe("US04 nhập và lưu kết quả @uyen", () => {
     });
   });
 
-  test("TC_S04_03 Results không sửa được kết quả đã duyệt, giá trị và trạng thái cũ giữ nguyên", async ({
+  test("TC_S04_03 Kết quả sửa từ 15 thành 20 chỉ xuất hiện trên báo cáo sau khi duyệt lại", async ({
     page,
     browser,
   }, info) => {
@@ -141,42 +146,81 @@ test.describe("US04 nhập và lưu kết quả @uyen", () => {
     });
     await evidence(page, info, "final-result-before-edit");
 
-    // Tested action: try to change the official value to 20 as the ordinary Results role.
-    const edit = finalRow.getByRole("button", { name: "Edit", exact: true });
-    let attempted = false;
-    if ((await edit.count()) > 0) {
-      await edit.click();
-      if ((await resultInput(page).count()) > 0) {
-        await resultInput(page).fill("20");
-        const posted = page.waitForResponse(
-          (r) =>
-            r.url().includes("/rest/results-entry/analysis/") &&
-            r.request().method() === "POST",
-        );
-        await finalRow
-          .getByRole("button", { name: "Save", exact: true })
-          .click();
-        const response = await posted;
-        attempted = true;
-        await info.attach("edit-attempt.json", {
-          body: JSON.stringify({ status: response.status() }),
-          contentType: "application/json",
-        });
-      }
+    await finalRow.getByRole("button", { name: "Edit", exact: true }).click();
+    await resultInput(page).fill("20");
+    const [saved] = await Promise.all([
+      page.waitForResponse(
+        (r) =>
+          r
+            .url()
+            .includes(
+              "/rest/results-entry/analysis/" + before.analysisId + "/result",
+            ) && r.request().method() === "POST",
+      ),
+      finalRow.getByRole("button", { name: "Save", exact: true }).click(),
+    ]);
+    expect(saved.status()).toBe(200);
+    const checkResult = async (status: string) => {
+      const row = await openResultRow(page, fx.labNumber);
+      await expect(row).toContainText("20.00");
+      await expect(row).toContainText(status);
+      const stored = await readWorklistRow(page, fx.labNumber);
+      expect(stored.analysisId).toBe(before.analysisId);
+      expect(Number(stored.rawResultValue)).toBe(20);
+      return stored.analysisStatusId;
+    };
+    const pending = await checkResult(TECH_ACCEPTED);
+    expect(pending).not.toBe(before.analysisStatusId);
+    await evidence(page, info, "pending-after-edit");
+    const reports = await rolePage(browser, "reports");
+    const validator = await rolePage(browser, "validation");
+    try {
+      await openValidation(validator.page, fx.labNumber);
+      const item = validator.page
+        .getByRole("row")
+        .filter({ hasText: fx.labNumber });
+      await expect(item).toContainText("20.00");
+      await evidence(validator.page, info, "awaiting-review");
+      const first = await generatePatientReport(
+        reports.page,
+        info,
+        fx.labNumber,
+        "pending",
+      );
+      expect(first.text).toContain(fx.labNumber);
+      expect(first.text).toMatch(/Hemoglobin.{0,70}Awaiting validation/i);
+      expect(first.text).not.toMatch(/\b20\.00\b/);
+      const response = await releaseOneThroughUI(validator.page);
+      expect(response.status()).toBe(200);
+      await expect(item).toHaveCount(0);
+      expect(await checkResult(FINAL)).toBe(before.analysisStatusId);
+      await evidence(page, info, "final-after-review");
+      const last = await generatePatientReport(
+        reports.page,
+        info,
+        fx.labNumber,
+        "approved",
+      );
+      expect(last.text).toContain(fx.labNumber);
+      expect(last.text).toMatch(/Hemoglobin.{0,70}\b20\.00\b/i);
+      expect(last.text).not.toMatch(/Awaiting validation/i);
+      console.log(
+        "S04_REVIEW",
+        JSON.stringify({
+          lab: fx.labNumber,
+          analysis: before.analysisId,
+          initial: 15,
+          edited: 20,
+          pendingStatus: pending,
+          finalStatus: before.analysisStatusId,
+          reportBefore: "Awaiting validation",
+          reportAfter: "20.00",
+        }),
+      );
+    } finally {
+      await validator.context.close();
+      await reports.context.close();
     }
-    await info.attach("edit-attempt-reached-save.txt", {
-      body: String(attempted),
-      contentType: "text/plain",
-    });
-
-    // The official value and status must be exactly as they were.
-    const reopened = await openResultRow(page, fx.labNumber);
-    await evidence(page, info, "final-result-after-edit-attempt");
-    await expect(reopened).toContainText("15.00");
-    await expect(reopened).toContainText(FINAL);
-    const after = await readWorklistRow(page, fx.labNumber);
-    expect(Number(after.rawResultValue)).toBe(15);
-    expect(after.analysisStatusId).toBe(before.analysisStatusId);
   });
 
   test("TC_S04_04 Reception không mở được Results Entry", async ({
