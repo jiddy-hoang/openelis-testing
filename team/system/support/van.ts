@@ -355,7 +355,7 @@ export async function verifyBoundary(
   const before = await current();
   await openValidation(owner, labNumber);
   await expect(
-    owner.getByText(labNumber, { exact: true }).first(),
+    owner.getByRole("row").filter({ hasText: labNumber }).first(),
   ).toBeVisible();
   await evidence(owner, info, "owner-pending");
   if (mode === "results") {
@@ -373,7 +373,9 @@ export async function verifyBoundary(
       "There are no records to display",
     );
   }
-  await expect(restricted.getByText(labNumber, { exact: true })).toHaveCount(0);
+  await expect(
+    restricted.getByRole("row").filter({ hasText: labNumber }),
+  ).toHaveCount(0);
   await expect(
     restricted.getByRole("button", { name: "Validate & release", exact: true }),
   ).toHaveCount(0);

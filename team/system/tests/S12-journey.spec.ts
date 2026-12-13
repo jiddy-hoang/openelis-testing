@@ -119,7 +119,10 @@ test.describe("US12 hành trình Reception đến Reports @van", () => {
 
       // The correct hand-over completes the journey.
       await expect(
-        validation.page.getByText(order.labNumber, { exact: true }).first(),
+        validation.page
+          .getByRole("row")
+          .filter({ hasText: order.labNumber })
+          .first(),
       ).toBeVisible();
       const released = await releaseOneThroughUI(validation.page);
       expect(released.status(), (await released.text()).slice(0, 300)).toBe(
