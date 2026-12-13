@@ -1,0 +1,22 @@
+{
+  "stats": {
+    "startTime": "2026-12-13T07:21:10.427Z",
+    "duration": 16742.5,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": {
+    "TC_S04_04": {
+      "title": "TC_S04_04 Reception không mở được Results Entry",
+      "status": "passed",
+      "durationMs": 14817,
+      "source": "team/system/tests/S04-results-entry.spec.ts",
+      "sha256LF": "396aaa345c5c211f602397e04015ab17a527a5c2d0b62e2ba62954326d8c9b19",
+      "images": [
+        "TC_S04_04-restricted-ui.png"
+      ]
+    }
+  }
+}

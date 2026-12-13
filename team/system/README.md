@@ -88,18 +88,18 @@ chung. Test không đếm toàn DB hay dùng lại các hồ sơ từ lượt tr
 xác định đúng ID do chính lượt đó tạo và thống nhất cách hủy/dọn theo nghiệp vụ
 trước.
 
-## 3. Phần từng người cần làm tiếp
+## 3. Phân công System Test
 
 | Thành viên | User Story                           | Số tình huống nghiệp vụ |
 | ---------- | ------------------------------------ | ----------------------: |
 | Thuý       | US01, US03                           |                       7 |
-| Uyên       | US02, US04; phụ trách S00 dùng chung |              8 (+3 S00) |
+| Uyên       | US02, US04; phụ trách S00 dùng chung |              9 (+3 S00) |
 | Tùng       | US07, US08                           |                       7 |
 | Trung      | US09, US10, US11                     |                       9 |
 | Vân        | US05, US06, US12                     |                      11 |
 
-US03 và S00 đã có script mẫu; các US còn lại thành viên tự viết. Nhận đủ 45 tình
-huống trong thiết kế không có nghĩa đã có 45 tình huống Pass.
+Có 43 tình huống nghiệp vụ và 3 tình huống chung S00, tổng cộng 46. S00 chạy 13
+lượt do kiểm tra đăng nhập với 11 vai trò. Toàn bộ gồm 56 lượt.
 
 1. Đọc US và Expected trong Docs; xác định dữ liệu đầu vào, kết quả cuối, tài
    khoản đúng quyền và tài khoản đối chứng. Chốt căn cứ Expected trước khi xem
@@ -153,6 +153,18 @@ Chỉ đưa bản tóm tắt đã rà bí mật và minh chứng cần thiết v
 chạy suite nhóm trên cùng commit/môi trường; không cộng các log khác phiên bản
 thành một lượt chạy chung.
 
+### US02 – Quản lý tài khoản
+
+Chạy `python team/system/run.py --story US02` sau khi khai báo ST_ADMIN_USER và
+ST_ADMIN_PASSWORD của quản trị viên mặc định trên bản thử local. Không lưu mật
+khẩu vào Git. Ba ca nghiệp vụ dùng quản trị viên, hai ca phân quyền dùng phiên
+riêng của Results và User Account Administrator. API chỉ chuẩn bị dữ liệu thử
+hoặc đối chiếu kết quả. Không cấp quyền bổ sung cho tài khoản hạn chế.
+
 ### US07 – Audit Trail
 
-Khai báo ST_ADMIN_USER và ST_ADMIN_PASSWORD trong môi trường chạy bằng tài khoản quản trị của bản thử local trước khi chạy US07 hoặc toàn bộ phần Tùng. Không đưa mật khẩu hoặc trace vào Git. Chạy `python team/system/run.py --story US07`. Hai ca đầu kiểm tra tra cứu bằng quản trị viên, hai ca sau dùng riêng audit và results qua menu. Không cấp thêm quyền cho tài khoản hạn chế.
+Khai báo ST_ADMIN_USER và ST_ADMIN_PASSWORD trong môi trường chạy bằng tài khoản
+quản trị của bản thử local trước khi chạy US07 hoặc toàn bộ phần Tùng. Không đưa
+mật khẩu hoặc trace vào Git. Chạy `python team/system/run.py --story US07`. Hai
+ca đầu kiểm tra tra cứu bằng quản trị viên, hai ca sau dùng riêng audit và
+results qua menu. Không cấp thêm quyền cho tài khoản hạn chế.
