@@ -1,0 +1,35 @@
+{
+  "source_commit": "526d773a99a2ab406d10ca21f88629d6a2536d5c",
+  "source_dirty": false,
+  "suite": "Smoke",
+  "expected_classes": [
+    "TeamIntegrationEnvironmentSmokeTest"
+  ],
+  "iteration": 1,
+  "java": "openjdk version \"21.0.12.1\" 2026-08-18 LTS",
+  "docker_server": "29.8.2",
+  "postgres_image": "postgres:14.4@sha256:9ceb24f8c5f15c053d973a3610866f473690875dc13eb3282b45302189321040",
+  "recorded_at_utc": "2026-12-10T07:28:06.825841+00:00",
+  "status": "PASS",
+  "reports": [
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "class": "org.openelisglobal.team.integration.TeamIntegrationEnvironmentSmokeTest"
+    }
+  ],
+  "command_arguments": [
+    "-B",
+    "-s",
+    "team/integration/settings.xml",
+    "-Dtest=TeamIntegrationEnvironmentSmokeTest",
+    "-DfailIfNoTests=true",
+    "-Dsurefire.failIfNoSpecifiedTests=true",
+    "-DskipTests=false",
+    "-Dmaven.test.skip=false",
+    "test"
+  ],
+  "maven_exit_code": 0
+}
