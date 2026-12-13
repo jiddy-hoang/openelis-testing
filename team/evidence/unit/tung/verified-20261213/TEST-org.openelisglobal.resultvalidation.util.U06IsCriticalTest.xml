@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.openelisglobal.resultvalidation.util.U06IsCriticalTest" time="0.005" tests="15" errors="0" skipped="0" failures="0">
+  <testcase name="testEqualToHighCritical" classname="org.openelisglobal.resultvalidation.util.U06IsCriticalTest" time="0.0" />
+  <testcase name="TC_U06_15_bothLimits_value20_001" classname="org.openelisglobal.resultvalidation.util.U06IsCriticalTest" time="0.0" />
+  <testcase name="TC_U06_14_bothLimits_value19_999" classname="org.openelisglobal.resultvalidation.util.U06IsCriticalTest" time="0.0" />
+  <testcase name="TC_U06_13_bothLimits_value10_001" classname="org.openelisglobal.resultvalidation.util.U06IsCriticalTest" time="0.0" />
+  <testcase name="testAboveHighCritical" classname="org.openelisglobal.resultvalidation.util.U06IsCriticalTest" time="0.0" />
+  <testcase name="testNoFiniteCriticalLimits" classname="org.openelisglobal.resultvalidation.util.U06IsCriticalTest" time="0.0" />
+  <testcase name="testBelowBothCriticalLimits" classname="org.openelisglobal.resultvalidation.util.U06IsCriticalTest" time="0.0" />
+  <testcase name="testAboveBothCriticalLimits" classname="org.openelisglobal.resultvalidation.util.U06IsCriticalTest" time="0.0" />
+  <testcase name="testAboveLowCritical" classname="org.openelisglobal.resultvalidation.util.U06IsCriticalTest" time="0.0" />
+  <testcase name="TC_U06_12_bothLimits_value9_999" classname="org.openelisglobal.resultvalidation.util.U06IsCriticalTest" time="0.0" />
+  <testcase name="testBelowHighCritical" classname="org.openelisglobal.resultvalidation.util.U06IsCriticalTest" time="0.0" />
+  <testcase name="testEqualToLowCritical" classname="org.openelisglobal.resultvalidation.util.U06IsCriticalTest" time="0.0" />
+  <testcase name="testWithinCriticalRange" classname="org.openelisglobal.resultvalidation.util.U06IsCriticalTest" time="0.0" />
+  <testcase name="testBelowLowCritical" classname="org.openelisglobal.resultvalidation.util.U06IsCriticalTest" time="0.0" />
+  <testcase name="testNullLimit" classname="org.openelisglobal.resultvalidation.util.U06IsCriticalTest" time="0.0" />
+</testsuite>
