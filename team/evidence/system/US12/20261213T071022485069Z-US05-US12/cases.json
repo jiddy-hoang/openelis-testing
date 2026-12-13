@@ -1,0 +1,45 @@
+{
+  "TC_S12_01": {
+    "status": "passed",
+    "durationMs": 25134,
+    "test": "TC_S12_01 một mẫu đi hết Reception, Results, Validation, Reports",
+    "evidence": [
+      "TC_S12_01-validation-released.png",
+      "TC_S12_01-journey-ReportPrint.pdf"
+    ],
+    "journey-pdf-text.txt": {
+      "pending": false,
+      "value14.8": true
+    }
+  },
+  "TC_S12_02": {
+    "status": "passed",
+    "durationMs": 26442,
+    "test": "TC_S12_02 chuyển giao sai quyền bị chặn, hành trình đúng quyền vẫn xong",
+    "evidence": [
+      "TC_S12_02-owner-pending.png",
+      "TC_S12_02-restricted-ui.png",
+      "TC_S12_02-before-release-ReportPrint.pdf",
+      "TC_S12_02-released-by-validation.png",
+      "TC_S12_02-after-release-ReportPrint.pdf"
+    ],
+    "check": {
+      "mode": "results",
+      "labNumber": "DEV01260000000000091",
+      "analysisId": "31",
+      "observation": "Access Denied",
+      "pendingBefore": 1,
+      "pendingAfter": 1,
+      "sameValue": true,
+      "sameVersion": true
+    },
+    "before-release-pdf-text.txt": {
+      "pending": true,
+      "value14.8": false
+    },
+    "after-release-pdf-text.txt": {
+      "pending": false,
+      "value14.8": true
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "TC_S05_01": {
+    "status": "passed",
+    "durationMs": 26467,
+    "test": "TC_S05_01 duyệt riêng một kết quả hợp lệ",
+    "evidence": [
+      "TC_S05_01-before-release.png",
+      "TC_S05_01-after-release.png"
+    ]
+  },
+  "TC_S05_02": {
+    "status": "passed",
+    "durationMs": 25704,
+    "test": "TC_S05_02 duyệt hàng loạt chỉ nhóm Clear, nhóm bị chặn vẫn chờ",
+    "evidence": [
+      "TC_S05_02-bulk-modal.png"
+    ]
+  },
+  "TC_S05_03": {
+    "status": "passed",
+    "durationMs": 18441,
+    "test": "TC_S05_03 dữ liệu đã đổi sau khi tải trang bị từ chối (stale)",
+    "evidence": []
+  },
+  "TC_S05_04": {
+    "status": "passed",
+    "durationMs": 18439,
+    "test": "TC_S05_04 Results không được duyệt kết quả",
+    "evidence": [
+      "TC_S05_04-owner-pending.png",
+      "TC_S05_04-restricted-ui.png"
+    ],
+    "check": {
+      "mode": "results",
+      "labNumber": "DEV01260000000000088",
+      "analysisId": "28",
+      "observation": "Access Denied",
+      "pendingBefore": 1,
+      "pendingAfter": 1,
+      "sameValue": true,
+      "sameVersion": true
+    }
+  },
+  "TC_S05_05": {
+    "status": "passed",
+    "durationMs": 17874,
+    "test": "TC_S05_05 Validation của lab unit khác không thấy và không duyệt được",
+    "evidence": [
+      "TC_S05_05-owner-pending.png",
+      "TC_S05_05-restricted-ui.png"
+    ],
+    "check": {
+      "mode": "other-lab",
+      "labNumber": "DEV01260000000000089",
+      "analysisId": "29",
+      "observation": "No Results found to be validated",
+      "pendingBefore": 1,
+      "pendingAfter": 1,
+      "sameValue": true,
+      "sameVersion": true
+    }
+  }
+}
