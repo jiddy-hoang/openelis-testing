@@ -1,0 +1,9 @@
+{
+  "step": "Results -> Validation",
+  "status": 200,
+  "url": "/api/OpenELIS-Global/rest/AccessionValidation/analysis/40/release",
+  "contentType": "application/json;charset=UTF-8",
+  "body": "{\"analysisId\":\"40\",\"outcome\":\"released\"}",
+  "analysisId": "40",
+  "awaitingValidationAfterAttempt": 0
+}

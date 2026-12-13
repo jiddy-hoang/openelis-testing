@@ -1,0 +1,54 @@
+<testsuites id="" name="" tests="4" failures="0" skipped="0" errors="0" time="80.078948">
+<testsuite name="S06-reports.spec.ts" timestamp="2026-12-12T19:44:47.126Z" hostname="team-system" tests="4" failures="0" skipped="0" time="79.088" errors="0">
+<testcase name="US06 Reports xuất báo cáo kết quả @van › TC_S06_01 xuất báo cáo cho mẫu đã duyệt đúng nội dung" classname="S06-reports.spec.ts" time="24.55">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S06-reports-US06-Reports-x-df893--mẫu-đã-duyệt-đúng-nội-dung-team-system\attachments\prepared-order-json-b0ff607de1c22569847d2cbe9c1d6eb0726e19e4.json]]
+
+[[ATTACHMENT|test-results\S06-reports-US06-Reports-x-df893--mẫu-đã-duyệt-đúng-nội-dung-team-system\attachments\samples-prepared-22c3cfea57d16d40541c7f5a9b64645f7b51509c.png]]
+
+[[ATTACHMENT|test-results\S06-reports-US06-Reports-x-df893--mẫu-đã-duyệt-đúng-nội-dung-team-system\attachments\validated-ReportPrint-pdf-080ea5a9ec9963d82e18e800d319c0e73e551f85.pdf]]
+
+[[ATTACHMENT|test-results\S06-reports-US06-Reports-x-df893--mẫu-đã-duyệt-đúng-nội-dung-team-system\attachments\report-page-after-generate-4feb2b1295f18082e53f0d6d39082b8163f5777a.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="US06 Reports xuất báo cáo kết quả @van › TC_S06_02 mã mẫu không tồn tại không tạo báo cáo kết quả" classname="S06-reports.spec.ts" time="11.733">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S06-reports-US06-Reports-x-5e2e9-i-không-tạo-báo-cáo-kết-quả-team-system\attachments\missing-ReportPrint-pdf-9e8c569cc28b8c25f7474ccdcfa5142457e69c08.pdf]]
+
+[[ATTACHMENT|test-results\S06-reports-US06-Reports-x-5e2e9-i-không-tạo-báo-cáo-kết-quả-team-system\attachments\report-for-missing-order-4d5a43aa04c01c500a8199bbd1fd2a6da5f7ec2b.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="US06 Reports xuất báo cáo kết quả @van › TC_S06_03 mẫu chưa duyệt không để lộ kết quả trong báo cáo" classname="S06-reports.spec.ts" time="19.374">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S06-reports-US06-Reports-x-15a19-để-lộ-kết-quả-trong-báo-cáo-team-system\attachments\prepared-order-json-8b5a3443bfcc3cd45dcf72b90beba29608d4c9eb.json]]
+
+[[ATTACHMENT|test-results\S06-reports-US06-Reports-x-15a19-để-lộ-kết-quả-trong-báo-cáo-team-system\attachments\samples-prepared-d1af4028850aace12e2f8f2a165e8bb0091f2447.png]]
+
+[[ATTACHMENT|test-results\S06-reports-US06-Reports-x-15a19-để-lộ-kết-quả-trong-báo-cáo-team-system\attachments\unvalidated-ReportPrint-pdf-5629d35f150d8bf82b6f69ec627c6ecaab3877fe.pdf]]
+
+[[ATTACHMENT|test-results\S06-reports-US06-Reports-x-15a19-để-lộ-kết-quả-trong-báo-cáo-team-system\attachments\report-for-unvalidated-a880932b81cb2658a61d1d29ad5f36548428513f.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="US06 Reports xuất báo cáo kết quả @van › TC_S06_04 tài khoản quản trị người dùng không được mở báo cáo" classname="S06-reports.spec.ts" time="23.431">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S06-reports-US06-Reports-x-4bf48--dùng-không-được-mở-báo-cáo-team-system\attachments\prepared-order-json-4aef3bc14aa43cde6d0ee5b414fbd0eaf2212b0e.json]]
+
+[[ATTACHMENT|test-results\S06-reports-US06-Reports-x-4bf48--dùng-không-được-mở-báo-cáo-team-system\attachments\samples-prepared-bc2a19ab25f45e3c0b33a2ad85c6120edbffc740.png]]
+
+[[ATTACHMENT|test-results\S06-reports-US06-Reports-x-4bf48--dùng-không-được-mở-báo-cáo-team-system\attachments\control-ReportPrint-pdf-a388a2d01d1d7eea231d961bf5fc51a7cbe8afeb.pdf]]
+
+[[ATTACHMENT|test-results\S06-reports-US06-Reports-x-4bf48--dùng-không-được-mở-báo-cáo-team-system\attachments\users-report-page-74f520b516694b5d065e702c00ba94df5667ce06.png]]
+
+[[ATTACHMENT|test-results\S06-reports-US06-Reports-x-4bf48--dùng-không-được-mở-báo-cáo-team-system\attachments\authorization-check-json-2773b20bbbc2e2778a6be5c18cf07510e63a9cb1.json]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

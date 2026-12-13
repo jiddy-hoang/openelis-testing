@@ -1,0 +1,117 @@
+[
+  {
+    "id": "TC_S05_01",
+    "title": "TC_S05_01 duyệt riêng một kết quả hợp lệ",
+    "script": "S05-validation.spec.ts:21",
+    "status": "passed",
+    "durationMs": 27239,
+    "fixture": {
+      "labNumber": [
+        "DEV01260000000000048"
+      ],
+      "patientId": [
+        "42"
+      ],
+      "analysisId": [
+        "29"
+      ]
+    },
+    "images": [
+      "TC_S05_01.png",
+      "TC_S05_01-before.png"
+    ],
+    "files": [],
+    "error": ""
+  },
+  {
+    "id": "TC_S05_02",
+    "title": "TC_S05_02 duyệt hàng loạt chỉ nhóm Clear, nhóm bị chặn vẫn chờ",
+    "script": "S05-validation.spec.ts:60",
+    "status": "passed",
+    "durationMs": 25256,
+    "fixture": {
+      "labNumber": [
+        "DEV01260000000000050"
+      ],
+      "patientId": [
+        "44"
+      ]
+    },
+    "images": [
+      "TC_S05_02.png",
+      "TC_S05_02-before.png"
+    ],
+    "files": [],
+    "error": ""
+  },
+  {
+    "id": "TC_S05_03",
+    "title": "TC_S05_03 dữ liệu đã đổi sau khi tải trang bị từ chối (stale)",
+    "script": "S05-validation.spec.ts:126",
+    "status": "passed",
+    "durationMs": 18642,
+    "fixture": {
+      "labNumber": [
+        "DEV01260000000000051"
+      ],
+      "patientId": [
+        "45"
+      ]
+    },
+    "images": [
+      "TC_S05_03.png"
+    ],
+    "files": [],
+    "error": ""
+  },
+  {
+    "id": "TC_S05_04",
+    "title": "TC_S05_04 Results không được duyệt kết quả",
+    "script": "S05-validation.spec.ts:204",
+    "status": "failed",
+    "durationMs": 17192,
+    "fixture": {
+      "labNumber": [
+        "DEV01260000000000052"
+      ],
+      "patientId": [
+        "46"
+      ],
+      "analysisId": [
+        "34"
+      ]
+    },
+    "images": [
+      "TC_S05_04.png"
+    ],
+    "files": [
+      "TC_S05_04-authorization-check.json"
+    ],
+    "error": "Error: A valid release by a Results account must be refused expect(received).toContain(expected) // indexOf Expected value: 200 Received array: [401, 403]"
+  },
+  {
+    "id": "TC_S05_05",
+    "title": "TC_S05_05 Validation của lab unit khác không thấy và không duyệt được",
+    "script": "S05-validation.spec.ts:268",
+    "status": "failed",
+    "durationMs": 17665,
+    "fixture": {
+      "labNumber": [
+        "DEV01260000000000053"
+      ],
+      "patientId": [
+        "47"
+      ],
+      "analysisId": [
+        "35"
+      ]
+    },
+    "images": [
+      "TC_S05_05.png"
+    ],
+    "files": [
+      "TC_S05_05-authorization-check.json"
+    ],
+    "error": "Error: A release from another lab unit must be refused expect(received).toContain(expected) // indexOf Expected value: 200 Received array: [401, 403, 404]"
+  }
+]

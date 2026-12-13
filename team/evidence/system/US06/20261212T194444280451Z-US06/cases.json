@@ -1,0 +1,84 @@
+[
+  {
+    "id": "TC_S06_01",
+    "title": "TC_S06_01 xuất báo cáo cho mẫu đã duyệt đúng nội dung",
+    "script": "S06-reports.spec.ts:20",
+    "status": "passed",
+    "durationMs": 24550,
+    "fixture": {
+      "labNumber": [
+        "DEV01260000000000054"
+      ],
+      "patientId": [
+        "48"
+      ]
+    },
+    "images": [
+      "TC_S06_01.png"
+    ],
+    "files": [
+      "TC_S06_01-validated-ReportPrint_pdf.pdf"
+    ],
+    "error": ""
+  },
+  {
+    "id": "TC_S06_02",
+    "title": "TC_S06_02 mã mẫu không tồn tại không tạo báo cáo kết quả",
+    "script": "S06-reports.spec.ts:53",
+    "status": "passed",
+    "durationMs": 11733,
+    "fixture": {},
+    "images": [
+      "TC_S06_02.png"
+    ],
+    "files": [
+      "TC_S06_02-missing-ReportPrint_pdf.pdf"
+    ],
+    "error": ""
+  },
+  {
+    "id": "TC_S06_03",
+    "title": "TC_S06_03 mẫu chưa duyệt không để lộ kết quả trong báo cáo",
+    "script": "S06-reports.spec.ts:84",
+    "status": "passed",
+    "durationMs": 19374,
+    "fixture": {
+      "labNumber": [
+        "DEV01260000000000056"
+      ],
+      "patientId": [
+        "49"
+      ]
+    },
+    "images": [
+      "TC_S06_03.png"
+    ],
+    "files": [
+      "TC_S06_03-unvalidated-ReportPrint_pdf.pdf"
+    ],
+    "error": ""
+  },
+  {
+    "id": "TC_S06_04",
+    "title": "TC_S06_04 tài khoản quản trị người dùng không được mở báo cáo",
+    "script": "S06-reports.spec.ts:112",
+    "status": "passed",
+    "durationMs": 23431,
+    "fixture": {
+      "labNumber": [
+        "DEV01260000000000057"
+      ],
+      "patientId": [
+        "50"
+      ]
+    },
+    "images": [
+      "TC_S06_04.png"
+    ],
+    "files": [
+      "TC_S06_04-control-ReportPrint_pdf.pdf",
+      "TC_S06_04-authorization-check.json"
+    ],
+    "error": ""
+  }
+]
