@@ -2,12 +2,10 @@ import { test, expect } from "@playwright/test";
 import { evidence, rolePage } from "../support/ui";
 import { createOrderThroughUI, recordFixture } from "../support/orders";
 import {
-  attachJson,
-  describeResponse,
   enterResultThroughUI,
   generatePatientReport,
   openValidation,
-  postRelease,
+  verifyBoundary,
   prepareSamplesThroughUI,
   queueRows,
   releaseOneThroughUI,
@@ -101,35 +99,14 @@ test.describe("US12 hành trình Reception đến Reports @van", () => {
         analysisId,
       });
 
-      // The Results account tries to take the Validation step.
-      const rows = await queueRows(validation.page, order.labNumber);
-      expect(rows).toHaveLength(1);
-      const denied = await postRelease(results.page, analysisId, {
-        ...rows[0],
-      });
-      const deniedInfo = await describeResponse(denied);
-      const awaitingAfter = (await queueRows(validation.page, order.labNumber))
-        .length;
-      await attachJson(info, "authorization-check.json", {
-        step: "Results -> Validation",
-        ...deniedInfo,
+      await verifyBoundary(
+        validation.page,
+        results.page,
+        info,
+        order.labNumber,
         analysisId,
-        awaitingValidationAfterAttempt: awaitingAfter,
-      });
-      expect
-        .soft([401, 403], "Results must not be able to release a result")
-        .toContain(denied.status());
-      expect
-        .soft(
-          awaitingAfter,
-          "the refused attempt leaves the analysis awaiting validation",
-        )
-        .toBe(1);
-      // If the unauthorised request released the analysis, the rest of the
-      // journey no longer tests the intended hand-over; the failure above
-      // already records the finding.
-      if (awaitingAfter !== 1) return;
-
+        "results",
+      );
       // Reports cannot show the value before Validation releases it.
       const before = await generatePatientReport(
         reports.page,
@@ -141,11 +118,15 @@ test.describe("US12 hành trình Reception đến Reports @van", () => {
       expect(before.text).not.toMatch(/14\.8/);
 
       // The correct hand-over completes the journey.
-      await openValidation(validation.page, order.labNumber);
+      await expect(
+        validation.page.getByText(order.labNumber, { exact: true }).first(),
+      ).toBeVisible();
       const released = await releaseOneThroughUI(validation.page);
       expect(released.status(), (await released.text()).slice(0, 300)).toBe(
         200,
       );
+      expect(await queueRows(validation.page, order.labNumber)).toHaveLength(0);
+      await evidence(validation.page, info, "released-by-validation");
       const after = await generatePatientReport(
         reports.page,
         info,

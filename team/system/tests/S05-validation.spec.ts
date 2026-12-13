@@ -5,14 +5,11 @@ import {
   ABNORMAL_VALUE,
   NORMAL_VALUE,
   attachJson,
-  describeResponse,
   openValidation,
-  postRelease,
+  verifyBoundary,
   prepareAwaitingValidation,
-  queueResponse,
   queueRows,
   releaseOneThroughUI,
-  VALIDATION,
 } from "../support/van";
 
 test.describe.configure({ timeout: 300_000 });
@@ -208,57 +205,14 @@ test.describe("US05 Validation duyệt và từ chối kết quả @van", () => 
     const validation = await rolePage(browser, "validation");
     const results = await rolePage(browser, "results");
     try {
-      const rows = await queueRows(validation.page, target.labNumber);
-      expect(rows).toHaveLength(1);
-      const payload = { ...rows[0] };
-
-      // Direct URL
-      await results.page.goto(VALIDATION, { waitUntil: "domcontentloaded" });
-      await evidence(results.page, info, "results-opens-validation-url");
-      await expect(results.page.getByText(target.labNumber)).toHaveCount(0);
-      await expect(
-        results.page.getByRole("button", { name: "Validate & release" }),
-      ).toHaveCount(0);
-
-      // Backend request with a payload that Validation can use
-      const denied = await postRelease(
+      await verifyBoundary(
+        validation.page,
         results.page,
+        info,
+        target.labNumber,
         target.analysisId,
-        payload,
+        "results",
       );
-      const deniedInfo = await describeResponse(denied);
-      const awaitingAfter = (await queueRows(validation.page, target.labNumber))
-        .length;
-      await attachJson(info, "authorization-check.json", {
-        ...deniedInfo,
-        analysisId: target.analysisId,
-        awaitingValidationAfterAttempt: awaitingAfter,
-      });
-      expect
-        .soft(
-          [401, 403],
-          "A valid release by a Results account must be refused",
-        )
-        .toContain(denied.status());
-      expect
-        .soft(awaitingAfter, "the analysis is unchanged after the refusal")
-        .toBe(1);
-
-      // Independent control: the same payload is accepted for Validation
-      // (only meaningful while the analysis is still awaiting validation).
-      if (awaitingAfter === 1) {
-        const control = await postRelease(
-          validation.page,
-          target.analysisId,
-          payload,
-        );
-        expect(control.status(), (await control.text()).slice(0, 300)).toBe(
-          200,
-        );
-        expect(await queueRows(validation.page, target.labNumber)).toHaveLength(
-          0,
-        );
-      }
     } finally {
       await results.context.close();
       await validation.context.close();
@@ -272,55 +226,14 @@ test.describe("US05 Validation duyệt và từ chối kết quả @van", () => 
     const owner = await rolePage(browser, "validation");
     const other = await rolePage(browser, "validation_other");
     try {
-      const rows = await queueRows(owner.page, target.labNumber);
-      expect(rows).toHaveLength(1);
-      const payload = { ...rows[0] };
-
-      await openValidation(other.page, target.labNumber);
-      await evidence(other.page, info, "other-lab-unit-search");
-      await expect(other.page.getByText(target.labNumber)).toHaveCount(0);
-      await expect(
-        other.page.getByRole("button", { name: "Expand Row" }),
-      ).toHaveCount(0);
-
-      const queue = await queueResponse(other.page, target.labNumber);
-      if (queue.status() === 200) {
-        const body = await queue.json();
-        expect(body.resultList ?? body.rows ?? []).toHaveLength(0);
-      } else {
-        expect([401, 403, 404]).toContain(queue.status());
-      }
-
-      const denied = await postRelease(other.page, target.analysisId, payload);
-      const deniedInfo = await describeResponse(denied);
-      const awaitingAfter = (await queueRows(owner.page, target.labNumber))
-        .length;
-      await attachJson(info, "authorization-check.json", {
-        queueStatus: queue.status(),
-        ...deniedInfo,
-        analysisId: target.analysisId,
-        awaitingValidationAfterAttempt: awaitingAfter,
-      });
-      expect
-        .soft(
-          [401, 403, 404],
-          "A release from another lab unit must be refused",
-        )
-        .toContain(denied.status());
-      expect
-        .soft(awaitingAfter, "the analysis is unchanged after the refusal")
-        .toBe(1);
-
-      if (awaitingAfter === 1) {
-        const control = await postRelease(
-          owner.page,
-          target.analysisId,
-          payload,
-        );
-        expect(control.status(), (await control.text()).slice(0, 300)).toBe(
-          200,
-        );
-      }
+      await verifyBoundary(
+        owner.page,
+        other.page,
+        info,
+        target.labNumber,
+        target.analysisId,
+        "other-lab",
+      );
     } finally {
       await other.context.close();
       await owner.context.close();

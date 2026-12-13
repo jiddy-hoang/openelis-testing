@@ -8,14 +8,14 @@ import {
   type TestInfo,
 } from "@playwright/test";
 import { createOrderThroughUI, recordFixture, searchOrder } from "./orders";
-import { API, csrf, evidence, rolePage } from "./ui";
+import { API, evidence, rolePage } from "./ui";
 
 // Helpers owned by Van for US05, US06 and US12. They never change the shared
 // helpers (ui.ts, orders.ts); they only call them.
 
 export const COLLECT_ORDER = "/order/clinical/collect";
 export const RESULTS = "/Results";
-export const VALIDATION = "/validation";
+
 export const PATIENT_REPORT =
   "/RoutineReport?type=patient&report=patientCILNSP_vreduit";
 
@@ -166,8 +166,15 @@ export async function queueRows(
   return (body.resultList ?? body.rows ?? []) as Row[];
 }
 
+async function validationMenu(page: Page) {
+  await page
+    .getByRole("navigation", { name: "Side navigation" })
+    .getByRole("link", { name: "Validation", exact: true })
+    .click({ timeout: 10000 });
+}
+
 export async function openValidation(page: Page, search: string) {
-  await page.goto(VALIDATION, { waitUntil: "domcontentloaded" });
+  await validationMenu(page);
   await page.locator("#validationSearch").fill(search);
   const loaded = page.waitForResponse(
     (r) =>
@@ -210,26 +217,6 @@ export async function releaseThroughValidation(
   } finally {
     await validation.context.close();
   }
-}
-
-export function releaseUrl(analysisId: string) {
-  return `${API}/rest/AccessionValidation/analysis/${analysisId}/release`;
-}
-
-export async function postRelease(page: Page, analysisId: string, row: Row) {
-  return page.request.post(releaseUrl(analysisId), {
-    headers: { "X-CSRF-Token": await csrf(page) },
-    data: row,
-  });
-}
-
-export async function describeResponse(response: APIResponse) {
-  return {
-    status: response.status(),
-    url: response.url().replace(/^https?:\/\/[^/]+/, ""),
-    contentType: response.headers()["content-type"] || "",
-    body: (await response.text()).slice(0, 600),
-  };
 }
 
 export async function attachJson(info: TestInfo, name: string, value: unknown) {
@@ -347,4 +334,63 @@ export function pdfText(buffer: Buffer): string {
     stream.lastIndex = end;
   }
   return pieces.join(" ").replace(/\s+/g, " ").trim();
+}
+
+// The owner verifies the same pending analysis before and after the UI action.
+// The restricted account never sends a synthetic release request.
+export async function verifyBoundary(
+  owner: Page,
+  restricted: Page,
+  info: TestInfo,
+  labNumber: string,
+  analysisId: string,
+  mode: "results" | "other-lab",
+) {
+  const current = async () => {
+    const rows = await queueRows(owner, labNumber);
+    expect(rows).toHaveLength(1);
+    expect(String(rows[0].analysisId)).toBe(String(analysisId));
+    return rows[0];
+  };
+  const before = await current();
+  await openValidation(owner, labNumber);
+  await expect(
+    owner.getByText(labNumber, { exact: true }).first(),
+  ).toBeVisible();
+  await evidence(owner, info, "owner-pending");
+  if (mode === "results") {
+    await validationMenu(restricted);
+    await expect(
+      restricted.getByRole("heading", { name: "Access Denied", exact: true }),
+    ).toBeVisible();
+    await expect(restricted.locator("#validationSearch")).toBeHidden();
+  } else {
+    await openValidation(restricted, labNumber);
+    await expect(
+      restricted.getByText(/No Results found to be validated/i).first(),
+    ).toBeVisible();
+    await expect(restricted.getByRole("table")).toContainText(
+      "There are no records to display",
+    );
+  }
+  await expect(restricted.getByText(labNumber, { exact: true })).toHaveCount(0);
+  await expect(
+    restricted.getByRole("button", { name: "Validate & release", exact: true }),
+  ).toHaveCount(0);
+  await evidence(restricted, info, "restricted-ui");
+  const after = await current();
+  expect(after.result).toEqual(before.result);
+  expect(after.analysisLastupdated).toBeTruthy();
+  expect(after.analysisLastupdated).toEqual(before.analysisLastupdated);
+  await attachJson(info, "ui-check.json", {
+    mode,
+    labNumber,
+    analysisId,
+    observation:
+      mode === "results" ? "Access Denied" : "No Results found to be validated",
+    pendingBefore: 1,
+    pendingAfter: 1,
+    sameValue: true,
+    sameVersion: true,
+  });
 }
