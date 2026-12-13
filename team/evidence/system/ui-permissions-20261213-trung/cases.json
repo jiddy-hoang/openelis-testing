@@ -1,0 +1,43 @@
+{
+  "stats": {
+    "startTime": "2026-12-13T07:21:58.239Z",
+    "duration": 51860.805,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": {
+    "TC_S09_03": {
+      "title": "TC_S09_03 Cytopathologist không có quyền Pathology không đọc được ca",
+      "status": "passed",
+      "durationMs": 13232,
+      "source": "team/system/tests/S09-pathology-case.spec.ts",
+      "sha256LF": "b15561ea31b92f5b4056b7143fe94e30d9beb9404c0ada8c9b62da4abb9cf3c2",
+      "images": [
+        "TC_S09_03-restricted-ui.png"
+      ]
+    },
+    "TC_S10_03": {
+      "title": "TC_S10_03 Pathologist không có quyền Cytology không đọc được ca",
+      "status": "passed",
+      "durationMs": 13578,
+      "source": "team/system/tests/S10-cytology-case.spec.ts",
+      "sha256LF": "a7d73457117ad4dcd85f289927da1e163cf46c8795dfa304560ff6db96fe67da",
+      "images": [
+        "TC_S10_03-restricted-ui.png"
+      ]
+    },
+    "TC_S11_03": {
+      "title": "TC_S11_03 User Account Administrator không đọc/sửa được dữ liệu CAPA",
+      "status": "passed",
+      "durationMs": 23430,
+      "source": "team/system/tests/S11-capa-register.spec.ts",
+      "sha256LF": "361bd0f1538cae42a60f74d25e8badcc3a446cb1b17c7414132833374b5af0bc",
+      "images": [
+        "TC_S11_03-restricted-ui.png",
+        "TC_S11_03-qa-control.png"
+      ]
+    }
+  }
+}

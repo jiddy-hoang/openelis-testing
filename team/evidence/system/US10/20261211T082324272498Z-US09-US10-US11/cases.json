@@ -1,0 +1,210 @@
+[
+  {
+    "caseId": "TC_S10_01",
+    "title": "TC_S10_01 lọc đúng mã ca, mở chi tiết và tải lại vẫn đúng",
+    "file": "S10-cytology-case.spec.ts",
+    "line": 22,
+    "status": "passed",
+    "durationMs": 17012,
+    "fixture": [
+      {
+        "labNumber": "DEV01260000000000102",
+        "patient": {
+          "nationalId": "STMXIPZ1OG73Q4",
+          "firstName": "POXPSMUTTKW",
+          "lastName": "VJYHSPTZLVO",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "expectedTest": {
+          "id": "15",
+          "name": "Hemoglobin"
+        },
+        "stage": "before-save"
+      },
+      {
+        "labNumber": "DEV01260000000000102",
+        "patientId": "98",
+        "patient": {
+          "nationalId": "STMXIPZ1OG73Q4",
+          "firstName": "POXPSMUTTKW",
+          "lastName": "VJYHSPTZLVO",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "stage": "persisted"
+      },
+      {
+        "kind": "cytology",
+        "labNumber": "DEV01260000000000103",
+        "caseId": "48",
+        "testId": "380",
+        "patient": {
+          "nationalId": "STMXIPZ4NMEKHD",
+          "firstName": "IXESMMADAQA",
+          "lastName": "IAPSVADOEXN"
+        },
+        "status": "PREPARING_SLIDES",
+        "templateOrder": "DEV01260000000000102"
+      },
+      {
+        "labNumber": "DEV01260000000000104",
+        "patient": {
+          "nationalId": "STMXIPZ7S6EEOH",
+          "firstName": "KWYYIFYKMNH",
+          "lastName": "PETWBVADBTI",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "expectedTest": {
+          "id": "15",
+          "name": "Hemoglobin"
+        },
+        "stage": "before-save"
+      },
+      {
+        "labNumber": "DEV01260000000000104",
+        "patientId": "100",
+        "patient": {
+          "nationalId": "STMXIPZ7S6EEOH",
+          "firstName": "KWYYIFYKMNH",
+          "lastName": "PETWBVADBTI",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "stage": "persisted"
+      },
+      {
+        "kind": "cytology",
+        "labNumber": "DEV01260000000000105",
+        "caseId": "49",
+        "testId": "380",
+        "patient": {
+          "nationalId": "STMXIPZ9W6UOON",
+          "firstName": "HHRESXRGVTV",
+          "lastName": "OJVWXPVXPZS"
+        },
+        "status": "PREPARING_SLIDES",
+        "templateOrder": "DEV01260000000000104"
+      }
+    ],
+    "evidence": [
+      "TC_S10_01-dashboard-filtered.png",
+      "TC_S10_01-case-reloaded.png"
+    ]
+  },
+  {
+    "caseId": "TC_S10_02",
+    "title": "TC_S10_02 mã ca và ID không tồn tại không trả ca khác",
+    "file": "S10-cytology-case.spec.ts",
+    "line": 51,
+    "status": "passed",
+    "durationMs": 8927,
+    "fixture": [
+      {
+        "labNumber": "DEV01260000000000106",
+        "patient": {
+          "nationalId": "STMXIPZEX0UOE3",
+          "firstName": "SEEBXAGADPR",
+          "lastName": "OAXNMJSPOYD",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "expectedTest": {
+          "id": "15",
+          "name": "Hemoglobin"
+        },
+        "stage": "before-save"
+      },
+      {
+        "labNumber": "DEV01260000000000106",
+        "patientId": "102",
+        "patient": {
+          "nationalId": "STMXIPZEX0UOE3",
+          "firstName": "SEEBXAGADPR",
+          "lastName": "OAXNMJSPOYD",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "stage": "persisted"
+      },
+      {
+        "kind": "cytology",
+        "labNumber": "DEV01260000000000107",
+        "caseId": "50",
+        "testId": "380",
+        "patient": {
+          "nationalId": "STMXIPZGZ7VPAP",
+          "firstName": "BTZJUXPHUPY",
+          "lastName": "TVXBVLSUEJR"
+        },
+        "status": "PREPARING_SLIDES",
+        "templateOrder": "DEV01260000000000106"
+      },
+      {
+        "missing": "STMXIPZH53A0G8NOMATCH",
+        "missingId": "987654321",
+        "previousSearch": "DEV01260000000000107"
+      }
+    ],
+    "evidence": [
+      "TC_S10_02-dashboard-no-match.png",
+      "TC_S10_02-missing-case-view.png",
+      "TC_S10_02-missing-case-response.json"
+    ]
+  },
+  {
+    "caseId": "TC_S10_03",
+    "title": "TC_S10_03 Pathologist không có quyền Cytology không đọc được ca",
+    "file": "S10-cytology-case.spec.ts",
+    "line": 90,
+    "status": "passed",
+    "durationMs": 9894,
+    "fixture": [
+      {
+        "labNumber": "DEV01260000000000108",
+        "patient": {
+          "nationalId": "STMXIPZLKP1M8D",
+          "firstName": "FSEXNKXUAZB",
+          "lastName": "YVFDINPIUAA",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "expectedTest": {
+          "id": "15",
+          "name": "Hemoglobin"
+        },
+        "stage": "before-save"
+      },
+      {
+        "labNumber": "DEV01260000000000108",
+        "patientId": "104",
+        "patient": {
+          "nationalId": "STMXIPZLKP1M8D",
+          "firstName": "FSEXNKXUAZB",
+          "lastName": "YVFDINPIUAA",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "stage": "persisted"
+      },
+      {
+        "kind": "cytology",
+        "labNumber": "DEV01260000000000109",
+        "caseId": "51",
+        "testId": "380",
+        "patient": {
+          "nationalId": "STMXIPZOUZK7A7",
+          "firstName": "JFRZIOZLDNX",
+          "lastName": "CRBPGETDNVL"
+        },
+        "status": "PREPARING_SLIDES",
+        "templateOrder": "DEV01260000000000108"
+      }
+    ],
+    "evidence": [
+      "TC_S10_03-cytology-case-denied-ui.png",
+      "TC_S10_03-authorization-check.json"
+    ]
+  }
+]

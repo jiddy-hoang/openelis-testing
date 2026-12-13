@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="34.096">
+<testsuite name="S09-pathology-case.spec.ts" timestamp="2026-12-11T08:23:25.473Z" hostname="team-system" tests="3" failures="0" skipped="0" time="34.096" errors="0">
+<testcase name="US09 Pathologist tra cứu ca giải phẫu bệnh @trung › TC_S09_01 lọc đúng mã ca, mở chi tiết và tải lại vẫn đúng" classname="S09-pathology-case.spec.ts" time="16.653">
+<system-out>
+
+[[ATTACHMENT|test-results/S09-pathology-case-US09-Pa-89d0a-hi-tiết-và-tải-lại-vẫn-đúng-team-system/attachments/dashboard-filtered-5e3f0c3742b078e77345d9f9e51465f8ec57c8b3.png]]
+
+[[ATTACHMENT|test-results/S09-pathology-case-US09-Pa-89d0a-hi-tiết-và-tải-lại-vẫn-đúng-team-system/attachments/case-reloaded-8413e26107f8bd37be7516dae4296853b9924c91.png]]
+
+</system-out>
+</testcase>
+<testcase name="US09 Pathologist tra cứu ca giải phẫu bệnh @trung › TC_S09_02 mã ca và ID không tồn tại không trả ca khác" classname="S09-pathology-case.spec.ts" time="9.139">
+<system-out>
+
+[[ATTACHMENT|test-results/S09-pathology-case-US09-Pa-85e89-g-tồn-tại-không-trả-ca-khác-team-system/attachments/dashboard-no-match-020d67d9621c2f36003f04b6d5b705fd5965add1.png]]
+
+[[ATTACHMENT|test-results/S09-pathology-case-US09-Pa-85e89-g-tồn-tại-không-trả-ca-khác-team-system/attachments/missing-case-view-b8f69be812c7d7e8794ff90c65c3add61b0731b8.png]]
+
+</system-out>
+</testcase>
+<testcase name="US09 Pathologist tra cứu ca giải phẫu bệnh @trung › TC_S09_03 Cytopathologist không có quyền Pathology không đọc được ca" classname="S09-pathology-case.spec.ts" time="8.304">
+<system-out>
+
+[[ATTACHMENT|test-results/S09-pathology-case-US09-Pa-71682-Pathology-không-đọc-được-ca-team-system/attachments/pathology-case-denied-ui-75fdb5f3782b3c663a4ffb6a87bfaba0cad1f925.png]]
+
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,240 @@
+[
+  {
+    "caseId": "TC_S11_01",
+    "title": "TC_S11_01 lọc đúng sự cố có hành động khắc phục, loại bản ghi đối chứng",
+    "file": "S11-capa-register.spec.ts",
+    "line": 29,
+    "status": "passed",
+    "durationMs": 22644,
+    "fixture": [
+      {
+        "labNumber": "DEV01260000000000110",
+        "patient": {
+          "nationalId": "STMXIPZVTHVC5M",
+          "firstName": "NKPHXGIVGED",
+          "lastName": "OMTBNOHNJMI",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "expectedTest": {
+          "id": "15",
+          "name": "Hemoglobin"
+        },
+        "stage": "before-save"
+      },
+      {
+        "labNumber": "DEV01260000000000110",
+        "patientId": "106",
+        "patient": {
+          "nationalId": "STMXIPZVTHVC5M",
+          "firstName": "NKPHXGIVGED",
+          "lastName": "OMTBNOHNJMI",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "stage": "persisted"
+      },
+      {
+        "kind": "pathology",
+        "labNumber": "DEV01260000000000111",
+        "caseId": "52",
+        "testId": "322",
+        "patient": {
+          "nationalId": "STMXIPZYBZ9D3O",
+          "firstName": "ATLDIZDVILG",
+          "lastName": "QTZLKZISGUD"
+        },
+        "status": "ACCESSIONED",
+        "templateOrder": "DEV01260000000000110"
+      },
+      {
+        "nceNumber": "NCE-2026-00018",
+        "nceId": "19",
+        "labNumber": "DEV01260000000000111",
+        "assignee": "STMXIPZQT26R8Q-QA",
+        "dueDate": "2027-06-30",
+        "action": "STMXIPZQT26R8Q target corrective action"
+      },
+      {
+        "labNumber": "DEV01260000000000112",
+        "patient": {
+          "nationalId": "STMXIQ03RCU6RX",
+          "firstName": "OXXSYULVNYR",
+          "lastName": "FKAMFFIKEMQ",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "expectedTest": {
+          "id": "15",
+          "name": "Hemoglobin"
+        },
+        "stage": "before-save"
+      },
+      {
+        "labNumber": "DEV01260000000000112",
+        "patientId": "108",
+        "patient": {
+          "nationalId": "STMXIQ03RCU6RX",
+          "firstName": "OXXSYULVNYR",
+          "lastName": "FKAMFFIKEMQ",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "stage": "persisted"
+      },
+      {
+        "kind": "pathology",
+        "labNumber": "DEV01260000000000113",
+        "caseId": "53",
+        "testId": "322",
+        "patient": {
+          "nationalId": "STMXIQ05TMXH0G",
+          "firstName": "MQMLVQNKFGY",
+          "lastName": "UJEFFZNLMSF"
+        },
+        "status": "ACCESSIONED",
+        "templateOrder": "DEV01260000000000112"
+      },
+      {
+        "nceNumber": "NCE-2026-00019",
+        "nceId": "20",
+        "labNumber": "DEV01260000000000113",
+        "assignee": "STMXIPZQT26R8Q-OTHER",
+        "dueDate": "2026-01-15",
+        "action": "STMXIPZQT26R8Q control corrective action"
+      }
+    ],
+    "evidence": [
+      "TC_S11_01-capa-filtered-target.png",
+      "TC_S11_01-capa-control-overdue.png"
+    ]
+  },
+  {
+    "caseId": "TC_S11_02",
+    "title": "TC_S11_02 lọc người phụ trách/trạng thái không có trong dữ liệu trả rỗng",
+    "file": "S11-capa-register.spec.ts",
+    "line": 66,
+    "status": "passed",
+    "durationMs": 14715,
+    "fixture": [
+      {
+        "labNumber": "DEV01260000000000114",
+        "patient": {
+          "nationalId": "STMXIQ0DCFDUWL",
+          "firstName": "PRAOSTCKAXZ",
+          "lastName": "KOQOZZTPWQE",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "expectedTest": {
+          "id": "15",
+          "name": "Hemoglobin"
+        },
+        "stage": "before-save"
+      },
+      {
+        "labNumber": "DEV01260000000000114",
+        "patientId": "110",
+        "patient": {
+          "nationalId": "STMXIQ0DCFDUWL",
+          "firstName": "PRAOSTCKAXZ",
+          "lastName": "KOQOZZTPWQE",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "stage": "persisted"
+      },
+      {
+        "kind": "pathology",
+        "labNumber": "DEV01260000000000115",
+        "caseId": "54",
+        "testId": "322",
+        "patient": {
+          "nationalId": "STMXIQ0GXMGBZO",
+          "firstName": "KFKJABUAYPQ",
+          "lastName": "MNBJOGUBKBS"
+        },
+        "status": "ACCESSIONED",
+        "templateOrder": "DEV01260000000000114"
+      },
+      {
+        "nceNumber": "NCE-2026-00020",
+        "nceId": "21",
+        "labNumber": "DEV01260000000000115",
+        "assignee": "STMXIQ08A8I07V-QA",
+        "dueDate": "2027-06-30",
+        "action": "STMXIQ08A8I07V open corrective action"
+      },
+      {
+        "absentAssignee": "STMXIQ08A8I07V-ABSENT",
+        "absentStatus": "Completed"
+      }
+    ],
+    "evidence": [
+      "TC_S11_02-capa-status-not-in-data.png",
+      "TC_S11_02-capa-assignee-not-in-data.png"
+    ]
+  },
+  {
+    "caseId": "TC_S11_03",
+    "title": "TC_S11_03 User Account Administrator không đọc/sửa được dữ liệu CAPA",
+    "file": "S11-capa-register.spec.ts",
+    "line": 104,
+    "status": "passed",
+    "durationMs": 14189,
+    "fixture": [
+      {
+        "labNumber": "DEV01260000000000116",
+        "patient": {
+          "nationalId": "STMXIQ0OONR0CU",
+          "firstName": "HXJZIOMPXYD",
+          "lastName": "HTABXNJFLWC",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "expectedTest": {
+          "id": "15",
+          "name": "Hemoglobin"
+        },
+        "stage": "before-save"
+      },
+      {
+        "labNumber": "DEV01260000000000116",
+        "patientId": "112",
+        "patient": {
+          "nationalId": "STMXIQ0OONR0CU",
+          "firstName": "HXJZIOMPXYD",
+          "lastName": "HTABXNJFLWC",
+          "birthDate": "05/05/1985",
+          "gender": "F"
+        },
+        "stage": "persisted"
+      },
+      {
+        "kind": "pathology",
+        "labNumber": "DEV01260000000000117",
+        "caseId": "55",
+        "testId": "322",
+        "patient": {
+          "nationalId": "STMXIQ0R1MYUVP",
+          "firstName": "HPXRXRYHZMC",
+          "lastName": "RGVAZWQTNCL"
+        },
+        "status": "ACCESSIONED",
+        "templateOrder": "DEV01260000000000116"
+      },
+      {
+        "nceNumber": "NCE-2026-00021",
+        "nceId": "22",
+        "labNumber": "DEV01260000000000117",
+        "assignee": "STMXIQ0JN6L5KQ-QA",
+        "dueDate": "2027-06-30",
+        "action": "STMXIQ0JN6L5KQ protected corrective action"
+      }
+    ],
+    "evidence": [
+      "TC_S11_03-capa-register-denied-ui.png",
+      "TC_S11_03-authorization-check.json"
+    ]
+  }
+]

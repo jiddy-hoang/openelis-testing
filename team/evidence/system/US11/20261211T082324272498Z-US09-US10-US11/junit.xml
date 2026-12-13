@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="51.548">
+<testsuite name="S11-capa-register.spec.ts" timestamp="2026-12-11T08:23:25.473Z" hostname="team-system" tests="3" failures="0" skipped="0" time="51.548" errors="0">
+<testcase name="US11 QA Officer tra cứu sổ CAPA @trung › TC_S11_01 lọc đúng sự cố có hành động khắc phục, loại bản ghi đối chứng" classname="S11-capa-register.spec.ts" time="22.644">
+<system-out>
+
+[[ATTACHMENT|test-results/S11-capa-register-US11-QA--4d025-phục-loại-bản-ghi-đối-chứng-team-system/attachments/capa-filtered-target-30cf2a4ad88acacf1be2c99c807195212e5abde0.png]]
+
+[[ATTACHMENT|test-results/S11-capa-register-US11-QA--4d025-phục-loại-bản-ghi-đối-chứng-team-system/attachments/capa-control-overdue-3a612b2b5a0b5c12bde79df152c2b94418bdf811.png]]
+
+</system-out>
+</testcase>
+<testcase name="US11 QA Officer tra cứu sổ CAPA @trung › TC_S11_02 lọc người phụ trách/trạng thái không có trong dữ liệu trả rỗng" classname="S11-capa-register.spec.ts" time="14.715">
+<system-out>
+
+[[ATTACHMENT|test-results/S11-capa-register-US11-QA--9e36f-g-có-trong-dữ-liệu-trả-rỗng-team-system/attachments/capa-status-not-in-data-712b70e80ee0e5522fa358cb273e626161cc0782.png]]
+
+[[ATTACHMENT|test-results/S11-capa-register-US11-QA--9e36f-g-có-trong-dữ-liệu-trả-rỗng-team-system/attachments/capa-assignee-not-in-data-43705a91f6256c25d44f70d42e00e42c05ed6837.png]]
+
+</system-out>
+</testcase>
+<testcase name="US11 QA Officer tra cứu sổ CAPA @trung › TC_S11_03 User Account Administrator không đọc/sửa được dữ liệu CAPA" classname="S11-capa-register.spec.ts" time="14.189">
+<system-out>
+
+[[ATTACHMENT|test-results/S11-capa-register-US11-QA--1118b-g-đọc-sửa-được-dữ-liệu-CAPA-team-system/attachments/capa-register-denied-ui-9dfa11b211988d44606bf352bb7499fc6ffc569f.png]]
+
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>
