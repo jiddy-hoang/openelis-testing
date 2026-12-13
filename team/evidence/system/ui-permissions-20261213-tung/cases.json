@@ -1,0 +1,23 @@
+{
+  "stats": {
+    "startTime": "2026-12-13T07:25:16.756Z",
+    "duration": 15966.606,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": {
+    "TC_S08_03": {
+      "title": "TC_S08_03 Reports cannot read an imported result or change its state",
+      "status": "passed",
+      "durationMs": 14581,
+      "source": "team/system/tests/S08-import.spec.ts",
+      "sha256LF": "dad87e340d82255f0aa8edd4ba206037c1684bfd5bf4fecaf6c856ea02c7d675",
+      "images": [
+        "TC_S08_03-import-control.png",
+        "TC_S08_03-restricted-ui.png"
+      ]
+    }
+  }
+}
