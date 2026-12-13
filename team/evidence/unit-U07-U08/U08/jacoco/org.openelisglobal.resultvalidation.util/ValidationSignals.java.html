@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="vi"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ValidationSignals.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">trung-unit-evidence</a> &gt; <a href="index.source.html" class="el_package">org.openelisglobal.resultvalidation.util</a> &gt; <span class="el_source">ValidationSignals.java</span></div><h1>ValidationSignals.java</h1><pre class="source lang-java linenums">package org.openelisglobal.resultvalidation.util;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.Set;
+import org.apache.commons.validator.GenericValidator;
+import org.openelisglobal.alert.valueholder.Alert;
+import org.openelisglobal.alert.valueholder.AlertStatus;
+import org.openelisglobal.alert.valueholder.AlertType;
+import org.openelisglobal.audittrail.valueholder.History;
+import org.openelisglobal.common.util.StringUtil;
+import org.openelisglobal.result.valueholder.Result;
+import org.openelisglobal.result.valueholder.ResultSignature;
+import org.openelisglobal.resultlimits.valueholder.ResultLimit;
+import org.openelisglobal.resultvalidation.bean.AnalysisItem;
+import org.openelisglobal.testresultcomponent.valueholder.TestResultComponent;
+import org.openelisglobal.typeoftestresult.service.TypeOfTestResultServiceImpl;
+
+/**
+ * Pure rules behind the Validation queue's &quot;Check before release&quot; signals
+ * (OGC-1027, Validation v4 slice V1).
+ *
+ * &lt;p&gt;
+ * Kept free of Spring and persistence so every rule is unit-testable in
+ * isolation; {@link ResultsValidationUtility} loads the inputs and calls these.
+ * The fail-safe posture of FR-B1 applies to every input a row genuinely has: an
+ * indeterminate input is read as risk present, never as clearance. An input the
+ * row does not have at all, such as a quality-control evaluation on a patient
+ * sample, is neither (OGC-1226).
+ */
+public final class ValidationSignals {
+
+    /** QC evaluated for the analysis and every check passed. */
+    public static final String QC_PASS = &quot;PASS&quot;;
+    /** QC evaluated for the analysis and at least one check failed. */
+    public static final String QC_FAIL = &quot;FAIL&quot;;
+    /**
+     * No QC evaluation exists. Never read as &quot;QC passed&quot;, and since OGC-1226 not
+     * read as a risk either: it is the absence of a fact about the row.
+     */
+    public static final String QC_UNKNOWN = &quot;UNKNOWN&quot;;
+
+    /**
+     * {@code NcEvent.status} values meaning the non-conformity was worked to
+     * completion.
+     */
+<span class="fc" id="L47">    private static final Set&lt;String&gt; TERMINAL_NCE_STATUSES = Set.of(&quot;Closed&quot;, &quot;Completed&quot;);</span>
+
+    private ValidationSignals() {
+    }
+
+    /**
+     * A result changed after its first save. {@code ResultUtil} stamps revision &quot;1&quot;
+     * on the first save of a result and increments it on every later change, so a
+     * revision above 1 means the value the validator sees is not the one first
+     * entered.
+     */
+    public static boolean isModified(String revision) {
+<span class="nc bnc" id="L59" title="All 2 branches missed.">        if (GenericValidator.isBlankOrNull(revision)) {</span>
+<span class="nc" id="L60">            return false;</span>
+        }
+        try {
+<span class="nc bnc" id="L63" title="All 2 branches missed.">            return Integer.parseInt(revision.trim()) &gt; 1;</span>
+<span class="nc" id="L64">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L65">            return false;</span>
+        }
+    }
+
+    /** The four-tier result flag, in order of precedence (OGC-1022 FR-L1). */
+    public static final String FLAG_INVALID = &quot;INVALID&quot;;
+    public static final String FLAG_CRITICAL = &quot;CRITICAL&quot;;
+    public static final String FLAG_ABNORMAL = &quot;ABNORMAL&quot;;
+    public static final String FLAG_NORMAL = &quot;NORMAL&quot;;
+
+    /**
+     * The single critical rule (OGC-1022, OGC-1121): a numeric value outside an
+     * authored critical bound of the result's own limit. A bound is authored only
+     * when finite — the infinities are the &quot;not authored&quot; sentinels — so a test
+     * without critical limits never fires. Must be evaluated on the raw
+     * {@link ResultLimit}, never on a bean that has collapsed unauthored bounds.
+     */
+    public static boolean isCritical(ResultLimit limit, double numeric) {
+<span class="nc bnc" id="L83" title="All 2 branches missed.">        if (limit == null) {</span>
+<span class="nc" id="L84">            return false;</span>
+        }
+<span class="nc bnc" id="L86" title="All 4 branches missed.">        boolean low = Double.isFinite(limit.getLowCritical()) &amp;&amp; numeric &lt; limit.getLowCritical();</span>
+<span class="nc bnc" id="L87" title="All 4 branches missed.">        boolean high = Double.isFinite(limit.getHighCritical()) &amp;&amp; numeric &gt; limit.getHighCritical();</span>
+<span class="nc bnc" id="L88" title="All 4 branches missed.">        return low || high;</span>
+    }
+
+    public static boolean isCritical(ResultLimit limit, Result result) {
+<span class="nc bnc" id="L92" title="All 6 branches missed.">        if (limit == null || result == null || !&quot;N&quot;.equals(result.getResultType())) {</span>
+<span class="nc" id="L93">            return false;</span>
+        }
+<span class="nc" id="L95">        String value = result.getValue();</span>
+<span class="nc bnc" id="L96" title="All 2 branches missed.">        if (GenericValidator.isBlankOrNull(value)) {</span>
+<span class="nc" id="L97">            return false;</span>
+        }
+        try {
+<span class="nc" id="L100">            return isCritical(limit, Double.parseDouble(value.trim()));</span>
+<span class="nc" id="L101">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L102">            return false;</span>
+        }
+    }
+
+    /**
+     * The flag a numeric result carries against the patient-conditional limit:
+     * INVALID outside the valid range, CRITICAL outside an authored critical bound,
+     * ABNORMAL outside the reference range, NORMAL inside it. Null when there is
+     * nothing to judge: no value, a non-numeric type, or the selector's synthetic
+     * empty limit (a null id) — no authored range matched this patient, so there is
+     * no basis to call anything &quot;normal&quot;. Shared by Results Entry and Validation
+     * (OGC-1121) so the two screens can never disagree.
+     *
+     * &lt;p&gt;
+     * The value is normalized first, because callers hand this method the result as
+     * the technologist wrote it: a value in written scientific notation such as
+     * {@code 5×10¹} reaches the ranges as the number it denotes rather than failing
+     * to parse and carrying no flag at all.
+     */
+    public static String resultFlag(ResultLimit limit, String resultType, String value) {
+<span class="nc bnc" id="L122" title="All 6 branches missed.">        if (limit == null || GenericValidator.isBlankOrNull(limit.getId()) || !&quot;N&quot;.equals(resultType)</span>
+<span class="nc bnc" id="L123" title="All 2 branches missed.">                || GenericValidator.isBlankOrNull(value)) {</span>
+<span class="nc" id="L124">            return null;</span>
+        }
+        try {
+<span class="nc" id="L127">            double numeric = Double.parseDouble(StringUtil.normalizeScientificNotation(value.trim()));</span>
+<span class="nc bnc" id="L128" title="All 2 branches missed.">            if (!Double.isFinite(numeric)) {</span>
+<span class="nc" id="L129">                return null;</span>
+            }
+<span class="nc bnc" id="L131" title="All 4 branches missed.">            if (numeric &lt; limit.getLowValid() || numeric &gt; limit.getHighValid()) {</span>
+<span class="nc" id="L132">                return FLAG_INVALID;</span>
+            }
+<span class="nc bnc" id="L134" title="All 2 branches missed.">            if (isCritical(limit, numeric)) {</span>
+<span class="nc" id="L135">                return FLAG_CRITICAL;</span>
+            }
+<span class="nc bnc" id="L137" title="All 4 branches missed.">            if (numeric &lt; limit.getLowNormal() || numeric &gt; limit.getHighNormal()) {</span>
+<span class="nc" id="L138">                return FLAG_ABNORMAL;</span>
+            }
+<span class="nc" id="L140">            return FLAG_NORMAL;</span>
+<span class="nc" id="L141">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L142">            return null;</span>
+        }
+    }
+
+    /**
+     * Whether a result sits in the range the row shows: a select-list answer when
+     * it is the range's expected-normal choice, a number when it lies inside the
+     * normal bounds. {@code limit} is the one the row was built with (a component's
+     * own range on a multi-component test, chosen for the patient and specimen);
+     * judging against the test-level range instead flagged a component's normal
+     * answer (&quot;SARS-CoV-2 RNA NOT DETECTED&quot;) as abnormal.
+     */
+    public static boolean isNormalResult(ResultLimit limit, Result result) {
+<span class="nc bnc" id="L155" title="All 6 branches missed.">        if (limit == null || result == null || GenericValidator.isBlankOrNull(result.getValue())) {</span>
+<span class="nc" id="L156">            return false;</span>
+        }
+<span class="nc bnc" id="L158" title="All 2 branches missed.">        if (TypeOfTestResultServiceImpl.ResultType.DICTIONARY.matches(result.getResultType())) {</span>
+<span class="nc" id="L159">            return result.getValue().equals(limit.getDictionaryNormalId());</span>
+        }
+<span class="nc" id="L161">        String numeric = result.getValue(true);</span>
+<span class="nc bnc" id="L162" title="All 2 branches missed.">        if (!GenericValidator.isDouble(numeric)) {</span>
+<span class="nc" id="L163">            return false;</span>
+        }
+<span class="nc" id="L165">        double value = Double.parseDouble(numeric);</span>
+<span class="nc bnc" id="L166" title="All 4 branches missed.">        return limit.getLowNormal() &lt;= value &amp;&amp; value &lt;= limit.getHighNormal();</span>
+    }
+
+    /** An authored (finite) bound as itself, an unauthored one as null. */
+    public static Double authoredBound(double bound) {
+<span class="nc bnc" id="L171" title="All 2 branches missed.">        return Double.isFinite(bound) ? Double.valueOf(bound) : null;</span>
+    }
+
+    /**
+     * A non-conformity still carries risk until it reaches a terminal status. A
+     * missing status is indeterminate and is therefore open (fail-safe).
+     */
+    public static boolean isNceOpen(String status) {
+<span class="nc bnc" id="L179" title="All 2 branches missed.">        if (GenericValidator.isBlankOrNull(status)) {</span>
+<span class="nc" id="L180">            return true;</span>
+        }
+<span class="nc bnc" id="L182" title="All 2 branches missed.">        return !TERMINAL_NCE_STATUSES.contains(status.trim());</span>
+    }
+
+    /**
+     * A critical-value alert raised on the analysis (OGC-1022 posts one per
+     * critical result) that nobody has acknowledged yet. Acknowledging or resolving
+     * it on the Alerts dashboard clears the signal.
+     */
+    public static boolean hasOpenCriticalAlert(List&lt;Alert&gt; alerts) {
+<span class="nc bnc" id="L191" title="All 2 branches missed.">        if (alerts == null) {</span>
+<span class="nc" id="L192">            return false;</span>
+        }
+<span class="nc bnc" id="L194" title="All 4 branches missed.">        return alerts.stream().anyMatch(alert -&gt; alert != null &amp;&amp; alert.getAlertType() == AlertType.CRITICAL_RESULT</span>
+<span class="nc bnc" id="L195" title="All 2 branches missed.">                &amp;&amp; alert.getStatus() == AlertStatus.OPEN);</span>
+    }
+
+    /**
+     * Who entered the result (OGC-1028 review summary). Mirrors Results Entry's
+     * technician resolution in {@code ResultsLoadUtility}: the bench signature is
+     * the last non-supervisor {@link ResultSignature}; supervisor signatures are
+     * legacy and ignored. Blank when no bench signature exists.
+     */
+    public static String enteredBy(List&lt;ResultSignature&gt; signatures) {
+<span class="nc" id="L205">        String name = &quot;&quot;;</span>
+<span class="nc bnc" id="L206" title="All 2 branches missed.">        if (signatures == null) {</span>
+<span class="nc" id="L207">            return name;</span>
+        }
+<span class="nc bnc" id="L209" title="All 2 branches missed.">        for (ResultSignature signature : signatures) {</span>
+<span class="nc bnc" id="L210" title="All 4 branches missed.">            if (signature != null &amp;&amp; !signature.getIsSupervisor()</span>
+<span class="nc bnc" id="L211" title="All 2 branches missed.">                    &amp;&amp; !GenericValidator.isBlankOrNull(signature.getNonUserName())) {</span>
+<span class="nc" id="L212">                name = signature.getNonUserName();</span>
+            }
+<span class="nc" id="L214">        }</span>
+<span class="nc" id="L215">        return name;</span>
+    }
+
+    /**
+     * The user who last wrote the result value, from its audit history (newest
+     * first, as {@code HistoryService} returns it): the fallback for &quot;Entered by&quot;
+     * when the lab does not record technician names, so no bench signature exists.
+     * Null when the history holds no insert or update.
+     */
+    public static String lastWriterId(List&lt;History&gt; newestFirst) {
+<span class="nc bnc" id="L225" title="All 2 branches missed.">        if (newestFirst == null) {</span>
+<span class="nc" id="L226">            return null;</span>
+        }
+<span class="nc bnc" id="L228" title="All 2 branches missed.">        for (History entry : newestFirst) {</span>
+<span class="nc bnc" id="L229" title="All 6 branches missed.">            if (entry != null &amp;&amp; (&quot;I&quot;.equals(entry.getActivity()) || &quot;U&quot;.equals(entry.getActivity()))</span>
+<span class="nc bnc" id="L230" title="All 2 branches missed.">                    &amp;&amp; !GenericValidator.isBlankOrNull(entry.getSysUserId())) {</span>
+<span class="nc" id="L231">                return entry.getSysUserId();</span>
+            }
+<span class="nc" id="L233">        }</span>
+<span class="nc" id="L234">        return null;</span>
+    }
+
+    /**
+     * The clearance rule, stated once for every consumer: the queue's lanes, the
+     * bulk release and automated validation at result entry (OGC-1029 FR-B1 as
+     * superseded by OGC-1226 FR-1 to FR-3). A row is clear when its reference range
+     * is known and the value sits inside it, nothing has been raised against it (no
+     * open non-conformity, not modified after first save, not critical, not
+     * nonconforming, no critical-value acknowledgment pending) and it carries no
+     * recorded quality-control failure. The fail-safe posture holds for every input
+     * the row genuinely has, so a missing or indeterminate range is not clear. A
+     * quality-control evaluation that does not exist is not an input at all: it
+     * neither clears nor blocks, which is what lets an ordinary patient result,
+     * which never carries one, clear at all.
+     */
+    public static boolean isClear(boolean rangeKnown, boolean inRange, String qcStatus, boolean nceOpen,
+            boolean modified, boolean critical, boolean nonconforming, boolean ackPending) {
+<span class="fc bfc" id="L252" title="All 16 branches covered.">        return rangeKnown &amp;&amp; inRange &amp;&amp; !QC_FAIL.equals(qcStatus) &amp;&amp; !nceOpen &amp;&amp; !modified &amp;&amp; !critical</span>
+                &amp;&amp; !nonconforming &amp;&amp; !ackPending;
+    }
+
+    /**
+     * The rule on a queue row, evaluated server-side on the row the queue itself
+     * served so a bulk release never trusts the client's list and the page never
+     * derives a lane of its own (FR-5, FR-6).
+     */
+    public static boolean isClear(AnalysisItem row) {
+<span class="nc bnc" id="L262" title="All 2 branches missed.">        if (row == null) {</span>
+<span class="nc" id="L263">            return false;</span>
+        }
+<span class="nc bnc" id="L265" title="All 4 branches missed.">        boolean rangeKnown = !GenericValidator.isBlankOrNull(row.getNormalRange()) &amp;&amp; !row.isRangeNotApplied();</span>
+<span class="nc" id="L266">        return isClear(rangeKnown, row.isNormal(), row.getQcStatus(), row.isNceOpen(), row.isModified(),</span>
+<span class="nc" id="L267">                row.isCritical(), row.isNonconforming(), row.isAckPending());</span>
+    }
+
+    /**
+     * The same rule at result entry (OGC-1226 FR-7), where no queue row exists yet
+     * and the range verdict comes from the result's own limit: a numeric value is
+     * in range only inside an authored normal range, a select-list value only when
+     * it is the authored expected-normal choice, and any other type has no range to
+     * judge against. Automated validation may finalize a result unattended only
+     * when this says clear, so automation never releases what the Clear lane would
+     * hold.
+     */
+    public static boolean isClearAtEntry(ResultLimit limit, String resultType, String value, String qcStatus,
+            boolean nceOpen, boolean modified, boolean nonconforming) {
+<span class="nc" id="L281">        boolean rangeKnown = false;</span>
+<span class="nc" id="L282">        boolean inRange = false;</span>
+<span class="nc" id="L283">        boolean critical = false;</span>
+<span class="nc bnc" id="L284" title="All 4 branches missed.">        if (limit != null &amp;&amp; !GenericValidator.isBlankOrNull(limit.getId())) {</span>
+<span class="nc bnc" id="L285" title="All 2 branches missed.">            if (TypeOfTestResultServiceImpl.ResultType.DICTIONARY.matches(resultType)) {</span>
+<span class="nc bnc" id="L286" title="All 2 branches missed.">                rangeKnown = !GenericValidator.isBlankOrNull(limit.getDictionaryNormalId());</span>
+<span class="nc bnc" id="L287" title="All 4 branches missed.">                inRange = rangeKnown &amp;&amp; limit.getDictionaryNormalId().equals(value);</span>
+<span class="nc bnc" id="L288" title="All 2 branches missed.">            } else if (TypeOfTestResultServiceImpl.ResultType.NUMERIC.matches(resultType)) {</span>
+<span class="nc bnc" id="L289" title="All 4 branches missed.">                rangeKnown = Double.isFinite(limit.getLowNormal()) || Double.isFinite(limit.getHighNormal());</span>
+<span class="nc" id="L290">                String flag = resultFlag(limit, resultType, value);</span>
+<span class="nc" id="L291">                inRange = FLAG_NORMAL.equals(flag);</span>
+<span class="nc" id="L292">                critical = FLAG_CRITICAL.equals(flag);</span>
+            }
+        }
+<span class="nc" id="L295">        return isClear(rangeKnown, inRange, qcStatus, nceOpen, modified, critical, nonconforming, false);</span>
+    }
+
+    /**
+     * A multi-component analysis is clear only when every one of its rows is
+     * (FR-B1); an analysis with no rows at all is never clear.
+     */
+    public static boolean allClear(Collection&lt;AnalysisItem&gt; rowsOfOneAnalysis) {
+<span class="nc bnc" id="L303" title="All 4 branches missed.">        return rowsOfOneAnalysis != null &amp;&amp; !rowsOfOneAnalysis.isEmpty()</span>
+<span class="nc bnc" id="L304" title="All 2 branches missed.">                &amp;&amp; rowsOfOneAnalysis.stream().allMatch(ValidationSignals::isClear);</span>
+    }
+
+    /**
+     * The stale-page guard (OGC-1030, FR-J1): the row round-trips the analysis's
+     * {@code lastupdated} (epoch millis) as it was when the queue was served; any
+     * later save by another validator moves that timestamp, so a mismatch means the
+     * page is stale and the action must not proceed. A row served without a token
+     * (legacy client) is not checked; a token that cannot be read is treated as
+     * stale — the fail-safe direction, since a reload costs nothing and a silent
+     * overwrite is exactly what the guard exists to stop.
+     */
+    public static boolean isStale(String clientToken, java.sql.Timestamp currentLastupdated) {
+<span class="nc bnc" id="L317" title="All 4 branches missed.">        if (GenericValidator.isBlankOrNull(clientToken) || currentLastupdated == null) {</span>
+<span class="nc" id="L318">            return false;</span>
+        }
+        try {
+<span class="nc bnc" id="L321" title="All 2 branches missed.">            return Long.parseLong(clientToken.trim()) != currentLastupdated.getTime();</span>
+<span class="nc" id="L322">        } catch (NumberFormatException e) {</span>
+<span class="nc" id="L323">            return true;</span>
+        }
+    }
+
+    /**
+     * The analysis revision after a validator modifies its result (OGC-1028,
+     * FR-D4). Results Entry stamps &quot;1&quot; on first save and increments on later saves
+     * ({@code ResultUtil}); a validation-side change must likewise read as
+     * {@link #isModified(String) modified}, so the outcome is never below 2 even
+     * for a legacy analysis whose revision is blank or 0.
+     */
+    public static String nextRevision(String current) {
+<span class="nc" id="L335">        int revision = 0;</span>
+<span class="nc bnc" id="L336" title="All 2 branches missed.">        if (!GenericValidator.isBlankOrNull(current)) {</span>
+            try {
+<span class="nc" id="L338">                revision = Integer.parseInt(current.trim());</span>
+<span class="nc" id="L339">            } catch (NumberFormatException e) {</span>
+<span class="nc" id="L340">                revision = 0;</span>
+<span class="nc" id="L341">            }</span>
+        }
+<span class="nc" id="L343">        return String.valueOf(Math.max(revision, 1) + 1);</span>
+    }
+
+    /**
+     * The result component a queue row belongs to, or {@code null} for a
+     * single-component (legacy) test — lets the review panel list a multi-component
+     * test's rows in {@code display_order} (FR-C4).
+     */
+    public static TestResultComponent componentOf(List&lt;TestResultComponent&gt; components, String componentId) {
+<span class="nc bnc" id="L352" title="All 4 branches missed.">        if (components == null || GenericValidator.isBlankOrNull(componentId)) {</span>
+<span class="nc" id="L353">            return null;</span>
+        }
+<span class="nc bnc" id="L355" title="All 4 branches missed.">        return components.stream().filter(component -&gt; component != null &amp;&amp; componentId.equals(component.getId()))</span>
+<span class="nc" id="L356">                .findFirst().orElse(null);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

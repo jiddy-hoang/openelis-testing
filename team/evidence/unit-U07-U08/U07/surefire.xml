@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.042" tests="32" errors="0" skipped="0" failures="0">
+  <testcase name="TC_U07_05_nullType_noFlag" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.007"/>
+  <testcase name="TC_U07_12_overflowingExponent_noFlag" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.006"/>
+  <testcase name="TC_U07_24_atHighNormal_normal" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_19_atHighCritical_abnormal" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_16_justAboveHighValid_invalid" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.001"/>
+  <testcase name="TC_U07_09_commaDecimal_noFlag" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_28_surroundingSpaces_normal" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_18_atLowCritical_abnormal" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_26_noAuthoredBounds_normal" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_32_javaDoubleSuffix_treatedAsNumber" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_25_justAboveHighNormal_abnormal" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.001"/>
+  <testcase name="TC_U07_04_dictionaryType_noFlag" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_17_justBelowLowCritical_critical" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_20_justAboveHighCritical_critical" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_01_nullLimit_noFlag" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_29_writtenScientificNotation_normal" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_21_justBelowLowNormal_abnormal" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_11_positiveInfinity_noFlag" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.001"/>
+  <testcase name="TC_U07_07_blankValue_noFlag" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_27_noCriticalBounds_abnormalNotCritical" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_23_insideNormal_normal" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_14_atLowValid_critical" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_02_nullLimitId_noFlag" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_31_comparatorPrefix_noFlag" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_06_nullValue_noFlag" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_10_nanLiteral_noFlag" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.001"/>
+  <testcase name="TC_U07_30_caretScientificNotation_critical" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_22_atLowNormal_normal" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_08_text_noFlag" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_13_justBelowLowValid_invalid" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_15_atHighValid_critical" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+  <testcase name="TC_U07_03_blankLimitId_noFlag" classname="org.openelisglobal.resultvalidation.util.U07ResultFlagTest" time="0.0"/>
+</testsuite>
