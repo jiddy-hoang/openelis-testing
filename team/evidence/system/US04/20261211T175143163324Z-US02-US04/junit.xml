@@ -2,7 +2,7 @@
 <testsuite name="S02-user-accounts.spec.ts" timestamp="2026-12-11T17:51:44.433Z" hostname="team-system" tests="4" failures="3" skipped="0" time="20.237" errors="0">
 <testcase name="US02 quản lý tài khoản thử @uyen › TC_S02_01 tạo tài khoản có Results ở Hematology rồi tìm lại" classname="S02-user-accounts.spec.ts" time="5.033">
 <failure message="S02-user-accounts.spec.ts:97:7 TC_S02_01 tạo tài khoản có Results ở Hematology rồi tìm lại" type="FAILURE">
-<![CDATA[  [team-system] › S02-user-accounts.spec.ts:97:7 › US02 quản lý tài khoản thử @uyen › TC_S02_01 tạo tài khoản có Results ở Hematology rồi tìm lại 
+<![CDATA[  [team-system] › S02-user-accounts.spec.ts:97:7 › US02 quản lý tài khoản thử @uyen › TC_S02_01 tạo tài khoản có Results ở Hematology rồi tìm lại
 
     Error: User Account Administrator must be able to open /MasterListsPage/userEdit?ID=0&startingRecNo=1; the page answered "Access Denied"
 
@@ -50,7 +50,7 @@
 </testcase>
 <testcase name="US02 quản lý tài khoản thử @uyen › TC_S02_02 tắt hoạt động tài khoản thì không đăng nhập mới được" classname="S02-user-accounts.spec.ts" time="5.668">
 <failure message="S02-user-accounts.spec.ts:160:7 TC_S02_02 tắt hoạt động tài khoản thì không đăng nhập mới được" type="FAILURE">
-<![CDATA[  [team-system] › S02-user-accounts.spec.ts:160:7 › US02 quản lý tài khoản thử @uyen › TC_S02_02 tắt hoạt động tài khoản thì không đăng nhập mới được 
+<![CDATA[  [team-system] › S02-user-accounts.spec.ts:160:7 › US02 quản lý tài khoản thử @uyen › TC_S02_02 tắt hoạt động tài khoản thì không đăng nhập mới được
 
     Error: User Account Administrator must be able to open /MasterListsPage/userEdit?ID=142-34&startingRecNo=1; the page answered "Access Denied"
 
@@ -110,7 +110,7 @@
 </testcase>
 <testcase name="US02 quản lý tài khoản thử @uyen › TC_S02_03 tên đăng nhập trùng bị từ chối, tài khoản cũ giữ nguyên" classname="S02-user-accounts.spec.ts" time="4.255">
 <failure message="S02-user-accounts.spec.ts:211:7 TC_S02_03 tên đăng nhập trùng bị từ chối, tài khoản cũ giữ nguyên" type="FAILURE">
-<![CDATA[  [team-system] › S02-user-accounts.spec.ts:211:7 › US02 quản lý tài khoản thử @uyen › TC_S02_03 tên đăng nhập trùng bị từ chối, tài khoản cũ giữ nguyên 
+<![CDATA[  [team-system] › S02-user-accounts.spec.ts:211:7 › US02 quản lý tài khoản thử @uyen › TC_S02_03 tên đăng nhập trùng bị từ chối, tài khoản cũ giữ nguyên
 
     Error: User Account Administrator must be able to open /MasterListsPage/userEdit?ID=0&startingRecNo=1; the page answered "Access Denied"
 
@@ -183,7 +183,7 @@
 </testcase>
 <testcase name="US04 nhập và lưu kết quả @uyen › TC_S04_03 Results không sửa được kết quả đã duyệt, giá trị và trạng thái cũ giữ nguyên" classname="S04-results-entry.spec.ts" time="29.875">
 <failure message="S04-results-entry.spec.ts:120:7 TC_S04_03 Results không sửa được kết quả đã duyệt, giá trị và trạng thái cũ giữ nguyên" type="FAILURE">
-<![CDATA[  [team-system] › S04-results-entry.spec.ts:120:7 › US04 nhập và lưu kết quả @uyen › TC_S04_03 Results không sửa được kết quả đã duyệt, giá trị và trạng thái cũ giữ nguyên 
+<![CDATA[  [team-system] › S04-results-entry.spec.ts:120:7 › US04 nhập và lưu kết quả @uyen › TC_S04_03 Results không sửa được kết quả đã duyệt, giá trị và trạng thái cũ giữ nguyên
 
     Error: expect(locator).toContainText(expected) failed
 
