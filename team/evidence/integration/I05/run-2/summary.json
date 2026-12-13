@@ -1,0 +1,39 @@
+{
+    "source_commit":  "b71ffd888f632c71a911a21af2387410dee4187f",
+    "source_dirty":  false,
+    "suite":  "I05",
+    "expected_classes":  [
+                             "I05ReleaseIntegrationTest"
+                         ],
+    "iteration":  1,
+    "java":  "java.exe : openjdk version \"21.0.13.1\" 2026-11-17 LTS\r\nAt D:\\Kiem thu\\Bài cúi\\oe\\team\\integration\\run.ps1:31 char:19\r\n+     $javaOutput = \u0026 java -version 2\u003e\u00261 | Out-String\r\n+                   ~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (openjdk version... 2026-11-17 LTS:String) [], \r\n    RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\nOpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)",
+    "docker_context":  "desktop-linux",
+    "docker_server":  "29.10.1",
+    "postgres_image":  "postgres:14.4@sha256:9ceb24f8c5f15c053d973a3610866f473690875dc13eb3282b45302189321040",
+    "recorded_at_utc":  "2026-12-11T02:34:09.4286451Z",
+    "status":  "ERROR",
+    "reports":  [
+                    {
+                        "skipped":  0,
+                        "errors":  0,
+                        "tests":  9,
+                        "class":  "org.openelisglobal.team.integration.I05ReleaseIntegrationTest",
+                        "failures":  1
+                    }
+                ],
+    "command_arguments":  [
+                              "-B",
+                              "-s",
+                              "D:\\Kiem thu\\Bài cúi\\oe\\team\\integration\\settings.xml",
+                              "-Dtest=I05ReleaseIntegrationTest",
+                              "-DfailIfNoTests=true",
+                              "-Dsurefire.failIfNoSpecifiedTests=true",
+                              "-DskipTests=false",
+                              "-Dmaven.test.skip=false",
+                              "-Dteam.integration.evidence=D:\\Kiem thu\\Bài cúi\\oe\\team\\integration\\.runs\\I05-20261211T023409426Z-1",
+                              "-Djacoco.append=false",
+                              "-Djacoco.destFile=D:\\Kiem thu\\Bài cúi\\oe\\team\\integration\\.runs\\I05-20261211T023409426Z-1/jacoco.exec",
+                              "test"
+                          ],
+    "maven_exit_code":  1
+}
