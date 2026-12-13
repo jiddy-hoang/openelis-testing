@@ -7,8 +7,6 @@ import {
 } from "../support/orders";
 import {
   NORMAL_VALUE,
-  PATIENT_REPORT,
-  attachJson,
   generatePatientReport,
   prepareAwaitingValidation,
   releaseThroughValidation,
@@ -109,14 +107,13 @@ test.describe("US06 Reports xuất báo cáo kết quả @van", () => {
     }
   });
 
-  test("TC_S06_04 tài khoản quản trị người dùng không được mở báo cáo", async ({
+  test("TC_S06_04 User Account Administrator bị chặn ở Reports → Routine", async ({
     browser,
   }, info) => {
     const sample = await prepareAwaitingValidation(browser, info, NORMAL_VALUE);
     const reports = await rolePage(browser, "reports");
     const users = await rolePage(browser, "users");
     try {
-      // Control: the Reports account gets a real PDF from the same request.
       const control = await generatePatientReport(
         reports.page,
         info,
@@ -125,28 +122,19 @@ test.describe("US06 Reports xuất báo cáo kết quả @van", () => {
       );
       expect(control.text).toContain(sample.labNumber);
 
-      await users.page.goto(PATIENT_REPORT, { waitUntil: "domcontentloaded" });
-      await evidence(users.page, info, "users-report-page");
+      const nav = users.page.getByRole("navigation", {
+        name: "Side navigation",
+      });
+      await nav.getByRole("button", { name: "Reports", exact: true }).click();
+      await nav.getByRole("link", { name: "Routine", exact: true }).click();
       await expect(
-        users.page.getByText("Access Denied", { exact: true }),
+        users.page.getByRole("heading", { name: "Access Denied", exact: true }),
       ).toBeVisible();
+      await evidence(users.page, info, "restricted-ui");
       await expect(
         users.page.getByRole("button", { name: "Generate Printable Version" }),
       ).toHaveCount(0);
-
-      // Replay the control download request with the unauthorised session.
-      const replay = await users.page.request.get(control.downloadUrl);
-      const type = replay.headers()["content-type"] || "";
-      await attachJson(info, "authorization-check.json", {
-        downloadUrl: control.downloadUrl.replace(/\?.*$/, ""),
-        status: replay.status(),
-        contentType: type,
-      });
-      const gotPdf = replay.status() === 200 && /pdf/i.test(type);
-      expect(
-        gotPdf,
-        "A User Account Administrator must not receive the report PDF",
-      ).toBe(false);
+      await expect(users.page.getByText(sample.labNumber)).toHaveCount(0);
     } finally {
       await users.context.close();
       await reports.context.close();

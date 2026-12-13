@@ -1,0 +1,22 @@
+{
+  "stats": {
+    "startTime": "2026-12-13T07:21:29.086Z",
+    "duration": 26341.131999999998,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": {
+    "TC_S06_04": {
+      "title": "TC_S06_04 User Account Administrator bị chặn ở Reports → Routine",
+      "status": "passed",
+      "durationMs": 24729,
+      "source": "team/system/tests/S06-reports.spec.ts",
+      "sha256LF": "c6ed4ac1bc84da817f6775a207256093771cd40fa8653850ccfd02927b14676a",
+      "images": [
+        "TC_S06_04-restricted-ui.png"
+      ]
+    }
+  }
+}
