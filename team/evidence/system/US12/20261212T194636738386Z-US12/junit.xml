@@ -19,7 +19,7 @@
 </testcase>
 <testcase name="US12 hành trình Reception đến Reports @van › TC_S12_02 chuyển giao sai quyền bị chặn, hành trình đúng quyền vẫn xong" classname="S12-journey.spec.ts" time="15.922">
 <failure message="S12-journey.spec.ts:83:7 TC_S12_02 chuyển giao sai quyền bị chặn, hành trình đúng quyền vẫn xong" type="FAILURE">
-<![CDATA[  [team-system] › S12-journey.spec.ts:83:7 › US12 hành trình Reception đến Reports @van › TC_S12_02 chuyển giao sai quyền bị chặn, hành trình đúng quyền vẫn xong 
+<![CDATA[  [team-system] › S12-journey.spec.ts:83:7 › US12 hành trình Reception đến Reports @van › TC_S12_02 chuyển giao sai quyền bị chặn, hành trình đúng quyền vẫn xong
 
     Error: Results must not be able to release a result
 

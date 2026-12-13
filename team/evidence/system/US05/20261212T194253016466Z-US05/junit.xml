@@ -59,7 +59,7 @@
 </testcase>
 <testcase name="US05 Validation duyệt và từ chối kết quả @van › TC_S05_04 Results không được duyệt kết quả" classname="S05-validation.spec.ts" time="17.192">
 <failure message="S05-validation.spec.ts:204:7 TC_S05_04 Results không được duyệt kết quả" type="FAILURE">
-<![CDATA[  [team-system] › S05-validation.spec.ts:204:7 › US05 Validation duyệt và từ chối kết quả @van › TC_S05_04 Results không được duyệt kết quả 
+<![CDATA[  [team-system] › S05-validation.spec.ts:204:7 › US05 Validation duyệt và từ chối kết quả @van › TC_S05_04 Results không được duyệt kết quả
 
     Error: A valid release by a Results account must be refused
 
@@ -152,7 +152,7 @@
 </testcase>
 <testcase name="US05 Validation duyệt và từ chối kết quả @van › TC_S05_05 Validation của lab unit khác không thấy và không duyệt được" classname="S05-validation.spec.ts" time="17.665">
 <failure message="S05-validation.spec.ts:268:7 TC_S05_05 Validation của lab unit khác không thấy và không duyệt được" type="FAILURE">
-<![CDATA[  [team-system] › S05-validation.spec.ts:268:7 › US05 Validation duyệt và từ chối kết quả @van › TC_S05_05 Validation của lab unit khác không thấy và không duyệt được 
+<![CDATA[  [team-system] › S05-validation.spec.ts:268:7 › US05 Validation duyệt và từ chối kết quả @van › TC_S05_05 Validation của lab unit khác không thấy và không duyệt được
 
     Error: A release from another lab unit must be refused
 
