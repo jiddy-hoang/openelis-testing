@@ -1,0 +1,62 @@
+{
+  "TC_S02_01": {
+    "status": "passed",
+    "durationMs": 7809,
+    "test": "TC_S02_01 tạo tài khoản có Results ở Hematology rồi tìm lại",
+    "images": [
+      "TC_S02_01-account-found-in-list.png"
+    ],
+    "observations": [],
+    "errors": []
+  },
+  "TC_S02_02": {
+    "status": "passed",
+    "durationMs": 9336,
+    "test": "TC_S02_02 tắt hoạt động tài khoản thì không đăng nhập mới được",
+    "images": [
+      "TC_S02_02-account-found-in-list.png"
+    ],
+    "observations": [],
+    "errors": []
+  },
+  "TC_S02_03": {
+    "status": "failed",
+    "durationMs": 7414,
+    "test": "TC_S02_03 tên đăng nhập trùng bị từ chối, tài khoản cũ giữ nguyên",
+    "images": [
+      "TC_S02_03-account-found-in-list.png",
+      "TC_S02_03-duplicate-login-refused.png"
+    ],
+    "observations": [
+      "US02_DUPLICATE: account count unchanged, original credentials and Results/Hematology preserved",
+      "Oops, Server error please contact administrator"
+    ],
+    "errors": [
+      "Error: Explain that the login name already exists"
+    ]
+  },
+  "TC_S02_04": {
+    "status": "passed",
+    "durationMs": 3064,
+    "test": "TC_S02_04 Results không thấy chức năng quản lý tài khoản",
+    "images": [
+      "TC_S02_04-results-menu.png"
+    ],
+    "observations": [],
+    "errors": []
+  },
+  "TC_S02_05": {
+    "status": "failed",
+    "durationMs": 7897,
+    "test": "TC_S02_05 User Account Administrator mở được danh sách và biểu mẫu tạo tài khoản",
+    "images": [
+      "TC_S02_05-users-menu.png"
+    ],
+    "observations": [
+      "US02_USERS: Access Denied"
+    ],
+    "errors": [
+      "Error: User Account Administrator should see the account list"
+    ]
+  }
+}

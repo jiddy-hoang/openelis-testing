@@ -1,0 +1,58 @@
+{
+  "TC_S02_01": {
+    "title": "TC_S02_01 tạo tài khoản có Results ở Hematology rồi tìm lại",
+    "line": 97,
+    "status": "failed",
+    "durationMs": 5033,
+    "errors": [
+      "Error: User Account Administrator must be able to open /MasterListsPage/userEdit?ID=0&startingRecNo=1; the page answered \"Access Denied\""
+    ],
+    "files": [
+      "TC_S02_01-owned-fixture.json",
+      "TC_S02_01-add-user-page.png",
+      "TC_S02_01-backend-save-after-ui-denied.json"
+    ]
+  },
+  "TC_S02_02": {
+    "title": "TC_S02_02 tắt hoạt động tài khoản thì không đăng nhập mới được",
+    "line": 160,
+    "status": "failed",
+    "durationMs": 5668,
+    "errors": [
+      "Error: User Account Administrator must be able to open /MasterListsPage/userEdit?ID=142-34&startingRecNo=1; the page answered \"Access Denied\""
+    ],
+    "files": [
+      "TC_S02_02-owned-fixture.json",
+      "TC_S02_02-edit-user-page.png",
+      "TC_S02_02-backend-disable-after-ui-denied.json",
+      "TC_S02_02-disabled-account-sign-in-refused.png"
+    ]
+  },
+  "TC_S02_03": {
+    "title": "TC_S02_03 tên đăng nhập trùng bị từ chối, tài khoản cũ giữ nguyên",
+    "line": 211,
+    "status": "failed",
+    "durationMs": 4255,
+    "errors": [
+      "Error: User Account Administrator must be able to open /MasterListsPage/userEdit?ID=0&startingRecNo=1; the page answered \"Access Denied\""
+    ],
+    "files": [
+      "TC_S02_03-owned-fixture.json",
+      "TC_S02_03-owned-fixture.json",
+      "TC_S02_03-add-user-page-duplicate.png",
+      "TC_S02_03-backend-duplicate-after-ui-denied.json"
+    ]
+  },
+  "TC_S02_04": {
+    "title": "TC_S02_04 Results không được quản lý tài khoản hay cấp Role",
+    "line": 274,
+    "status": "passed",
+    "durationMs": 5281,
+    "errors": [],
+    "files": [
+      "TC_S02_04-owned-fixture.json",
+      "TC_S02_04-results-add-user-denied.png",
+      "TC_S02_04-authorization-check.json"
+    ]
+  }
+}
