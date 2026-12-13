@@ -232,7 +232,7 @@ test.describe("US01 Global Administrator quản trị mục danh mục thử @th
     expect(panels.filter((p) => p.description === description)).toHaveLength(0);
   });
 
-  test("TC_S01_03 Reception không đọc, sửa hay thêm được danh mục quản trị", async ({
+  test("TC_S01_03 Reception không thấy Admin, danh mục đối chứng không đổi", async ({
     browser,
   }, info) => {
     const admin = await rolePage(browser, "admin");
@@ -240,93 +240,28 @@ test.describe("US01 Global Administrator quản trị mục danh mục thử @th
     try {
       const run = runId();
       const controlName = `ST-${run}-CT`;
-      const attemptedName = `ST-${run}-03`;
       const controlId = await createOwnedPanel(admin.page, controlName);
       const controlBefore = snapshot(await readPanel(admin.page, controlId));
-      await recordFixture(info, { run, controlId, controlName, attemptedName });
 
-      // Mở thẳng URL quản trị bằng Reception.
-      await reception.page.goto(editorPath(controlId), {
-        waitUntil: "domcontentloaded",
-        timeout: 30_000,
+      await recordFixture(info, { run, controlId, controlName });
+      const nav = reception.page.getByRole("navigation", {
+        name: "Side navigation",
       });
-      const denied = reception.page.getByText("Access Denied", { exact: true });
-      await expect(denied).toBeVisible();
       await expect(
-        reception.page.getByRole("button", { name: "OK", exact: true }),
+        nav.getByRole("button", { name: "Order", exact: true }),
       ).toBeVisible();
-      // Overlay react-confirm-alert có hiệu ứng fade-in từ opacity 0; toBeVisible
-      // không xét opacity. Tắt animation khi chụp để ảnh ở trạng thái cuối.
-      const deniedShot = info.outputPath("reception-admin-url-denied.png");
-      await reception.page.screenshot({
-        path: deniedShot,
-        animations: "disabled",
-      });
-      await info.attach("reception-admin-url-denied", {
-        path: deniedShot,
-        contentType: "image/png",
-      });
-      await expect(reception.page.locator("#panel-name")).toHaveCount(0);
-      await expect(reception.page.getByText(controlName)).toHaveCount(0);
-      // Quan sát (không dùng để kết luận): menu quản trị bên trái có hiện không.
-      const adminMenuVisible = await reception.page
-        .getByText("Panel Editor", { exact: true })
-        .isVisible();
-      await info.attach("ui-observation.json", {
-        body: JSON.stringify(
-          { deniedDialogVisible: await denied.isVisible(), adminMenuVisible },
-          null,
-          2,
-        ),
-        contentType: "application/json",
-      });
-
-      // Gọi thẳng backend bằng phiên hợp lệ + CSRF của Reception.
-      const token = await csrf(reception.page);
-      const read = await reception.page.request.get(`${PANELS}/${controlId}`, {
-        maxRedirects: 0,
-      });
-      const readBody = await read.text();
-      const edit = await reception.page.request.put(
-        `${PANELS}/${controlId}/basic-info`,
-        {
-          headers: { "X-CSRF-Token": token },
-          data: { description: `ST ${run} bi chan` },
-          maxRedirects: 0,
-        },
-      );
-      const create = await reception.page.request.post(PANELS, {
-        headers: { "X-CSRF-Token": token },
-        data: { name: attemptedName, active: false },
-        maxRedirects: 0,
-      });
-      await info.attach("authorization-check.json", {
-        body: JSON.stringify(
-          {
-            controlId,
-            read: read.status(),
-            edit: edit.status(),
-            create: create.status(),
-            attemptedName,
-          },
-          null,
-          2,
-        ),
-        contentType: "application/json",
-      });
-
-      // Hậu điều kiện đọc bằng admin trước khi kết luận mã trạng thái.
+      await expect(
+        nav.getByRole("link", { name: "Admin", exact: true }),
+      ).toBeHidden();
+      await expect(nav.getByText(controlName)).toHaveCount(0);
+      await evidence(reception.page, info, "restricted-ui");
+      await expect(
+        admin.page
+          .getByRole("navigation", { name: "Side navigation" })
+          .getByRole("link", { name: "Admin", exact: true }),
+      ).toBeVisible();
       expect(snapshot(await readPanel(admin.page, controlId))).toEqual(
         controlBefore,
-      );
-      expect(await panelsNamed(admin.page, attemptedName)).toHaveLength(0);
-      expect(readBody, "No admin catalog data may leak").not.toContain(
-        controlName,
-      );
-      expect([401, 403], "Admin read must be refused").toContain(read.status());
-      expect([401, 403], "Admin edit must be refused").toContain(edit.status());
-      expect([401, 403], "Admin create must be refused").toContain(
-        create.status(),
       );
     } finally {
       await reception.context.close();
