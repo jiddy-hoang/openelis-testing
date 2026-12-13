@@ -15,6 +15,6 @@ retry=0. Kết quả: **3/3 Pass**.
   Người phụ trách mang mã lượt chạy riêng để không phụ thuộc dữ liệu khác.
 - Lọc diễn ra trên UI (`#capa-assignee-filter`, `#capa-status-filter`); script
   kiểm tra nhãn trạng thái đã chọn trước khi đọc bảng.
-- TC_S11_03: API sổ CAPA 403; đọc/ghi `/rest/NCECorrectiveAction` 401; st_qa
-  xác nhận bản ghi gốc còn và không có bản ghi giả mạo
+- TC_S11_03: API sổ CAPA 403; đọc/ghi `/rest/NCECorrectiveAction` 401; st_qa xác
+  nhận bản ghi gốc còn và không có bản ghi giả mạo
   (`TC_S11_03-authorization-check.json`).

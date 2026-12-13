@@ -10,13 +10,13 @@ retry=0. Kết quả: **3/3 Pass**.
 | TC_S09_02 | st_pathology                     | đã tìm DEV…099 / 46; mã ST…NOMATCH, ID 987654321 | Pass    |
 | TC_S09_03 | st_cytology (không có Pathology) | DEV…101 / 47                                     | Pass    |
 
-- Fixture: ca Histopathology (program 8, test 322, mẫu Histopathology
-  specimen) do st_reception tạo đầy đủ sample item và analysis qua API order.
-  Hành động được kiểm thử (lọc, mở chi tiết, tải lại) đi qua UI.
+- Fixture: ca Histopathology (program 8, test 322, mẫu Histopathology specimen)
+  do st_reception tạo đầy đủ sample item và analysis qua API order. Hành động
+  được kiểm thử (lọc, mở chi tiết, tải lại) đi qua UI.
 - TC_S09_02: caseView của ID không tồn tại trả HTTP 500 (không phải 404); UI
   không hiện ca khác và không báo thành công.
 - TC_S09_03: caseView 404, dashboard 200 nhưng không có ca; UI không hiện mã ca
   hay tên bệnh nhân.
 
-`cases.json` ánh xạ mã ca, dòng script, fixture và ảnh; `summary.json` là của
-cả lượt chạy (9 test) kèm `caseIds` riêng của US này.
+`cases.json` ánh xạ mã ca, dòng script, fixture và ảnh; `summary.json` là của cả
+lượt chạy (9 test) kèm `caseIds` riêng của US này.
