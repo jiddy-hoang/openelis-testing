@@ -1,0 +1,32 @@
+{
+  "stats": {
+    "startTime": "2026-12-13T07:20:49.422Z",
+    "duration": 17608.043999999998,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "cases": {
+    "TC_S01_03": {
+      "title": "TC_S01_03 Reception không thấy Admin, danh mục đối chứng không đổi",
+      "status": "passed",
+      "durationMs": 6383,
+      "source": "team/system/tests/S01-test-catalog.spec.ts",
+      "sha256LF": "9a06d4149aedb0262835293c0dc9cc64ae26850ad63e042e358d85ef41776118",
+      "images": [
+        "TC_S01_03-restricted-ui.png"
+      ]
+    },
+    "TC_S03_04": {
+      "title": "TC_S03_04 Reports bị chặn khi chọn Enter Order",
+      "status": "passed",
+      "durationMs": 9401,
+      "source": "team/system/tests/S03-reception.spec.ts",
+      "sha256LF": "d5f3ce3449fde8ca326fbe6d65849c457a709023329be7958bea6e730932966a",
+      "images": [
+        "TC_S03_04-restricted-ui.png"
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+<testsuites id="" name="" tests="7" failures="0" skipped="0" errors="0" time="60.835002">
+<testsuite name="S01-test-catalog.spec.ts" timestamp="2026-12-12T12:23:58.036Z" hostname="team-system" tests="3" failures="0" skipped="0" time="24.499" errors="0">
+<testcase name="US01 Global Administrator quản trị mục danh mục thử @thuy › TC_S01_01 thêm và sửa panel hợp lệ, dữ liệu giữ sau tải lại, đối chứng không đổi" classname="S01-test-catalog.spec.ts" time="9.333">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S01-test-catalog-US01-Glob-eb928-tải-lại-đối-chứng-không-đổi-team-system\attachments\panel-found-in-list-34a285087ad541615beb09523f5b4335209ef25f.png]]
+
+[[ATTACHMENT|test-results\S01-test-catalog-US01-Glob-eb928-tải-lại-đối-chứng-không-đổi-team-system\attachments\panel-edited-after-reload-01a3b863703cd03836dbe5bc4b42c10d3d0ddfcf.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="US01 Global Administrator quản trị mục danh mục thử @thuy › TC_S01_02 thiếu tên bắt buộc thì báo lỗi và không tạo panel" classname="S01-test-catalog.spec.ts" time="5.424">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S01-test-catalog-US01-Glob-f5c36--báo-lỗi-và-không-tạo-panel-team-system\attachments\missing-panel-name-de46235afac7d9b7796d4302e45e75d800717658.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="US01 Global Administrator quản trị mục danh mục thử @thuy › TC_S01_03 Reception không đọc, sửa hay thêm được danh mục quản trị" classname="S01-test-catalog.spec.ts" time="9.742">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S01-test-catalog-US01-Glob-4a7e8-thêm-được-danh-mục-quản-trị-team-system\attachments\reception-admin-url-denied-a3daa8183f42a548cea0fff2978cd652caf89842.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="S03-reception.spec.ts" timestamp="2026-12-12T12:23:58.036Z" hostname="team-system" tests="4" failures="0" skipped="0" time="32.362" errors="0">
+<testcase name="US03 Reception tiếp nhận mẫu @thuy › TC_S03_01 tạo mẫu và mở lại đúng bệnh nhân, xét nghiệm" classname="S03-reception.spec.ts" time="8.943">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S03-reception-US03-Recepti-ae74d-i-đúng-bệnh-nhân-xét-nghiệm-team-system\attachments\persisted-order-reopened-18d557f314ffa615daceb1f17daaa4a8eb1480bc.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="US03 Reception tiếp nhận mẫu @thuy › TC_S03_02 thiếu bệnh nhân bắt buộc không lưu mẫu" classname="S03-reception.spec.ts" time="6.381">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S03-reception-US03-Recepti-3a425-nhân-bắt-buộc-không-lưu-mẫu-team-system\attachments\missing-required-patient-65fe556f6ce0003f0c1392f09c8653f62f39f4a3.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="US03 Reception tiếp nhận mẫu @thuy › TC_S03_03 tìm mã hợp lệ nhưng chưa tồn tại báo không tìm thấy" classname="S03-reception.spec.ts" time="5.201">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S03-reception-US03-Recepti-e9ac7--tồn-tại-báo-không-tìm-thấy-team-system\attachments\unknown-order-e263cfe86fc222254f0b27cdda050357b233a052.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="US03 Reception tiếp nhận mẫu @thuy › TC_S03_04 Reports không được mở và ghi chức năng tiếp nhận mẫu" classname="S03-reception.spec.ts" time="11.837">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|test-results\S03-reception-US03-Recepti-0f659-ghi-chức-năng-tiếp-nhận-mẫu-team-system\attachments\reports-intake-denied-c16e3bf0d13ef77075f0ba3d7f6e96d57d036cb3.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

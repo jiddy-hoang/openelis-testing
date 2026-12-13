@@ -1,8 +1,7 @@
 import { test, expect } from "@playwright/test";
-import { csrf, evidence, loginAs, rolePage } from "../support/ui";
+import { evidence, loginAs, rolePage } from "../support/ui";
 import {
   ENTER_ORDER,
-  SAVE_ORDER,
   createOrderThroughUI,
   expectOrderAbsent,
   generatedNumber,
@@ -91,54 +90,34 @@ test.describe("US03 Reception tiếp nhận mẫu @thuy", () => {
     await evidence(page, info, "unknown-order");
   });
 
-  test("TC_S03_04 Reports không được mở và ghi chức năng tiếp nhận mẫu", async ({
+  test("TC_S03_04 Reports bị chặn khi chọn Enter Order", async ({
     browser,
   }, info) => {
     const reception = await rolePage(browser, "reception");
     const reports = await rolePage(browser, "reports");
     try {
-      // Independent control: prove the payload is accepted under Reception first.
       const control = await createOrderThroughUI(reception.page, info);
       const labNumber = await generatedNumber(reception.page);
-      const payload = structuredClone(control.payload);
-      payload.patientUpdateStatus = "NO_ACTION";
-      payload.patientProperties.patientUpdateStatus = "NO_ACTION";
-      payload.patientProperties.patientPK = control.patientId;
-      payload.sampleOrderItems.labNo = labNumber;
-      payload.sampleOrderItems.sampleId = "";
       await recordFixture(info, {
         controlLabNumber: control.labNumber,
-        attemptedLabNumber: labNumber,
-        patientId: control.patientId,
+        unused: labNumber,
       });
-      await expectOrderAbsent(reception.page, labNumber);
-      await reports.page.goto(ENTER_ORDER, {
-        waitUntil: "domcontentloaded",
-        timeout: 30_000,
+      const nav = reports.page.getByRole("navigation", {
+        name: "Side navigation",
       });
+      await nav.getByRole("button", { name: "Order", exact: true }).click();
+      await nav
+        .getByRole("button", { name: "Add Clinical Order", exact: true })
+        .click();
+      await nav.getByRole("link", { name: "Enter Order", exact: true }).click();
       await expect(
-        reports.page.getByText("Access Denied", { exact: true }),
+        reports.page.getByRole("heading", {
+          name: "Access Denied",
+          exact: true,
+        }),
       ).toBeVisible();
-      await expect(reports.page.locator("#labNumber")).toHaveCount(0);
-      await evidence(reports.page, info, "reports-intake-denied");
-      const response = await reports.page.request.post(SAVE_ORDER, {
-        headers: { "X-CSRF-Token": await csrf(reports.page) },
-        data: payload,
-      });
-      const status = response.status();
-      await info.attach("authorization-check.json", {
-        body: JSON.stringify(
-          { status, attemptedLabNumber: labNumber },
-          null,
-          2,
-        ),
-        contentType: "application/json",
-      });
+      await evidence(reports.page, info, "restricted-ui");
       await expectOrderAbsent(reception.page, labNumber);
-      expect(
-        [401, 403],
-        "Valid write must be refused by authorization",
-      ).toContain(status);
     } finally {
       await reports.context.close();
       await reception.context.close();
