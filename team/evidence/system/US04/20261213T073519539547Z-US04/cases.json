@@ -1,0 +1,50 @@
+{
+  "TC_S04_01": {
+    "title": "TC_S04_01 lưu kết quả 15 hợp lệ và mở lại đúng mẫu, chưa được duyệt",
+    "status": "passed",
+    "durationMs": 16477,
+    "files": [
+      "result-saved.png",
+      "result-reopened.png"
+    ]
+  },
+  "TC_S04_02": {
+    "title": "TC_S04_02 nhập abc vào xét nghiệm số bị báo không hợp lệ và không được lưu",
+    "status": "passed",
+    "durationMs": 12218,
+    "files": [
+      "invalid-value-refused.png"
+    ]
+  },
+  "TC_S04_03": {
+    "title": "TC_S04_03 Kết quả sửa từ 15 thành 20 chỉ xuất hiện trên báo cáo sau khi duyệt lại",
+    "status": "passed",
+    "durationMs": 30776,
+    "files": [
+      "final-result-before-edit.png",
+      "pending-after-edit.png",
+      "awaiting-review.png",
+      "pending-ReportPrint.pdf",
+      "final-after-review.png",
+      "approved-ReportPrint.pdf"
+    ],
+    "observation": {
+      "lab": "DEV01260000000000114",
+      "analysis": "43",
+      "initial": 15,
+      "edited": 20,
+      "pendingStatus": "15",
+      "finalStatus": "6",
+      "reportBefore": "Awaiting validation",
+      "reportAfter": "20.00"
+    }
+  },
+  "TC_S04_04": {
+    "title": "TC_S04_04 Reception không mở được Results Entry",
+    "status": "passed",
+    "durationMs": 13672,
+    "files": [
+      "restricted-ui.png"
+    ]
+  }
+}
