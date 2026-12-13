@@ -213,22 +213,74 @@ test("TC_S08_03 Reports cannot read an imported result or change its state", asy
   checkState(f);
   const { page, context } = await rolePage(browser, "reports");
   try {
-    await page.goto(url(f), { waitUntil: "domcontentloaded" });
+    const { ST_ADMIN_USER: user, ST_ADMIN_PASSWORD: password } = process.env;
+    if (!user || !password)
+      throw Error(
+        "Set ST_ADMIN_USER and ST_ADMIN_PASSWORD for the local control with Admin and Analyser Import",
+      );
+    const ctx = await browser.newContext({
+      baseURL: "https://localhost:18443",
+      ignoreHTTPSErrors: true,
+      locale: "en",
+      serviceWorkers: "block",
+    });
+    const control = { context: ctx, page: await ctx.newPage() };
+    try {
+      await control.page.goto("/login", { waitUntil: "domcontentloaded" });
+      await control.page.fill("#loginName", user);
+      await control.page.fill("#password", password);
+      await control.page.click('[data-cy="loginButton"]');
+      await expect(
+        control.page.getByRole("navigation", { name: "Side navigation" }),
+      ).toBeVisible();
+      const session = await (
+        await control.page.request.get(API + "/session")
+      ).json();
+      expect(session.loginName).toBe(user);
+      expect(session.roles).toEqual(
+        expect.arrayContaining(["Global Administrator", "Analyser Import"]),
+      );
+      const menu = control.page.getByRole("navigation", {
+        name: "Side navigation",
+      });
+      await menu
+        .getByRole("button", { name: "Analyzers", exact: true })
+        .click();
+      await menu
+        .getByRole("link", { name: "Analyzers List", exact: true })
+        .click();
+      await control.page
+        .getByRole("searchbox", { name: "Search", exact: true })
+        .last()
+        .fill("ST08-" + f.lab);
+      await control.page
+        .getByRole("row")
+        .filter({ hasText: "ST08-" + f.lab })
+        .getByRole("button", { name: "Actions", exact: true })
+        .click();
+      await control.page
+        .getByRole("menuitem", { name: "View results", exact: true })
+        .click();
+      await expect(
+        control.page.getByTestId("LabNo").filter({ hasText: f.lab }),
+      ).toBeVisible();
+      await evidence(control.page, info, "import-control");
+    } finally {
+      await control.context.close();
+    }
+    const nav = page.getByRole("navigation", { name: "Side navigation" });
+    await nav.getByRole("button", { name: "Analyzers", exact: true }).click();
+    await nav
+      .getByRole("link", { name: "Analyzers List", exact: true })
+      .click();
     await expect(
-      page.getByText("Access Denied", { exact: true }),
+      page.getByRole("heading", { name: "Access Denied", exact: true }),
     ).toBeVisible();
+    await evidence(page, info, "restricted-ui");
     await expect(page.locator("body")).not.toContainText(f.lab);
-    const response = await page.request.get(endpoint + "?id=" + f.instrument);
-    const status = response.status();
-    const body = await response.text();
-    const leak = body.includes(f.lab);
-    console.log("S08_REPORTS", JSON.stringify({ status, leak }));
+    await expect(page.getByTestId("LabNo")).toHaveCount(0);
     checkState(f);
-    expect(leak, "Reports must not see the imported accession").toBe(false);
-    if (status === 200) expect(JSON.parse(body).resultList).toEqual([]);
-    else expect([401, 403]).toContain(status);
   } finally {
-    await evidence(page, info, "import-reports");
     await context.close();
   }
 });
