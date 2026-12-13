@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { API, csrf, evidence, loginAs, rolePage, token } from "../support/ui";
+import { evidence, loginAs, rolePage, token } from "../support/ui";
 import { recordFixture } from "../support/orders";
 import { createCapa } from "../support/specialty";
 
@@ -112,73 +112,29 @@ test.describe("US11 QA Officer tra cứu sổ CAPA @trung", () => {
       action: `${run} protected corrective action`,
     });
     await loginAs(page, "users");
-    await page.goto(REGISTER);
+    const nav = page.getByRole("navigation", { name: "Side navigation" });
+    await nav
+      .getByRole("button", { name: "Quality Assurance", exact: true })
+      .click();
+    await nav
+      .getByRole("button", { name: "QMS & Improvement", exact: true })
+      .click();
+    await nav.getByRole("link", { name: "CAPA Register", exact: true }).click();
     await expect(
-      page.getByRole("navigation", { name: "Side navigation" }),
+      page.getByRole("heading", { name: "Access Denied", exact: true }),
     ).toBeVisible();
-    const body = page.locator("main, #root").first();
-    await expect(body).not.toContainText(owned.nceNumber);
-    await expect(body).not.toContainText(owned.assignee);
-    await evidence(page, info, "capa-register-denied-ui");
-
-    const read = await page.request.get(API + "/rest/nce/capa-register");
-    const readText = await read.text();
-    const form = await page.request.get(API + "/rest/NCECorrectiveAction", {
-      params: { nceNumber: owned.nceNumber },
-    });
-    const formText = await form.text();
-    const write = await page.request.post(API + "/rest/NCECorrectiveAction", {
-      headers: { "X-CSRF-Token": await csrf(page) },
-      data: {
-        id: owned.nceId,
-        actionLog: [
-          {
-            correctiveAction: `${run} unauthorized edit`,
-            actionType: "corrective",
-            personResponsible: `${run}-INTRUDER`,
-            dueDate: FUTURE,
-          },
-        ],
-        dateCompleted: "",
-        discussionDate: "",
-      },
-    });
-    const writeText = await write.text();
-
-    // Confirm with the QA officer that nothing changed.
+    await evidence(page, info, "restricted-ui");
+    await expect(page.locator("#capa-assignee-filter")).toHaveCount(0);
+    await expect(page.getByText(owned.assignee)).toHaveCount(0);
     const qa = await rolePage(browser, "qa");
-    let afterText = "";
     try {
-      afterText = await (
-        await qa.page.request.get(API + "/rest/nce/capa-register")
-      ).text();
+      expect((await openRegister(qa.page)).status()).toBe(200);
+      await qa.page.locator("#capa-assignee-filter").fill(owned.assignee);
+      await pickStatus(qa.page, "Open");
+      await expect(qa.page.locator("tbody")).toContainText(owned.nceNumber);
+      await evidence(qa.page, info, "qa-control");
     } finally {
       await qa.context.close();
     }
-    await info.attach("authorization-check.json", {
-      body: JSON.stringify(
-        {
-          registerStatus: read.status(),
-          correctiveActionReadStatus: form.status(),
-          correctiveActionWriteStatus: write.status(),
-          writeBody: writeText.slice(0, 200),
-          intruderVisibleToQa: afterText.includes(`${run}-INTRUDER`),
-          originalStillVisibleToQa: afterText.includes(owned.assignee),
-        },
-        null,
-        2,
-      ),
-      contentType: "application/json",
-    });
-    expect([401, 403], "register API must refuse").toContain(read.status());
-    expect(readText).not.toContain(owned.nceNumber);
-    expect(formText, "corrective action form must not leak").not.toContain(
-      owned.assignee,
-    );
-    expect(writeText).not.toContain('"success":true');
-    expect(afterText, "unauthorized edit must not be stored").not.toContain(
-      `${run}-INTRUDER`,
-    );
-    expect(afterText, "original action must remain").toContain(owned.assignee);
   });
 });

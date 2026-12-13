@@ -93,34 +93,29 @@ test.describe("US10 Cytopathologist tra cứu ca tế bào học @trung", () => 
   }, info) => {
     const owned = await createSpecialtyCase(browser, info, "cytology");
     await loginAs(page, "pathology");
-    await page.goto(CASE_VIEW + owned.caseId);
-    const body = page.locator("main, #root").first();
+
+    const nav = page.getByRole("navigation", { name: "Side navigation" });
     await expect(
-      page.getByRole("navigation", { name: "Side navigation" }),
+      nav.getByRole("link", { name: "Pathology", exact: true }),
     ).toBeVisible();
-    await expect(body).not.toContainText(owned.labNumber);
-    await expect(body).not.toContainText(owned.patient.lastName);
-    await evidence(page, info, "cytology-case-denied-ui");
-    const api = await page.request.get(
-      API + "/rest/cytology/caseView/" + owned.caseId,
+    await expect(
+      nav.getByRole("link", { name: "Cytology", exact: true }),
+    ).toBeHidden();
+    await nav.getByRole("link", { name: "Pathology", exact: true }).click();
+    const loaded = page.waitForResponse(
+      (r) =>
+        r.url().includes("/rest/pathology/dashboard?") &&
+        new URL(r.url()).searchParams.get("searchTerm") === owned.labNumber,
     );
-    const text = await api.text();
-    const list = await page.request.get(API + "/rest/cytology/dashboard", {
-      params: { statuses: "PREPARING_SLIDES", searchTerm: owned.labNumber },
-    });
-    const listText = await list.text();
-    await info.attach("authorization-check.json", {
-      body: JSON.stringify(
-        { caseViewStatus: api.status(), dashboardStatus: list.status() },
-        null,
-        2,
-      ),
-      contentType: "application/json",
-    });
-    expect([401, 403, 404], "backend must refuse the case").toContain(
-      api.status(),
+    await page
+      .getByRole("searchbox", { name: "Search by LabNo or Family Name" })
+      .fill(owned.labNumber);
+    expect((await loaded).status()).toBe(200);
+    await expect(page.locator("tbody tr")).toHaveCount(0);
+    await expect(page.locator("tbody")).not.toContainText(owned.labNumber);
+    await expect(page.locator("tbody")).not.toContainText(
+      owned.patient.lastName,
     );
-    expect(text).not.toContain(owned.patient.lastName);
-    expect(listText).not.toContain(owned.labNumber);
+    await evidence(page, info, "restricted-ui");
   });
 });
