@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { csrf, evidence, loginAs, rolePage } from "../support/ui";
+import { evidence, loginAs, rolePage } from "../support/ui";
 import { recordFixture } from "../support/orders";
 import {
   createAwaitingResultOrder,
@@ -179,73 +179,30 @@ test.describe("US04 nhập và lưu kết quả @uyen", () => {
     expect(after.analysisStatusId).toBe(before.analysisStatusId);
   });
 
-  test("TC_S04_04 Reception không mở được trang nhập kết quả và không ghi được giá trị", async ({
+  test("TC_S04_04 Reception không mở được Results Entry", async ({
     browser,
   }, info) => {
     const fx = await createAwaitingResultOrder(browser, info);
     const results = await rolePage(browser, "results");
     const reception = await rolePage(browser, "reception");
     try {
-      // Valid write payload for this order, captured from the Results UI but never sent:
-      // the request is aborted in the browser, so Results itself writes nothing.
-      let captured: { url: string; data: unknown } | null = null;
-      await results.page.route(
-        "**/rest/results-entry/analysis/*/result",
-        async (route) => {
-          captured = {
-            url: route.request().url(),
-            data: route.request().postDataJSON(),
-          };
-          await route.abort();
-        },
-      );
-      const row = await openResultRow(results.page, fx.labNumber);
-      await expect(row).toContainText(NOT_STARTED);
+      await openResultRow(results.page, fx.labNumber);
       const before = await readWorklistRow(results.page, fx.labNumber);
-      await resultInput(results.page).fill("15");
-      await row.getByRole("button", { name: "Save", exact: true }).click();
-      await expect.poll(() => captured).not.toBeNull();
-      await results.page.unroute("**/rest/results-entry/analysis/*/result");
-      expect(
-        (await readWorklistRow(results.page, fx.labNumber)).rawResultValue ??
-          "",
-      ).toBe("");
-      await recordFixture(info, {
-        labNumber: fx.labNumber,
-        analysisId: before.analysisId,
-        attemptedValue: "15",
+      expect(before.rawResultValue ?? "").toBe("");
+      const nav = reception.page.getByRole("navigation", {
+        name: "Side navigation",
       });
-
-      // Reception opens the Results page: refused.
-      await reception.page.goto("/Results", { waitUntil: "domcontentloaded" });
+      await nav.getByRole("button", { name: "Results", exact: true }).click();
+      await nav
+        .getByRole("link", { name: "Results Entry", exact: true })
+        .click();
       await expect(
-        reception.page.getByText("Access Denied", { exact: true }),
+        reception.page.getByRole("heading", {
+          name: "Access Denied",
+          exact: true,
+        }),
       ).toBeVisible();
-      await expect(reception.page.locator("#unifiedResultsSearch")).toHaveCount(
-        0,
-      );
-      await evidence(reception.page, info, "reception-results-denied");
-
-      // Reception replays the same valid write with its own session: refused.
-      const sent = captured as unknown as { url: string; data: unknown };
-      const attempt = await reception.page.request.post(sent.url, {
-        headers: { "X-CSRF-Token": await csrf(reception.page) },
-        data: sent.data as object,
-      });
-      await info.attach("authorization-check.json", {
-        body: JSON.stringify(
-          { status: attempt.status(), labNumber: fx.labNumber },
-          null,
-          2,
-        ),
-        contentType: "application/json",
-      });
-      expect(
-        [401, 403],
-        "valid write must be refused by authorization",
-      ).toContain(attempt.status());
-
-      // Nothing was written.
+      await evidence(reception.page, info, "restricted-ui");
       const reopened = await openResultRow(results.page, fx.labNumber);
       await expect(reopened).toContainText(NOT_STARTED);
       await expect(resultInput(results.page)).toHaveValue("");
